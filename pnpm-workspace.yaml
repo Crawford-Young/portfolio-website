@@ -1,0 +1,20 @@
+# Transitive pins. Overrides live here, not in package.json `pnpm.overrides`: YAML carries
+# comments, and pnpm 11 reads overrides only from this file.
+overrides:
+  # GHSA-hrr3-gc8f-f4qj, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h,
+  # GHSA-333x-w4r6-6crp (via @commitlint/cli > ajv). Drop once ajv resolves fast-uri >=3.1.9.
+  fast-uri: 3.1.9
+  sharp: 0.35.5
+  # GHSA-q2hr-2g5m-vwhr (via @eslint/eslintrc > minimatch).
+  # Drop once minimatch resolves brace-expansion >=5.0.12.
+  brace-expansion: 5.0.12
+  postcss: 8.5.23
+  # GHSA-37g9-w4hg-h9qr, high (via happy-dom). Drop once happy-dom resolves ws >=8.23.0.
+  ws: 8.23.1
+  vite: 7.3.7
+  esbuild: 0.28.1
+  '@babel/core': 7.29.7
+  '@opentelemetry/core': 2.8.0
+  js-yaml: 4.3.2
+  # GHSA-ghv9-86vm-4v8m, critical (via eslint). Drop once eslint resolves cross-spawn >=7.1.0.
+  cross-spawn: 7.1.0

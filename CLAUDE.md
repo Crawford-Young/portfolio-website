@@ -18,7 +18,7 @@ Personal portfolio site deployed on Vercel. No backend, no database, no auth. St
 | Concern         | This project                                | Workspace default            |
 | --------------- | ------------------------------------------- | ---------------------------- |
 | UI components   | `@crawfordyoung/ui` (own component library) | Custom Radix+CVA per project |
-| Animation       | `motion` (Framer Motion v12)                | Tailwind transitions only    |
+| Animation       | `motion` (Framer Motion v14)                | Tailwind transitions only    |
 | Database        | None                                        | Neon / MongoDB               |
 | Auth            | None                                        | Auth.js v5                   |
 | Forms           | None                                        | Server Actions + Zod         |

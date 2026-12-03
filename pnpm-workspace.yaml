@@ -1,17 +1,23 @@
 # Transitive security pins. They live here, not in package.json `pnpm.overrides`, so each can carry
 # its advisory and drop condition (JSON has no comments). Each pin guards a lockfile floor: drop it
 # once every parent's declared range floor is at or above the patched version, then re-run
-# `pnpm audit`. Requires pnpm >=10.6 (packageManager pins 10.33.0).
+# `pnpm audit`. "Parent" lines name each package that depends on the pinned one, with the range it
+# declares ("optional peer" where the parent only declares it as one). Requires pnpm >=10.5.2
+# (10.4.1 cannot install this lockfile frozen; packageManager pins 10.33.0).
+# Unpinned on purpose: postcss (GHSA-fxqj-rqcc-2cmp, patched 8.5.23). next pins 8.5.23 exactly and
+# vite and @tailwindcss/postcss declare ^8.5.34 / ^8.5.25, so every floor clears the patch.
 overrides:
   # critical GHSA-ghv9-86vm-4v8m. Parent: eslint (cross-spawn ^7.0.6).
   cross-spawn: 7.1.0
   # high GHSA-37g9-w4hg-h9qr. Parent: happy-dom (ws ^8.21.0).
   ws: 8.23.1
   # GHSA-hrr3-gc8f-f4qj, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h,
-  # GHSA-333x-w4r6-6crp. Parent: ajv via @commitlint (fast-uri ^3.0.1).
+  # GHSA-333x-w4r6-6crp. Parent: ajv@8 (fast-uri ^3.0.1), reached through @commitlint and through
+  # @next/mdx > webpack > schema-utils.
   fast-uri: 3.1.9
-  # 1.x line only: minimatch@3 (eslint-plugin-import, -jsx-a11y, -react) needs the 1.x API; forcing 5.x onto it
-  # breaks brace globs ("expand is not a function"). minimatch@11 already requires ^5.0.12.
+  # 1.x line only: minimatch@3 (eslint-plugin-import, -jsx-a11y, -react) needs the 1.x API;
+  # forcing 5.x onto it breaks brace globs ("expand is not a function"). minimatch@11 (eslint)
+  # already requires ^5.0.12.
   # GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p, GHSA-rgw5-rvv9-x895,
   # GHSA-mh99-v99m-4gvg, GHSA-3jxr-9vmj-r5cp, GHSA-f886-m6hf-6m8v, GHSA-v6h2-p8h4-qcjw.
   # Parent: minimatch@3 (brace-expansion ^1.1.7).

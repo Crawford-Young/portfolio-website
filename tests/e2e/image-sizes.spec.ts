@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 import { imageConfigDefault } from 'next/dist/shared/lib/image-config'
 import { siteRoutes } from '@/lib/site-routes'
+import nextConfig from '../../next.config'
 
 // next/image `sizes` is a hand-computed claim about layout ("this image is N px wide at this
 // viewport"). Unit tests can only pin the literal string; nothing fails when a layout change
@@ -14,7 +15,7 @@ import { siteRoutes } from '@/lib/site-routes'
 // get nothing under 640w. `vw` after `(` does not match, so calc(100vw - Npx) keeps the small
 // candidates. That is a regex quirk, not a documented contract. The candidate check below is
 // what notices if a Next upgrade changes it: it compares the browser's choice against Next's
-// FULL default candidate list, so a dropped small candidate fails even when the slot is right.
+// FULL candidate list (next.config's images overrides, else Next's defaults), so a dropped small candidate fails even when the slot is right.
 
 const VIEWPORT_WIDTHS = [390, 800, 1280] as const
 const DEVICE_PIXEL_RATIOS = [1, 2] as const
@@ -29,10 +30,12 @@ const SLOT_TOLERANCE_PX = 1
 // tolerance: the sufficiency check is about candidate widths, not layout.
 const DEVICE_PX_EPSILON = 0.01
 
-// Next's candidate list, read from its own defaults (this repo sets no images.* overrides).
+// Next's candidate list: its own defaults, overridden by whatever next.config.ts sets under
+// `images` (Next replaces the default array wholesale; it does not merge arrays).
+const configuredImages = nextConfig.images ?? {}
 const ALL_CANDIDATES: readonly number[] = [
-  ...imageConfigDefault.imageSizes,
-  ...imageConfigDefault.deviceSizes,
+  ...(configuredImages.imageSizes ?? imageConfigDefault.imageSizes),
+  ...(configuredImages.deviceSizes ?? imageConfigDefault.deviceSizes),
 ].sort((a, b) => a - b)
 
 interface ImageProbe {

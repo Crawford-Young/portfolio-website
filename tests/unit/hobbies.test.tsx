@@ -44,18 +44,18 @@ describe('HobbiesPage', () => {
     expect(imgs.length).toBeGreaterThanOrEqual(4)
   })
 
-  it('sizes hobby photos for full width on phones and the 224px column on desktop', () => {
+  it('sizes hobby photos for full width on phones and the 222px column (224px less its borders) on desktop', () => {
     render(<HobbiesPage />)
     for (const img of screen.getAllByRole('img')) {
-      expect(img).toHaveAttribute('sizes', '(min-width: 768px) 224px, calc(100vw - 116px)')
+      expect(img).toHaveAttribute('sizes', '(min-width: 768px) 222px, calc(100vw - 116px)')
     }
   })
 
-  it('renders the hub intro as a plain block, not an article', () => {
-    const { container } = render(<HobbiesPage />)
+  it('renders the hub intro in a plain div, not an article', () => {
+    render(<HobbiesPage />)
     const intro = screen.getByText('hobbies hub intro')
+    expect(intro.parentElement?.tagName).toBe('DIV')
     expect(intro.closest('article')).toBeNull()
-    expect(container.querySelector('article')).toBeNull()
   })
 
   it('renders the hub intro between the heading and the first card', () => {

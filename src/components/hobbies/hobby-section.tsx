@@ -38,10 +38,14 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
             alt={hobby.title}
             width={224}
             height={224}
-            // md:w-56 column on desktop. On phones the photo spans the card: the viewport minus
-            // the page's px-6 and the card's p-8 and border (116px). calc() rather than a bare
-            // 100vw, which makes next/image drop every candidate under 640w.
-            sizes="(min-width: 768px) 224px, calc(100vw - 116px)"
+            // md:w-56 column on desktop, 222px inside its 1px border. On phones the photo spans
+            // the card: the viewport minus the page's px-6, the card's p-8 and border (116px).
+            // calc() rather than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a bare
+            // 100vw drops every candidate under 640w, and doesn't match vw after `(` (a Next
+            // quirk an upgrade could change). tests/e2e/image-sizes.spec.ts checks the chosen
+            // candidate against Next's full candidate list, so a changed quirk or a stale slot
+            // fails there.
+            sizes="(min-width: 768px) 222px, calc(100vw - 116px)"
             className="w-full h-full object-cover"
             onError={() => setImgError(true)}
           />

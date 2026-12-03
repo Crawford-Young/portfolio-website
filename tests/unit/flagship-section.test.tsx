@@ -23,6 +23,14 @@ describe('FlagshipSection', () => {
     expect(screen.getByRole('img', { name: /cybond screenshot/i })).toBeInTheDocument()
   })
 
+  it('tells the browser how wide the screenshot renders, so phones get a small file', () => {
+    render(<FlagshipSection project={project} />)
+    expect(screen.getByRole('img', { name: /cybond screenshot/i })).toHaveAttribute(
+      'sizes',
+      '(min-width: 1024px) 464px, (min-width: 768px) 50vw, 100vw'
+    )
+  })
+
   it('renders tech badges', () => {
     render(<FlagshipSection project={project} />)
     expect(screen.getByText('Next.js')).toBeInTheDocument()

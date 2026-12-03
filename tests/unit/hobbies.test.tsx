@@ -44,6 +44,20 @@ describe('HobbiesPage', () => {
     expect(imgs.length).toBeGreaterThanOrEqual(4)
   })
 
+  it('sizes hobby photos for full width on phones and the 224px column on desktop', () => {
+    render(<HobbiesPage />)
+    for (const img of screen.getAllByRole('img')) {
+      expect(img).toHaveAttribute('sizes', '(min-width: 768px) 224px, 100vw')
+    }
+  })
+
+  it('renders the hub intro as a plain block, not an article', () => {
+    const { container } = render(<HobbiesPage />)
+    const intro = screen.getByText('hobbies hub intro')
+    expect(intro.closest('article')).toBeNull()
+    expect(container.querySelector('article')).toBeNull()
+  })
+
   it('renders the hub intro between the heading and the first card', () => {
     render(<HobbiesPage />)
     const intro = screen.getByText('hobbies hub intro')

@@ -27,6 +27,9 @@ export function FlagshipSection({
             alt={`${project.title} screenshot`}
             width={1440}
             height={900}
+            // Half of the max-w-5xl px-6 column (minus the md:gap-12 gutter) on desktop;
+            // full width on phones.
+            sizes="(min-width: 1024px) 464px, (min-width: 768px) 50vw, 100vw"
             className="w-full h-auto"
           />
         </div>

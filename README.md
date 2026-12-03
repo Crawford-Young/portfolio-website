@@ -47,7 +47,7 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-Run `just check` for the full local gate (lint, types, tests, build, e2e).
+Run `just check` for the full local gate (lint, types, tests, build, e2e). The e2e suite includes an axe sweep (`tests/e2e/a11y.spec.ts`) that requires zero WCAG 2.1 AA violations on every sitemap route, in both themes, at desktop and phone width.
 
 > **Local dev note:** the GitHub stats card renders zeros locally without a `GITHUB_TOKEN` in `.env.local` — it falls back gracefully on the GitHub API's 401. Vercel has the token set, so production/preview deployments show real stats.
 

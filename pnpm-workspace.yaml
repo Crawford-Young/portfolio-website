@@ -2,8 +2,9 @@
 # its advisory and drop condition (JSON has no comments). Each pin guards a lockfile floor: drop it
 # once every parent's declared range floor is at or above the patched version, then re-run
 # `pnpm audit`. "Parent" lines name each package that depends on the pinned one, with the range it
-# declares ("optional peer" where the parent only declares it as one). Requires pnpm >=10.5.2
-# (10.4.1 cannot install this lockfile frozen; packageManager pins 10.33.0).
+# declares ("optional peer" where the parent only declares it as one). Requires pnpm >=10.5.1
+# (10.5.0 fails a frozen install with ERR_PNPM_LOCKFILE_CONFIG_MISMATCH; packageManager pins
+# 10.33.0, so checking an older pnpm needs --config.manage-package-manager-versions=false).
 # Unpinned on purpose: postcss (GHSA-fxqj-rqcc-2cmp, patched 8.5.23). next pins 8.5.23 exactly and
 # vite and @tailwindcss/postcss declare ^8.5.34 / ^8.5.25, so every floor clears the patch.
 overrides:
@@ -13,7 +14,8 @@ overrides:
   ws: 8.23.1
   # GHSA-hrr3-gc8f-f4qj, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h,
   # GHSA-333x-w4r6-6crp. Parent: ajv@8 (fast-uri ^3.0.1), reached through @commitlint and through
-  # @next/mdx > webpack > schema-utils.
+  # @mdx-js/loader > webpack > schema-utils / terser-webpack-plugin > ajv-formats / ajv-keywords
+  # > ajv@8.
   fast-uri: 3.1.9
   # 1.x line only: minimatch@3 (eslint-plugin-import, -jsx-a11y, -react) needs the 1.x API;
   # forcing 5.x onto it breaks brace globs ("expand is not a function"). minimatch@11 (eslint)
@@ -23,15 +25,15 @@ overrides:
   # Parent: minimatch@3 (brace-expansion ^1.1.7).
   brace-expansion@1: 1.1.22
   # GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv,
-  # GHSA-r825-w8mm-5pxw (and older 7.3.x). Parents: vitest and @vitest/mocker
-  # (peer ^6.4.0 || ^7 || ^8 / ^6 || ^7 || ^8), @vitejs/plugin-react (peer ^8), vite-tsconfig-paths
-  # (peer *). On the 8.x line because @vitejs/plugin-react 6 requires it.
+  # GHSA-r825-w8mm-5pxw (and older 7.3.x). Parents: vitest (peer ^6.4.0 || ^7 || ^8),
+  # @vitest/mocker (optional peer ^6 || ^7 || ^8), @vitejs/plugin-react (peer ^8). On the 8.x line
+  # because @vitejs/plugin-react 6 requires it.
   vite: 8.4.1
   # GHSA-g7r4-m6w7-qqqr. Parents: vite (optional peer ^0.27.0 || ^0.28.0), terser-webpack-plugin
   # (optional peer, no range).
   esbuild: 0.28.1
   # GHSA-4x5r-pxfx-6jf8. Parents: eslint-plugin-react-hooks (^7.24.4), styled-jsx (optional peer,
-  # no range).
+  # no range), @babel/helper-module-transforms (peer ^7.0.0; circular, @babel/core depends on it).
   '@babel/core': 7.29.7
   # GHSA-2883-xcg3-v3hh, GHSA-5p4m-2wfm-xmqj, GHSA-52cp-r559-cp3m (and older 4.x).
   # Parent: cosmiconfig (js-yaml ^4.1.0).

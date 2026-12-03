@@ -25,9 +25,6 @@ vi.mock('@/components/effects/split-text', () => ({
 vi.mock('@/components/effects/glow-card', () => ({
   GlowCard: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
-vi.mock('@/components/effects/rotating-text', () => ({
-  RotatingText: ({ items }: { items: string[] }) => <span>{items[0]}</span>,
-}))
 vi.mock('@/components/home/github-stats-card', () => ({
   GitHubStatsCard: () => <div data-testid="github-stats-card" />,
 }))
@@ -73,6 +70,10 @@ describe('HomePage', () => {
   it('renders profile image', () => {
     render(<HomePage />)
     expect(screen.getByAltText('Crawford Young')).toBeInTheDocument()
+  })
+  it('sizes the fill avatar to its fixed 48px (w-12) box at every breakpoint', () => {
+    render(<HomePage />)
+    expect(screen.getByAltText('Crawford Young')).toHaveAttribute('sizes', '48px')
   })
   it('renders all three flagship sections', () => {
     render(<HomePage />)

@@ -1,8 +1,10 @@
 dev:
     pnpm dev
 
+# The bundle check fails if framer-motion ships in more than one client chunk.
 build:
     pnpm build
+    node scripts/check-bundle.mjs
 
 test:
     pnpm vitest run --coverage

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-import { SITE_URL } from '@/lib/site-routes'
+import { SITE_URL, siteRoutes } from '@/lib/site-routes'
 
 const PUBLISHER_LINE = 'google.com, pub-4628379278051632, DIRECT, f08c47fec0942fa0'
 const PUBLISHER_ID = 'ca-pub-4628379278051632'
@@ -63,11 +63,10 @@ test('the adsense account is verifiable without javascript', async ({ request })
 
 // Every page advertises its OWN url. A page that only inherits the root
 // openGraph block serves og:url = SITE_URL and no canonical link, so crawlers
-// see six distinct pages claiming to be the home page. Asserted on the raw
-// served html, which is what a crawler reads.
-const OWN_URL_ROUTES = ['/', '/projects', '/experience', '/hobbies', '/privacy', '/contact']
-
-for (const route of OWN_URL_ROUTES) {
+// see it as a second copy of the home page. Driven by siteRoutes(), so a new
+// route is guarded the moment it joins the sitemap. Asserted on the raw served
+// html, which is what a crawler reads.
+for (const route of siteRoutes()) {
   test(`${route} advertises its own canonical url`, async ({ request }) => {
     const expected = route === '/' ? SITE_URL : `${SITE_URL}${route}`
     const html = await (await request.get(route)).text()

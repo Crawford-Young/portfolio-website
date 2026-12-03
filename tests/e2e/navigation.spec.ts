@@ -6,6 +6,13 @@ test('home page loads with hero', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
 })
 
+// globals.css sets `scroll-behavior: smooth` on <html>; the attribute tells Next 16 to switch it
+// off during route transitions so a new page doesn't smooth-scroll from the old scroll position.
+test('html opts into smooth-scroll handling on route transitions', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('html')).toHaveAttribute('data-scroll-behavior', 'smooth')
+})
+
 test('projects page lists all projects', async ({ page }) => {
   await page.goto('/projects')
   await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible()

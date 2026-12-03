@@ -34,6 +34,7 @@ export function Hero() {
               src="/profilePic.jpg"
               alt="Crawford Young"
               fill
+              sizes="48px"
               className="object-cover"
               priority
             />

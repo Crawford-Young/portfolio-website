@@ -9,6 +9,23 @@ interface SplitTextProps {
   delay?: number
 }
 
+// Seconds between consecutive letters.
+const STAGGER_SECONDS = 0.028
+
+/**
+ * Animation delay of every letter, grouped by word, so the stagger runs across the whole line.
+ * Spaces don't advance it: each word's list has one extra last entry, the delay of the space
+ * after the word, which equals the next word's first-letter delay.
+ */
+export function letterDelays(words: readonly string[], delay: number): number[][] {
+  let lettersBefore = 0
+  return words.map((word) => {
+    const start = lettersBefore
+    lettersBefore += word.length
+    return Array.from({ length: word.length + 1 }, (_, i) => delay + (start + i) * STAGGER_SECONDS)
+  })
+}
+
 export function SplitText({ text, className, delay = 0 }: SplitTextProps) {
   const reduced = usePrefersReducedMotion()
 
@@ -20,11 +37,7 @@ export function SplitText({ text, className, delay = 0 }: SplitTextProps) {
     )
 
   const words = text.split(' ')
-  // Character offset of each word's first letter, so the stagger runs across the whole line.
-  const offsets = words.reduce<number[]>(
-    (acc, w, i) => [...acc, i === 0 ? 0 : acc[i - 1] + words[i - 1].length],
-    []
-  )
+  const delays = letterDelays(words, delay)
 
   return (
     <span className={className} aria-label={text}>
@@ -42,7 +55,7 @@ export function SplitText({ text, className, delay = 0 }: SplitTextProps) {
               animate={{ y: 0, opacity: 1 }}
               transition={{
                 duration: 0.55,
-                delay: delay + (offsets[wi] + ci) * 0.028,
+                delay: delays[wi][ci],
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
@@ -54,7 +67,7 @@ export function SplitText({ text, className, delay = 0 }: SplitTextProps) {
               className="inline-block"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0, delay: delay + (offsets[wi] + word.length) * 0.028 }}
+              transition={{ duration: 0, delay: delays[wi][word.length] }}
             >
               &nbsp;
             </motion.span>

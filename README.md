@@ -38,6 +38,8 @@ All long-form prose is MDX compiled by `@next/mdx`. The moving parts:
 
 ## Getting Started
 
+Development needs Node 22.22.1 or later on the 22 line (or 24, or 26+) and pnpm, whose version `packageManager` pins. lint-staged 17 needs >=22.22.1 and @commitlint/cli 21 needs >=22.12, and vitest 5 doesn't support Node 23 or 25. `engines.node` stays at `>=22`, the runtime floor that Firebase App Hosting needs.
+
 ```bash
 pnpm install
 pnpm dev

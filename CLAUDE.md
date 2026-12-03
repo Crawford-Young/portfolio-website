@@ -105,6 +105,7 @@ All other workspace DoD items remain required.
 
 - Required CI workflow name for E2E: **"E2E Accessibility"** — this name is enforced as a branch protection rule; renaming it breaks the required check
 - Playwright `webServer` uses `pnpm dev` (not `pnpm build && pnpm start`)
+- `just build` (CI's Build job) runs `scripts/check-bundle.mjs` after `next build`: it fails unless exactly one client chunk carries framer-motion. `@crawfordyoung/ui`'s open `framer-motion >=12` peer can otherwise re-resolve to a second copy (+137 KB) with nothing failing.
 - After every push to a PR, run `gh pr checks <number> --watch` and wait for green before moving on
 
 ---
@@ -115,4 +116,4 @@ All other workspace DoD items remain required.
 
 ## Hosting (GCP move)
 
-Production is still Vercel. `apphosting.yaml` prepares Firebase App Hosting (Cloud Run underneath): scale-to-zero, `GITHUB_TOKEN` from Secret Manager (runtime only, ISR fetches), `NEXT_PUBLIC_ADSENSE_CLIENT` at build time. `@vercel/analytics` and `@vercel/speed-insights` do nothing off Vercel; drop or replace them at cutover. `engines.node` is `>=22` (App Hosting's floor).
+Production is still Vercel. `apphosting.yaml` prepares Firebase App Hosting (Cloud Run underneath): scale-to-zero, `GITHUB_TOKEN` from Secret Manager (runtime only, ISR fetches), `NEXT_PUBLIC_ADSENSE_CLIENT` at build time. `@vercel/analytics` and `@vercel/speed-insights` do nothing off Vercel; drop or replace them at cutover. `engines.node` is `>=22` (App Hosting's floor). The dev toolchain needs more: Node 22.22.1+ (lint-staged 17; @commitlint/cli 21 needs 22.12), or 24 / 26+ (vitest 5 skips 23 and 25). That floor is documented in the README, not encoded in `engines`, so don't raise `engines.node` to match it.

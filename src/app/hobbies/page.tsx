@@ -5,6 +5,14 @@ import { hobbies } from '@/data/hobbies'
 export const metadata: Metadata = {
   title: 'Hobbies',
   description: 'The other side — outdoors, instruments, chess, and gaming.',
+  alternates: { canonical: '/hobbies' },
+  openGraph: {
+    title: 'Hobbies',
+    description: 'The other side — outdoors, instruments, chess, and gaming.',
+    url: '/hobbies',
+    siteName: 'Crawford Young',
+    type: 'website',
+  },
 }
 
 export default function HobbiesPage() {

@@ -40,10 +40,11 @@ describe('usePrefersReducedMotion', () => {
   })
 
   it('updates when media query changes', () => {
-    const { listeners } = mockMatchMedia(false)
+    const { mq, listeners } = mockMatchMedia(false)
     const { result } = renderHook(() => usePrefersReducedMotion())
     expect(result.current).toBe(false)
     act(() => {
+      mq.matches = true
       listeners.forEach((l) => l({ matches: true } as MediaQueryListEvent))
     })
     expect(result.current).toBe(true)
@@ -54,5 +55,16 @@ describe('usePrefersReducedMotion', () => {
     const { unmount } = renderHook(() => usePrefersReducedMotion())
     unmount()
     expect(mq.removeEventListener).toHaveBeenCalledOnce()
+  })
+})
+
+describe('usePrefersReducedMotion on the server', () => {
+  it('renders as motion-allowed, since the server cannot read the preference', async () => {
+    const { renderToString } = await import('react-dom/server')
+    const { createElement } = await import('react')
+    function Probe() {
+      return createElement('span', null, usePrefersReducedMotion() ? 'reduced' : 'full')
+    }
+    expect(renderToString(createElement(Probe))).toContain('full')
   })
 })

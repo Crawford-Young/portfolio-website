@@ -44,3 +44,6 @@ next-env.d.ts
 # Playwright
 playwright-report/
 test-results/
+
+# next dev (16.4) rewrites this on every dev/e2e run when it detects an AI agent; generated, not ours
+/AGENTS.md

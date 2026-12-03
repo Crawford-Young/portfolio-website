@@ -24,7 +24,7 @@
     ]
   },
   "dependencies": {
-    "@crawfordyoung/ui": "^0.24.0",
+    "@crawfordyoung/ui": "^0.40.0",
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.4.3",

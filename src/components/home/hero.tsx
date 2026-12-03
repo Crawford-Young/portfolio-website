@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { ArrowRight, Github } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { GithubIcon } from '@/components/icons/brand-icons'
 import { Button } from '@/lib/ui'
 import { SplitText } from '@/components/effects/split-text'
 import { Aurora } from '@/components/effects/aurora'
@@ -64,7 +65,7 @@ export function Hero() {
           </Button>
           <Button asChild variant="ghost" size="lg">
             <a href="https://github.com/Crawford-Young" target="_blank" rel="noreferrer">
-              <Github className="h-4 w-4" /> GitHub
+              <GithubIcon className="h-4 w-4" /> GitHub
             </a>
           </Button>
         </div>

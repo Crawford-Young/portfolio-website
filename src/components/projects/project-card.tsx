@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { Card, CardContent, Badge } from '@/lib/ui'
 import { GlowCard } from '@/components/effects/glow-card'
-import { ArrowUpRight, Github, ExternalLink, Package } from 'lucide-react'
+import { ArrowUpRight, ExternalLink, Package } from 'lucide-react'
+import { GithubIcon } from '@/components/icons/brand-icons'
 import type { Project } from '@/types'
 
 export function ProjectCard({
@@ -45,7 +46,7 @@ export function ProjectCard({
                 rel="noreferrer"
                 className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
               >
-                <Github className="h-3 w-3" /> Source
+                <GithubIcon className="h-3 w-3" /> Source
               </a>
             )}
             {project.url && (

@@ -6,6 +6,14 @@ import { projects } from '@/data/projects'
 export const metadata: Metadata = {
   title: 'Projects',
   description: 'Selected personal projects — component libraries, AI tools, and web experiments.',
+  alternates: { canonical: '/projects' },
+  openGraph: {
+    title: 'Projects',
+    description: 'Selected personal projects — component libraries, AI tools, and web experiments.',
+    url: '/projects',
+    siteName: 'Crawford Young',
+    type: 'website',
+  },
 }
 
 export default function ProjectsPage() {

@@ -1,10 +1,19 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Github, Linkedin, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons'
 
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Get in touch with Crawford Young.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact',
+    description: 'Get in touch with Crawford Young.',
+    url: '/contact',
+    siteName: 'Crawford Young',
+    type: 'website',
+  },
 }
 
 const CONTACT_EMAIL = 'hello@crawfordyoung.dev'
@@ -21,7 +30,7 @@ const LINKS = [
   {
     id: 'github',
     href: 'https://github.com/Crawford-Young',
-    icon: Github,
+    icon: GithubIcon,
     label: 'GitHub',
     note: 'Source for most of what is listed under Projects.',
     external: true,
@@ -29,7 +38,7 @@ const LINKS = [
   {
     id: 'linkedin',
     href: 'https://www.linkedin.com/in/crawford-young/',
-    icon: Linkedin,
+    icon: LinkedinIcon,
     label: 'LinkedIn',
     note: 'Work history and the occasional post.',
     external: true,

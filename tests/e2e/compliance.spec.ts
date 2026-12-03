@@ -74,3 +74,21 @@ for (const route of siteRoutes()) {
     expect(html).toContain(`<meta property="og:url" content="${expected}"/>`)
   })
 }
+
+// The served CSP must let the AdSense loader, its ad iframes and its requests through.
+// Before this, script-src was 'self' only: the verification meta tag still worked, but
+// the browser refused adsbygoogle.js and no ad could ever render. Asserted on the real
+// response header, since next.config.ts is what applies the policy.
+test('the served CSP lets AdSense load, frame and connect', async ({ request }) => {
+  const csp = (await request.get('/')).headers()['content-security-policy'] ?? ''
+  const directive = (name: string): string =>
+    csp
+      .split(';')
+      .map((part) => part.trim())
+      .find((part) => part.startsWith(`${name} `)) ?? ''
+  expect(directive('script-src')).toContain('https://pagead2.googlesyndication.com')
+  expect(directive('frame-src')).toContain('https://*.googlesyndication.com')
+  expect(directive('frame-src')).toContain('https://*.doubleclick.net')
+  expect(directive('connect-src')).toContain('https://*.googlesyndication.com')
+  expect(directive('default-src')).toBe("default-src 'self'")
+})

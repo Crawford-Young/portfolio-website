@@ -1,5 +1,8 @@
 interface ProseProps {
   readonly children: React.ReactNode
+  // 'article' for self-contained pieces (about, write-ups, poems); 'div' for a hub intro,
+  // which introduces the page's list rather than standing on its own.
+  readonly as?: 'article' | 'div'
 }
 
 // Tailwind child selectors, not an mdx-components.tsx mapping — matches the
@@ -14,6 +17,6 @@ const ARTICLE_PROSE_CLASSES =
   '[&_blockquote]:mt-4 [&_blockquote]:border-l-2 [&_blockquote]:border-border [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground ' +
   '[&_a]:text-foreground [&_a]:underline [&_a]:underline-offset-4'
 
-export function Prose({ children }: ProseProps): React.JSX.Element {
-  return <article className={ARTICLE_PROSE_CLASSES}>{children}</article>
+export function Prose({ children, as: Tag = 'article' }: ProseProps): React.JSX.Element {
+  return <Tag className={ARTICLE_PROSE_CLASSES}>{children}</Tag>
 }

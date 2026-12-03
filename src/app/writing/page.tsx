@@ -41,7 +41,7 @@ export default function WritingPage(): React.JSX.Element {
         </div>
       </Spotlight>
       <div className="mb-12 max-w-2xl px-2">
-        <Prose>
+        <Prose as="div">
           <WritingIntro />
         </Prose>
       </div>

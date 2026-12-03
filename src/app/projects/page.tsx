@@ -35,7 +35,7 @@ export default function ProjectsPage() {
         </div>
       </Spotlight>
       <div className="mb-12 max-w-2xl px-2">
-        <Prose>
+        <Prose as="div">
           <ProjectsIntro />
         </Prose>
       </div>

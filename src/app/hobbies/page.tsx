@@ -31,7 +31,7 @@ export default function HobbiesPage() {
       </div>
 
       <div className="mx-auto mb-16 max-w-2xl">
-        <Prose>
+        <Prose as="div">
           <HobbiesIntro />
         </Prose>
       </div>

@@ -38,6 +38,8 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
             alt={hobby.title}
             width={224}
             height={224}
+            // md:w-56 column on desktop; the photo spans the card on phones.
+            sizes="(min-width: 768px) 224px, 100vw"
             className="w-full h-full object-cover"
             onError={() => setImgError(true)}
           />

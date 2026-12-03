@@ -27,10 +27,14 @@ export function FlagshipSection({
             alt={`${project.title} screenshot`}
             width={1440}
             height={900}
-            // md:w-1/2 of the max-w-5xl px-6 column: 486px once the column is full width
-            // (1024px+), half of the viewport minus px-6 below that, and the viewport minus
-            // px-6 on phones. calc() keeps next/image's small candidates.
-            sizes="(min-width: 1024px) 486px, (min-width: 768px) calc(50vw - 24px), calc(100vw - 48px)"
+            // The 1px-bordered box's inner width: md:w-1/2 of the max-w-5xl px-6 column is 486px
+            // once full width (1024px+) as measured, half the viewport minus px-6 and the 2px of
+            // border below that, and the viewport minus px-6 and border on phones. calc() rather
+            // than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a bare 100vw drops
+            // every candidate under 640w, and doesn't match vw after `(` (a Next quirk an upgrade
+            // could change). tests/e2e/image-sizes.spec.ts checks the chosen candidate against
+            // Next's full candidate list, so a changed quirk or a stale slot fails there.
+            sizes="(min-width: 1024px) 486px, (min-width: 768px) calc(50vw - 26px), calc(100vw - 50px)"
             className="w-full h-auto"
           />
         </div>

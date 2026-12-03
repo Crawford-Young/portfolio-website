@@ -47,4 +47,11 @@ describe('ProjectsPage', () => {
       intro.compareDocumentPosition(screen.getByText('@crawfordyoung/ui Component Library'))
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
+
+  it('renders the hub intro in a plain div, not an article', () => {
+    render(<ProjectsPage />)
+    const intro = screen.getByText('projects hub intro')
+    expect(intro.parentElement?.tagName).toBe('DIV')
+    expect(intro.closest('article')).toBeNull()
+  })
 })

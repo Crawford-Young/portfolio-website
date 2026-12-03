@@ -56,4 +56,11 @@ describe('WritingPage', () => {
       Node.DOCUMENT_POSITION_FOLLOWING
     )
   })
+
+  it('renders the hub intro in a plain div, not an article', () => {
+    render(<WritingPage />)
+    const intro = screen.getByText('writing hub intro')
+    expect(intro.parentElement?.tagName).toBe('DIV')
+    expect(intro.closest('article')).toBeNull()
+  })
 })

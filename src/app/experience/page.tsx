@@ -7,6 +7,14 @@ import { workExperience, education } from '@/data/experience'
 export const metadata: Metadata = {
   title: 'Experience',
   description: 'Work history and education for Crawford Young.',
+  alternates: { canonical: '/experience' },
+  openGraph: {
+    title: 'Experience',
+    description: 'Work history and education for Crawford Young.',
+    url: '/experience',
+    siteName: 'Crawford Young',
+    type: 'website',
+  },
 }
 
 export default function ExperiencePage() {

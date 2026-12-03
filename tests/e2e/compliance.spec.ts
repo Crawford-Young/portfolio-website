@@ -60,3 +60,18 @@ test('the adsense account is verifiable without javascript', async ({ request })
   const html = await (await request.get('/')).text()
   expect(html).toContain(`name="google-adsense-account" content="${PUBLISHER_ID}"`)
 })
+
+// Every page advertises its OWN url. A page that only inherits the root
+// openGraph block serves og:url = SITE_URL and no canonical link, so crawlers
+// see six distinct pages claiming to be the home page. Asserted on the raw
+// served html, which is what a crawler reads.
+const OWN_URL_ROUTES = ['/', '/projects', '/experience', '/hobbies', '/privacy', '/contact']
+
+for (const route of OWN_URL_ROUTES) {
+  test(`${route} advertises its own canonical url`, async ({ request }) => {
+    const expected = route === '/' ? SITE_URL : `${SITE_URL}${route}`
+    const html = await (await request.get(route)).text()
+    expect(html).toContain(`<link rel="canonical" href="${expected}"/>`)
+    expect(html).toContain(`<meta property="og:url" content="${expected}"/>`)
+  })
+}

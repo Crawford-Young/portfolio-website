@@ -5,6 +5,14 @@ import { Github, Linkedin, Mail } from 'lucide-react'
 export const metadata: Metadata = {
   title: 'Contact',
   description: 'Get in touch with Crawford Young.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact',
+    description: 'Get in touch with Crawford Young.',
+    url: '/contact',
+    siteName: 'Crawford Young',
+    type: 'website',
+  },
 }
 
 const CONTACT_EMAIL = 'hello@crawfordyoung.dev'

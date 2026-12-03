@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { Github, Linkedin, Mail } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons'
 
 export function Footer() {
   return (
@@ -37,7 +38,7 @@ export function Footer() {
             aria-label="GitHub"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            <Github className="h-4 w-4" />
+            <GithubIcon className="h-4 w-4" />
           </Link>
           <Link
             href="https://www.linkedin.com/in/crawford-young/"
@@ -46,7 +47,7 @@ export function Footer() {
             aria-label="LinkedIn"
             className="text-muted-foreground hover:text-foreground transition-colors"
           >
-            <Linkedin className="h-4 w-4" />
+            <LinkedinIcon className="h-4 w-4" />
           </Link>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { JSX } from 'react'
 import Image from 'next/image'
-import { ExternalLink, Github, Package } from 'lucide-react'
+import { ExternalLink, Package } from 'lucide-react'
+import { GithubIcon } from '@/components/icons/brand-icons'
 import { Badge, Button } from '@/lib/ui'
 import { cn } from '@/lib/utils'
 import type { Project } from '@/types'
@@ -52,7 +53,7 @@ export function FlagshipSection({
           {project.repo && (
             <Button asChild variant="ghost">
               <a href={project.repo} target="_blank" rel="noreferrer">
-                <Github className="h-4 w-4" /> GitHub
+                <GithubIcon className="h-4 w-4" /> GitHub
               </a>
             </Button>
           )}

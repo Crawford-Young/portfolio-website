@@ -1,6 +1,7 @@
 import { Card, CardContent, Button } from '@/lib/ui'
 import { GlowCard } from '@/components/effects/glow-card'
-import { Mail, Linkedin } from 'lucide-react'
+import { Mail } from 'lucide-react'
+import { LinkedinIcon } from '@/components/icons/brand-icons'
 
 export function ContactCard() {
   return (
@@ -25,7 +26,7 @@ export function ContactCard() {
                 target="_blank"
                 rel="noreferrer"
               >
-                <Linkedin className="h-4 w-4" /> LinkedIn
+                <LinkedinIcon className="h-4 w-4" /> LinkedIn
               </a>
             </Button>
           </div>

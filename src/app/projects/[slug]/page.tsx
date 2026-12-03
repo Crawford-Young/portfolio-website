@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Badge, Button } from '@/lib/ui'
-import { ArrowLeft, Github, ExternalLink, Package } from 'lucide-react'
+import { ArrowLeft, ExternalLink, Package } from 'lucide-react'
+import { GithubIcon } from '@/components/icons/brand-icons'
 import { Prose } from '@/components/writing/prose'
 import { projects } from '@/data/projects'
 import { projectContent } from './content-map'
@@ -61,7 +62,7 @@ export default async function ProjectDetailPage({ params }: Params) {
         {project.repo && (
           <Button asChild variant="outline" size="sm">
             <a href={project.repo} target="_blank" rel="noreferrer">
-              <Github className="h-4 w-4 mr-2" /> Source code
+              <GithubIcon className="h-4 w-4 mr-2" /> Source code
             </a>
           </Button>
         )}

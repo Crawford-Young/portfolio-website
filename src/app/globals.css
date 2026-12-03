@@ -32,14 +32,28 @@
   --color-popover: rgb(var(--surface));
   --color-popover-foreground: rgb(var(--foreground));
   --color-accent-hover: rgb(var(--accent-hover));
+  --color-accent-hover-foreground: rgb(var(--accent-hover-foreground));
   --color-accent-subtle: rgb(var(--accent-subtle));
+  --color-accent-subtle-foreground: rgb(var(--accent-subtle-foreground));
+  --color-accent-active: rgb(var(--accent-active));
+  --color-accent-active-foreground: rgb(var(--accent-active-foreground));
   --color-success: rgb(var(--success));
   --color-success-foreground: rgb(var(--success-foreground));
+  --color-success-text: rgb(var(--success-text));
   --color-warning: rgb(var(--warning));
   --color-warning-foreground: rgb(var(--warning-foreground));
+  --color-warning-text: rgb(var(--warning-text));
+  --color-destructive-text: rgb(var(--destructive-text));
   --color-info: rgb(var(--info));
   --color-info-foreground: rgb(var(--info-foreground));
+  --color-info-text: rgb(var(--info-text));
   --color-item-hover: rgb(var(--item-hover));
+  --color-chart-1: rgb(var(--chart-1));
+  --color-chart-2: rgb(var(--chart-2));
+  --color-chart-3: rgb(var(--chart-3));
+  --color-chart-4: rgb(var(--chart-4));
+  --color-chart-5: rgb(var(--chart-5));
+  --color-chart-6: rgb(var(--chart-6));
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
@@ -76,7 +90,7 @@
   }
 }
 
-/* Library Accordion applies data-[state]:animate-accordion-* unguarded; honor reduced motion here */
+/* Library Accordion's motion-reduce:animate-none (0,1,0) loses on specificity to data-[state=open]:animate-accordion-* (0,2,0); honor reduced motion here */
 @media (prefers-reduced-motion: reduce) {
   [class*='animate-accordion'] {
     animation: none !important;

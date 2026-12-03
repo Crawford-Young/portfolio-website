@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { compile } from '@mdx-js/mdx'
 import { describe, it, expect } from 'vitest'
@@ -8,10 +8,14 @@ import {
   ABOUT_MIN_WORDS,
   COLLECTION_MIN_WORDS,
   countWords,
+  HUB_INTRO_MIN_WORDS,
+  HUB_INTROS,
   PROJECT_MIN_WORDS,
   readAboutSource,
   readContentSource,
+  readHubIntroSource,
   STORY_MIN_WORDS,
+  stripOwnerPlaceholders,
 } from '@/lib/writing-content'
 
 describe('countWords', () => {
@@ -29,6 +33,7 @@ describe('floors', () => {
     expect(COLLECTION_MIN_WORDS).toBe(400)
     expect(STORY_MIN_WORDS).toBe(800)
     expect(PROJECT_MIN_WORDS).toBe(300)
+    expect(HUB_INTRO_MIN_WORDS).toBe(120)
   })
 })
 
@@ -103,6 +108,47 @@ describe('project write-ups', () => {
     const slugs = new Set(projects.map((p) => p.slug))
     for (const file of files) {
       expect(slugs.has(file.replace(/\.mdx$/, '')), file).toBe(true)
+    }
+  })
+})
+
+describe('stripOwnerPlaceholders', () => {
+  it('drops owner placeholders so they never count toward a floor', () => {
+    expect(countWords(stripOwnerPlaceholders('Two words [OWNER: a long question here?].'))).toBe(2)
+  })
+
+  it('leaves link text in place', () => {
+    expect(stripOwnerPlaceholders('[link text](/writing)')).toBe('[link text](/writing)')
+  })
+})
+
+describe('hub intros', () => {
+  it('cover the projects, writing and hobbies hubs', () => {
+    expect(HUB_INTROS).toEqual(['projects', 'writing', 'hobbies'])
+  })
+
+  it('every hub intro compiles and meets the floor without its owner placeholders', async () => {
+    for (const hub of HUB_INTROS) {
+      const source = readHubIntroSource(hub)
+      await expect(compile(source), hub).resolves.toBeDefined()
+      expect(countWords(stripOwnerPlaceholders(source)), hub).toBeGreaterThanOrEqual(
+        HUB_INTRO_MIN_WORDS
+      )
+    }
+  })
+
+  it('every hub page imports its intro statically', () => {
+    for (const hub of HUB_INTROS) {
+      const page = readFileSync(join(process.cwd(), 'src', 'app', hub, 'page.tsx'), 'utf8')
+      expect(page, hub).toContain(`from '@/content/hubs/${hub}.mdx'`)
+    }
+  })
+
+  it('no orphan hub intro files', () => {
+    const files = readdirSync(join(process.cwd(), 'src', 'content', 'hubs'))
+    const hubs = new Set<string>(HUB_INTROS)
+    for (const file of files) {
+      expect(hubs.has(file.replace(/\.mdx$/, '')), file).toBe(true)
     }
   })
 })

@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { HobbySection } from '@/components/hobbies/hobby-section'
+import { Prose } from '@/components/writing/prose'
+import HobbiesIntro from '@/content/hubs/hobbies.mdx'
 import { hobbies } from '@/data/hobbies'
 
 export const metadata: Metadata = {
@@ -26,6 +28,12 @@ export default function HobbiesPage() {
         <p className="mt-3 text-muted-foreground max-w-sm mx-auto text-sm leading-relaxed">
           What I do when I&apos;m not at a keyboard. (Sometimes also at a keyboard.)
         </p>
+      </div>
+
+      <div className="mx-auto mb-16 max-w-2xl">
+        <Prose>
+          <HobbiesIntro />
+        </Prose>
       </div>
 
       <div className="flex flex-col gap-5">

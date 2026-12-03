@@ -20,10 +20,10 @@ Live at **https://crawfordyoung.dev**.
 All long-form prose is MDX compiled by `@next/mdx`. The moving parts:
 
 - **Registry** — `src/data/writing.ts` (zod-validated): collections, poems (with anchor slugs), and the story. The hub, collection pages, sitemap, and content tests all derive from it.
-- **Content** — `src/content/writing/<slug>.mdx` (collections + story), `src/content/projects/<slug>.mdx` (project write-ups), `src/content/about.mdx`.
+- **Content** — `src/content/writing/<slug>.mdx` (collections + story), `src/content/projects/<slug>.mdx` (project write-ups), `src/content/about.mdx`, `src/content/hubs/<hub>.mdx` (intros for the projects, writing and hobbies hubs).
 - **Content maps** — `src/app/writing/content-map.ts` and `src/app/projects/[slug]/content-map.ts` hold explicit static `import()` entries per slug (Turbopack cannot follow template-literal dynamic imports).
 
-**Adding a piece** = registry entry + `.mdx` file + content-map line. The unit tests in `tests/unit/writing-content.test.ts` are registry-driven: they compile each raw MDX source via `@mdx-js/mdx` and enforce word-count floors (collections 400, story 800, project write-ups 300, about 350), plus an orphan-file check — a forgotten registry entry or stray `.mdx` fails the suite.
+**Adding a piece** = registry entry + `.mdx` file + content-map line. The unit tests in `tests/unit/writing-content.test.ts` are registry-driven: they compile each raw MDX source via `@mdx-js/mdx` and enforce word-count floors (collections 400, story 800, project write-ups 300, about 350, hub intros 120), plus an orphan-file check — a forgotten registry entry or stray `.mdx` fails the suite.
 
 `src/content/` is prettier-ignored: poem line breaks are content, and prettier's MDX parser is experimental.
 

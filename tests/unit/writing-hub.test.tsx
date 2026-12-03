@@ -9,6 +9,10 @@ vi.mock('@/components/effects/glow-card', () => ({
   GlowCard: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
 
+vi.mock('@/content/hubs/writing.mdx', () => ({
+  default: () => <p>writing hub intro</p>,
+}))
+
 describe('WritingPage', () => {
   it('renders heading', () => {
     render(<WritingPage />)
@@ -41,5 +45,15 @@ describe('WritingPage', () => {
     expect(substackLink).toHaveAttribute('href', 'https://crawfordyoung.substack.com/')
     expect(substackLink).toHaveAttribute('target', '_blank')
     expect(substackLink).toHaveAttribute('rel', 'noreferrer')
+  })
+
+  it('renders the hub intro between the heading and the first card', () => {
+    render(<WritingPage />)
+    const intro = screen.getByText('writing hub intro')
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.compareDocumentPosition(intro)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(intro.compareDocumentPosition(screen.getByText('Halfway Found'))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    )
   })
 })

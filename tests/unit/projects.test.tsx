@@ -9,6 +9,10 @@ vi.mock('@/components/effects/glow-card', () => ({
   GlowCard: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
 
+vi.mock('@/content/hubs/projects.mdx', () => ({
+  default: () => <p>projects hub intro</p>,
+}))
+
 describe('ProjectsPage', () => {
   it('renders heading', () => {
     render(<ProjectsPage />)
@@ -32,5 +36,15 @@ describe('ProjectsPage', () => {
     render(<ProjectsPage />)
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
     expect(headings.indexOf('Cybond')).toBeLessThan(headings.indexOf('Chess Puzzle Generator'))
+  })
+
+  it('renders the hub intro between the heading and the first card', () => {
+    render(<ProjectsPage />)
+    const intro = screen.getByText('projects hub intro')
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.compareDocumentPosition(intro)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(
+      intro.compareDocumentPosition(screen.getByText('@crawfordyoung/ui Component Library'))
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
   })
 })

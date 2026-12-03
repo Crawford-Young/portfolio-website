@@ -5,8 +5,8 @@ import { collections } from '@/data/writing'
 test('writing hub lists the collections and the story', async ({ page }) => {
   await page.goto('/writing')
   await expect(page.getByRole('heading', { name: 'Writing', level: 1 })).toBeVisible()
-  await expect(page.getByText('Halfway Found')).toBeVisible()
-  await expect(page.getByText('The Hiker')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Halfway Found', level: 2 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'The Hiker', level: 2 })).toBeVisible()
 })
 
 test('every collection serves its poem anchors and canonical url', async ({ page }) => {

@@ -1,11 +1,15 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Aurora } from '@/components/effects/aurora'
 import { GlowCard } from '@/components/effects/glow-card'
 import { CountUp } from '@/components/effects/count-up'
 import { RotatingText } from '@/components/effects/rotating-text'
 import { Spotlight } from '@/components/effects/spotlight'
-import { SplitText } from '@/components/effects/split-text'
+import { SplitText, letterDelays } from '@/components/effects/split-text'
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
 
 describe('Aurora', () => {
   it('renders without error', () => {
@@ -67,5 +71,38 @@ describe('SplitText', () => {
       expect(w.style.paddingBottom).toBe('0.15em')
       expect(w.style.marginBottom).toBe('-0.15em')
     }
+  })
+
+  it('renders plain text with no per-letter spans when reduced motion is preferred', () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+    )
+    render(<SplitText text="Hello World" className="headline" />)
+    const text = screen.getByLabelText('Hello World')
+    expect(text).toHaveTextContent('Hello World')
+    expect(text).toHaveClass('headline')
+    expect(text.childElementCount).toBe(0)
+  })
+})
+
+describe('letterDelays', () => {
+  // Seconds between consecutive letters in the stagger.
+  const STEP = 0.028
+  const at = (delay: number, letterIndices: readonly number[]): number[] =>
+    letterIndices.map((n) => delay + n * STEP)
+
+  it('staggers letters across the whole line, counting letters but not spaces', () => {
+    // "I build AI": letters are numbered 0..7 across the line. Each word's last entry is the
+    // space after it, which shares the index of the next word's first letter.
+    expect(letterDelays(['I', 'build', 'AI'], 0.5)).toEqual([
+      at(0.5, [0, 1]),
+      at(0.5, [1, 2, 3, 4, 5, 6]),
+      at(0.5, [6, 7, 8]),
+    ])
+  })
+
+  it('starts the first letter at the base delay', () => {
+    expect(letterDelays(['Hi'], 0)).toEqual([at(0, [0, 1, 2])])
   })
 })

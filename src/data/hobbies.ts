@@ -95,7 +95,7 @@ export const hobbies: Hobby[] = [
     id: 'gaming',
     title: 'Video Games',
     description:
-      'Games got me into programming. Taking apart how a game works — the systems, the feedback loops, the UX — is still one of my favourite ways to think about product design.',
+      'Games are part of how I got into programming. Taking apart how a game works — the systems, the feedback loops, the UX — is still one of my favourite ways to think about product design.',
     accentColor: 'rgba(236, 72, 153, 0.15)',
     photo: '/gaming.JPG',
     details: [

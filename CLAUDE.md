@@ -106,6 +106,7 @@ All other workspace DoD items remain required.
 
 - Required CI workflow name for E2E: **"E2E Accessibility"** — this name is enforced as a branch protection rule; renaming it breaks the required check
 - Playwright `webServer` uses `pnpm dev` (not `pnpm build && pnpm start`)
+- **Axe sweep:** `tests/e2e/a11y.spec.ts` runs `@axe-core/playwright` (WCAG 2.1 A + AA tags) on every `siteRoutes()` entry in both themes (seeded via `localStorage.theme`, `html.dark` asserted) at 1280×900 and 390×844, under `reducedMotion: 'reduce'` so contrast is never sampled mid-fade — 80 tests, zero violations required, part of `just e2e` and so of the "E2E Accessibility" job. New pages join it by joining `siteRoutes()`. Run it alone with `PORT=<own port> pnpm exec playwright test tests/e2e/a11y.spec.ts`. Fix a violation in `src/`; `disableRules`/`exclude` only for third-party markup the repo doesn't own.
 - `just build` (CI's Build job) runs `scripts/check-bundle.mjs` after `next build`: it fails unless exactly one client chunk carries framer-motion. `@crawfordyoung/ui`'s open `framer-motion >=12` peer can otherwise re-resolve to a second copy (+137 KB) with nothing failing.
 - After every push to a PR, run `gh pr checks <number> --watch` and wait for green before moving on
 

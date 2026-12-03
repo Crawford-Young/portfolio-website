@@ -25,9 +25,6 @@ vi.mock('@/components/effects/split-text', () => ({
 vi.mock('@/components/effects/glow-card', () => ({
   GlowCard: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }))
-vi.mock('@/components/effects/rotating-text', () => ({
-  RotatingText: ({ items }: { items: string[] }) => <span>{items[0]}</span>,
-}))
 vi.mock('@/components/home/github-stats-card', () => ({
   GitHubStatsCard: () => <div data-testid="github-stats-card" />,
 }))

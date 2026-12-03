@@ -3,7 +3,6 @@ import { render, screen } from '@testing-library/react'
 import { Aurora } from '@/components/effects/aurora'
 import { GlowCard } from '@/components/effects/glow-card'
 import { CountUp } from '@/components/effects/count-up'
-import { RotatingText } from '@/components/effects/rotating-text'
 import { Spotlight } from '@/components/effects/spotlight'
 import { SplitText, letterDelays } from '@/components/effects/split-text'
 
@@ -33,13 +32,6 @@ describe('CountUp', () => {
   it('renders the target value', () => {
     render(<CountUp to={200} suffix="%" />)
     expect(screen.getByText(/200/)).toBeInTheDocument()
-  })
-})
-
-describe('RotatingText', () => {
-  it('renders the first item', () => {
-    render(<RotatingText items={['President', 'Member']} />)
-    expect(screen.getByText('President')).toBeInTheDocument()
   })
 })
 

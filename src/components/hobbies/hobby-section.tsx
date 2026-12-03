@@ -38,8 +38,10 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
             alt={hobby.title}
             width={224}
             height={224}
-            // md:w-56 column on desktop; the photo spans the card on phones.
-            sizes="(min-width: 768px) 224px, 100vw"
+            // md:w-56 column on desktop. On phones the photo spans the card: the viewport minus
+            // the page's px-6 and the card's p-8 and border (116px). calc() rather than a bare
+            // 100vw, which makes next/image drop every candidate under 640w.
+            sizes="(min-width: 768px) 224px, calc(100vw - 116px)"
             className="w-full h-full object-cover"
             onError={() => setImgError(true)}
           />

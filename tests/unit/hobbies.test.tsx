@@ -47,7 +47,7 @@ describe('HobbiesPage', () => {
   it('sizes hobby photos for full width on phones and the 224px column on desktop', () => {
     render(<HobbiesPage />)
     for (const img of screen.getAllByRole('img')) {
-      expect(img).toHaveAttribute('sizes', '(min-width: 768px) 224px, 100vw')
+      expect(img).toHaveAttribute('sizes', '(min-width: 768px) 224px, calc(100vw - 116px)')
     }
   })
 

@@ -27,9 +27,10 @@ export function FlagshipSection({
             alt={`${project.title} screenshot`}
             width={1440}
             height={900}
-            // Half of the max-w-5xl px-6 column (minus the md:gap-12 gutter) on desktop;
-            // full width on phones.
-            sizes="(min-width: 1024px) 464px, (min-width: 768px) 50vw, 100vw"
+            // md:w-1/2 of the max-w-5xl px-6 column: 486px once the column is full width
+            // (1024px+), half of the viewport minus px-6 below that, and the viewport minus
+            // px-6 on phones. calc() keeps next/image's small candidates.
+            sizes="(min-width: 1024px) 486px, (min-width: 768px) calc(50vw - 24px), calc(100vw - 48px)"
             className="w-full h-auto"
           />
         </div>

@@ -105,6 +105,7 @@ All other workspace DoD items remain required.
 
 - Required CI workflow name for E2E: **"E2E Accessibility"** — this name is enforced as a branch protection rule; renaming it breaks the required check
 - Playwright `webServer` uses `pnpm dev` (not `pnpm build && pnpm start`)
+- `just build` (CI's Build job) runs `scripts/check-bundle.mjs` after `next build`: it fails unless exactly one client chunk carries framer-motion. `@crawfordyoung/ui`'s open `framer-motion >=12` peer can otherwise re-resolve to a second copy (+137 KB) with nothing failing.
 - After every push to a PR, run `gh pr checks <number> --watch` and wait for green before moving on
 
 ---

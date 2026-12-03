@@ -1,10 +1,10 @@
 import AxeBuilder from '@axe-core/playwright'
-import { test, expect } from '@playwright/test'
+import { test, expect, type Page } from '@playwright/test'
 
 import { siteRoutes } from '@/lib/site-routes'
 
 // WCAG 2.1 A + AA: the level the Definition of Done holds every surface to.
-const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
+const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] as const
 
 const THEMES = ['dark', 'light'] as const
 
@@ -25,11 +25,30 @@ const VIEWPORTS: readonly Viewport[] = [
 
 const HTTP_OK = 200
 
+type Theme = (typeof THEMES)[number]
+
+// next-themes puts the active theme's name on <html>; assert the exact class for either side.
+async function expectTheme(page: Page, theme: Theme): Promise<void> {
+  const html = page.locator('html')
+  await expect(html).toHaveClass(new RegExp(`\\b${theme}\\b`))
+  if (theme === 'light') await expect(html).not.toHaveClass(/\bdark\b/)
+}
+
+async function violationSummary(page: Page): Promise<string[]> {
+  const { violations } = await new AxeBuilder({ page }).withTags([...WCAG_TAGS]).analyze()
+  // One line per violated rule, so a CI log names the rule, its impact and every node.
+  return violations.map(
+    (violation) =>
+      `${violation.id} [${violation.impact ?? 'unknown'}] ${violation.help} -> ${violation.nodes
+        .map((node) => node.target.join(' '))
+        .join(' | ')}`
+  )
+}
+
 // Reduced motion makes every scan deterministic: the site honours the preference (SplitText
 // renders static text, globals.css stops the accordion keyframes), so axe never samples
 // colour contrast off a letter that is still fading in. Waiting out the entrance animations
-// instead would mean a fixed sleep, since motion drives its transforms from JS and they never
-// show up in document.getAnimations().
+// instead is covered once, for the home page, by the motion-on scan at the bottom of this file.
 test.use({ reducedMotion: 'reduce' })
 
 for (const theme of THEMES) {
@@ -42,25 +61,47 @@ for (const theme of THEMES) {
           // Seed the theme explicitly — never rely on the app default for either side.
           await page.addInitScript((value) => window.localStorage.setItem('theme', value), theme)
 
-          const response = await page.goto(route, { waitUntil: 'networkidle' })
+          const response = await page.goto(route)
           expect(response?.status()).toBe(HTTP_OK)
+          await expect(page.getByRole('main')).toBeVisible()
 
-          const html = page.locator('html')
-          if (theme === 'dark') await expect(html).toHaveClass(/\bdark\b/)
-          else await expect(html).not.toHaveClass(/\bdark\b/)
+          await expectTheme(page, theme)
 
-          const { violations } = await new AxeBuilder({ page }).withTags(WCAG_TAGS).analyze()
-
-          // One line per violated rule, so a CI log names the rule, its impact and every node.
-          const summary = violations.map(
-            (violation) =>
-              `${violation.id} [${violation.impact ?? 'unknown'}] ${violation.help} -> ${violation.nodes
-                .map((node) => node.target.join(' '))
-                .join(' | ')}`
-          )
+          const summary = await violationSummary(page)
           expect(summary).toEqual([])
         })
       }
     })
   }
 }
+
+// The one scan with motion on: the home hero's SplitText entrance is the only animation that
+// can sit under axe's contrast sampling. Settling is awaited (the last letter's opacity), never
+// slept.
+test.describe('axe: home with motion enabled', () => {
+  test.use({ reducedMotion: 'no-preference', viewport: VIEWPORTS[0].size })
+
+  for (const theme of THEMES) {
+    test(`/ has no WCAG 2.1 AA violations in ${theme} theme after the entrance settles`, async ({
+      page,
+    }) => {
+      await page.addInitScript((value) => window.localStorage.setItem('theme', value), theme)
+
+      const response = await page.goto('/')
+      expect(response?.status()).toBe(HTTP_OK)
+      await expect(page.getByRole('main')).toBeVisible()
+      await expectTheme(page, theme)
+
+      // Per-letter spans exist only when motion is on; confirm this really is the animated path.
+      await expect(page.locator('h1 [aria-hidden="true"]')).toBeVisible()
+      // The last letter enters last; once it is opaque the whole stagger has played out. (A
+      // document.getAnimations() wait would be vacuous right after load, and the aurora backdrop
+      // loops forever by design.)
+      await expect(
+        page.locator('h1 [aria-hidden="true"] > span:last-child > span:last-child')
+      ).toHaveCSS('opacity', '1')
+
+      expect(await violationSummary(page)).toEqual([])
+    })
+  }
+})

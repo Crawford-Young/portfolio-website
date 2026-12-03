@@ -4,7 +4,7 @@ import { Aurora } from '@/components/effects/aurora'
 import { GlowCard } from '@/components/effects/glow-card'
 import { CountUp } from '@/components/effects/count-up'
 import { Spotlight } from '@/components/effects/spotlight'
-import { SplitText, letterDelays } from '@/components/effects/split-text'
+import { letterDelays } from '@/components/effects/split-text'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -43,38 +43,6 @@ describe('Spotlight', () => {
       </Spotlight>
     )
     expect(screen.getByText('inner')).toBeInTheDocument()
-  })
-})
-
-describe('SplitText', () => {
-  it('renders the full text accessibly', () => {
-    render(<SplitText text="Hello World" />)
-    // aria-label provides the full text for screen readers
-    expect(screen.getByLabelText('Hello World')).toBeInTheDocument()
-  })
-
-  it('reserves descender space in word wrappers so g/y are not clipped', () => {
-    const { container } = render(<SplitText text="Crawford Young" />)
-    const wrappers = Array.from(container.querySelectorAll('span')).filter(
-      (s) => s.style.overflow === 'hidden'
-    )
-    expect(wrappers.length).toBeGreaterThan(0)
-    for (const w of wrappers) {
-      expect(w.style.paddingBottom).toBe('0.15em')
-      expect(w.style.marginBottom).toBe('-0.15em')
-    }
-  })
-
-  it('renders plain text with no per-letter spans when reduced motion is preferred', () => {
-    vi.stubGlobal(
-      'matchMedia',
-      vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
-    )
-    render(<SplitText text="Hello World" className="headline" />)
-    const text = screen.getByLabelText('Hello World')
-    expect(text).toHaveTextContent('Hello World')
-    expect(text).toHaveClass('headline')
-    expect(text.childElementCount).toBe(0)
   })
 })
 

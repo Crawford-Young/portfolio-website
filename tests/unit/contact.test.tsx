@@ -27,4 +27,10 @@ describe('ContactPage', () => {
       'https://www.linkedin.com/in/crawford-young/'
     )
   })
+
+  it('opens with an intro that says who is writing back and what is welcome', () => {
+    render(<ContactPage />)
+    expect(screen.getByText(/software engineer in Atlanta/i)).toBeInTheDocument()
+    expect(screen.getByText(/most useful report/i)).toBeInTheDocument()
+  })
 })

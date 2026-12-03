@@ -122,6 +122,22 @@ describe('stripOwnerPlaceholders', () => {
   })
 })
 
+describe('owner placeholders', () => {
+  // Drafts may carry [OWNER: question] markers while the owner edits. They render word for
+  // word, so none may reach main: this fails CI until every marker is answered or cut.
+  it('none remain anywhere in src/content', () => {
+    const files = readdirSync(join(process.cwd(), 'src', 'content'), {
+      recursive: true,
+      encoding: 'utf8',
+    }).filter((file) => file.endsWith('.mdx'))
+    expect(files.length).toBeGreaterThan(0)
+    const flagged = files.filter((file) =>
+      /\[OWNER:/i.test(readFileSync(join(process.cwd(), 'src', 'content', file), 'utf8'))
+    )
+    expect(flagged).toEqual([])
+  })
+})
+
 describe('hub intros', () => {
   it('cover the projects, writing and hobbies hubs', () => {
     expect(HUB_INTROS).toEqual(['projects', 'writing', 'hobbies'])

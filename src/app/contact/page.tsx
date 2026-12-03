@@ -52,10 +52,19 @@ export default function ContactPage() {
         Get in touch
       </p>
       <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-3">Contact</h1>
-      <p className="text-muted-foreground mb-14">
-        Questions about a project, a bug in something I shipped, or work — email is the surest way
-        to reach me.
-      </p>
+      <div className="space-y-4 text-muted-foreground leading-relaxed mb-14">
+        <p>
+          I&apos;m a software engineer in Atlanta, building AI-powered features for legal practice
+          software at Aderant. The rest of this site is what I build and write outside that job.
+        </p>
+        <p>
+          If something I shipped is broken, an email with what you saw and the page you saw it on is
+          the most useful report. I&apos;m also glad to hear from you about the writing, about
+          running weekly build challenges like the ones I ran for Auburn&apos;s Web Development
+          Club, or about anything on the about page. Questions about a project, a bug, or work:
+          email is the surest way to reach me.
+        </p>
+      </div>
 
       <ul className="space-y-6">
         {LINKS.map((link) => (

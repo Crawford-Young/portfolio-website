@@ -12,7 +12,7 @@ export type HubIntro = (typeof HUB_INTROS)[number]
 
 // Draft intros may carry `[OWNER: question]` placeholders for facts the repo doesn't hold;
 // they are questions to the owner, not content, so they never count toward a floor.
-const OWNER_PLACEHOLDER = /\[OWNER:[^\]]*\]/g
+const OWNER_PLACEHOLDER = /\[OWNER:[^\]]*\]/gi
 
 const CONTENT_DIR = join(process.cwd(), 'src', 'content')
 

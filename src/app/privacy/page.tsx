@@ -5,6 +5,14 @@ import { Separator } from '@/lib/ui'
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'What crawfordyoung.dev collects, why, and what you can do about it.',
+  alternates: { canonical: '/privacy' },
+  openGraph: {
+    title: 'Privacy Policy',
+    description: 'What crawfordyoung.dev collects, why, and what you can do about it.',
+    url: '/privacy',
+    siteName: 'Crawford Young',
+    type: 'website',
+  },
 }
 
 const EFFECTIVE_DATE = 'July 28, 2026'

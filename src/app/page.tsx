@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { Hero } from '@/components/home/hero'
@@ -9,6 +10,13 @@ import { HobbiesTeaserCard } from '@/components/home/hobbies-teaser-card'
 import { ContactCard } from '@/components/home/contact-card'
 import { GitHubStatsCard } from '@/components/home/github-stats-card'
 import { projects } from '@/data/projects'
+
+// Canonical lives here, not in the root layout: a layout-level canonical would be
+// inherited by any future page that forgets its own and point it at the home page.
+// og:url for '/' comes from the root layout's openGraph block.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+}
 
 export default function HomePage() {
   const flagships = projects.filter((p) => p.flagship)

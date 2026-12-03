@@ -20,12 +20,11 @@ export function SplitText({ text, className, delay = 0 }: SplitTextProps) {
     )
 
   const words = text.split(' ')
-  let running = 0
-  const offsets = words.map((w) => {
-    const o = running
-    running += w.length
-    return o
-  })
+  // Character offset of each word's first letter, so the stagger runs across the whole line.
+  const offsets = words.reduce<number[]>(
+    (acc, w, i) => [...acc, i === 0 ? 0 : acc[i - 1] + words[i - 1].length],
+    []
+  )
 
   return (
     <span className={className} aria-label={text}>

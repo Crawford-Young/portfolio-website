@@ -42,14 +42,14 @@ Personal portfolio site deployed on Vercel. No backend, no database, no auth. St
 
 ## Component Library Consumption
 
-`src/app/globals.css` maps `@crawfordyoung/ui` CSS variables → Tailwind v4 utilities via `@theme inline` — **any new library token needs a mapping line added there after a ui bump.**
+`src/app/globals.css` maps `@crawfordyoung/ui` CSS variables → Tailwind v4 utilities via `@theme inline` — **any new library token needs a mapping line added there after a ui bump.** `tests/unit/theme-tokens.test.ts` enforces it: it reads every RGB colour token from the installed library's `styles.css` and fails on any without a `--color-<token>` line.
 
 The same file also carries three consumer-side patches for gaps in the library, each an upstream-fix candidate — remove the corresponding override once a future `@crawfordyoung/ui` release ships the fix:
 
 | Patch                                                                                     | Why it lives here                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Accordion `@keyframes` + `--animate-accordion-*` tokens in a second `@theme inline` block | The library's Accordion keyframes ship in its Tailwind-v3 preset, which this Tailwind-v4 CSS-first setup does not consume                                                             |
-| `prefers-reduced-motion` guard on `[class*='animate-accordion']`                          | Library Accordion applies `data-[state]:animate-accordion-*` unguarded                                                                                                                |
+| `prefers-reduced-motion` guard on `[class*='animate-accordion']`                          | Library Accordion's own `motion-reduce:animate-none` (still so in 0.39) loses on specificity to its `data-[state=…]:animate-accordion-*` classes, so the animation runs unguarded     |
 | `:root:not(.dark) .text-accent { color: rgb(4 120 87) }`                                  | Library light theme keeps `--accent` at emerald-500 (~2.5:1 on white) — fails WCAG AA as text. Buttons are unaffected: light theme pairs `bg-accent` with black `--accent-foreground` |
 
 ---

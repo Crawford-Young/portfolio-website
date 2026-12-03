@@ -10,18 +10,22 @@ overrides:
   # GHSA-hrr3-gc8f-f4qj, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h,
   # GHSA-333x-w4r6-6crp. Parent: ajv via @commitlint (fast-uri ^3.0.1).
   fast-uri: 3.1.9
-  # 1.x line only: minimatch@3 (eslint and its plugins) needs the 1.x API; forcing 5.x onto it
+  # 1.x line only: minimatch@3 (eslint-plugin-import, -jsx-a11y, -react) needs the 1.x API; forcing 5.x onto it
   # breaks brace globs ("expand is not a function"). minimatch@11 already requires ^5.0.12.
   # GHSA-q2hr-2g5m-vwhr, GHSA-qhr7-859c-m2p7, GHSA-6j4f-fj2g-mc7p, GHSA-rgw5-rvv9-x895,
   # GHSA-mh99-v99m-4gvg, GHSA-3jxr-9vmj-r5cp, GHSA-f886-m6hf-6m8v, GHSA-v6h2-p8h4-qcjw.
   # Parent: minimatch@3 (brace-expansion ^1.1.7).
   brace-expansion@1: 1.1.22
   # GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv,
-  # GHSA-r825-w8mm-5pxw (and older 7.3.x). Parents: vitest, @vitejs/plugin-react (vite ^7).
+  # GHSA-r825-w8mm-5pxw (and older 7.3.x). Parents: vitest and @vitest/mocker
+  # (peer ^6.4.0 || ^7 || ^8 / ^6 || ^7 || ^8), @vitejs/plugin-react (peer ^8), vite-tsconfig-paths
+  # (peer *). On the 8.x line because @vitejs/plugin-react 6 requires it.
   vite: 8.4.1
-  # GHSA-g7r4-m6w7-qqqr. Parent: vite (esbuild ^0.27.0 || ^0.28.0).
+  # GHSA-g7r4-m6w7-qqqr. Parents: vite (optional peer ^0.27.0 || ^0.28.0), terser-webpack-plugin
+  # (optional peer, no range).
   esbuild: 0.28.1
-  # GHSA-4x5r-pxfx-6jf8. Parents: @vitejs/plugin-react, styled-jsx.
+  # GHSA-4x5r-pxfx-6jf8. Parents: eslint-plugin-react-hooks (^7.24.4), styled-jsx (optional peer,
+  # no range).
   '@babel/core': 7.29.7
   # GHSA-2883-xcg3-v3hh, GHSA-5p4m-2wfm-xmqj, GHSA-52cp-r559-cp3m (and older 4.x).
   # Parent: cosmiconfig (js-yaml ^4.1.0).

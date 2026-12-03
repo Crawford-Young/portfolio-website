@@ -60,6 +60,7 @@ describe('usePrefersReducedMotion', () => {
 
 describe('usePrefersReducedMotion on the server', () => {
   it('renders as motion-allowed, since the server cannot read the preference', async () => {
+    mockMatchMedia(true)
     const { renderToString } = await import('react-dom/server')
     const { createElement } = await import('react')
     function Probe() {

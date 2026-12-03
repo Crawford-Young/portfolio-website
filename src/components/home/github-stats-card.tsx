@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { Card, CardContent } from '@/lib/ui'
 import { GlowCard } from '@/components/effects/glow-card'
-import { Github } from 'lucide-react'
+import { GithubIcon } from '@/components/icons/brand-icons'
 import { getGitHubProfile, getGitHubStars } from '@/server/queries/github'
 
 const BADGES = ['Quickdraw', 'Pull Shark', 'YOLO']
@@ -23,7 +23,7 @@ export async function GitHubStatsCard() {
       <Card className="h-full bg-surface border-border">
         <CardContent className="p-6 flex flex-col gap-4">
           <div className="flex items-center gap-2">
-            <Github className="h-3.5 w-3.5 text-accent" />
+            <GithubIcon className="h-3.5 w-3.5 text-accent" />
             <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em]">
               GitHub
             </p>

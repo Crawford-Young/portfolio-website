@@ -115,4 +115,4 @@ All other workspace DoD items remain required.
 
 ## Hosting (GCP move)
 
-Production is still Vercel. `apphosting.yaml` prepares Firebase App Hosting (Cloud Run underneath): scale-to-zero, `GITHUB_TOKEN` from Secret Manager (runtime only, ISR fetches), `NEXT_PUBLIC_ADSENSE_CLIENT` at build time. `@vercel/analytics` and `@vercel/speed-insights` do nothing off Vercel; drop or replace them at cutover. `engines.node` is `>=22` (App Hosting's floor).
+Production is still Vercel. `apphosting.yaml` prepares Firebase App Hosting (Cloud Run underneath): scale-to-zero, `GITHUB_TOKEN` from Secret Manager (runtime only, ISR fetches), `NEXT_PUBLIC_ADSENSE_CLIENT` at build time. `@vercel/analytics` and `@vercel/speed-insights` do nothing off Vercel; drop or replace them at cutover. `engines.node` is `>=22` (App Hosting's floor). The dev toolchain needs more: Node 22.22.1+ (lint-staged 17; @commitlint/cli 21 needs 22.12), or 24 / 26+ (vitest 5 skips 23 and 25). That floor is documented in the README, not encoded in `engines`, so don't raise `engines.node` to match it.

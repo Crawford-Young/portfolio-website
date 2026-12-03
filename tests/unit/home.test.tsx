@@ -74,6 +74,10 @@ describe('HomePage', () => {
     render(<HomePage />)
     expect(screen.getByAltText('Crawford Young')).toBeInTheDocument()
   })
+  it('sizes the fill avatar to its fixed 48px (w-12) box at every breakpoint', () => {
+    render(<HomePage />)
+    expect(screen.getByAltText('Crawford Young')).toHaveAttribute('sizes', '48px')
+  })
   it('renders all three flagship sections', () => {
     render(<HomePage />)
     expect(screen.getByRole('heading', { name: 'Cybond' })).toBeInTheDocument()

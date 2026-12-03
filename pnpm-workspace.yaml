@@ -24,8 +24,8 @@ overrides:
   brace-expansion@1: 1.1.22
   # GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, GHSA-587h-7wmj-h5pm, GHSA-698v-4r3x-3vcv,
   # GHSA-r825-w8mm-5pxw (and older 7.3.x). Parents: vitest and @vitest/mocker
-  # (peer ^6.4.0 || ^7 || ^8 / ^6 || ^7 || ^8), @vitejs/plugin-react (peer ^8), vite-tsconfig-paths
-  # (peer *). On the 8.x line because @vitejs/plugin-react 6 requires it.
+  # (peer ^6.4.0 || ^7 || ^8 / ^6 || ^7 || ^8), @vitejs/plugin-react (peer ^8). On the 8.x line
+  # because @vitejs/plugin-react 6 requires it.
   vite: 8.4.1
   # GHSA-g7r4-m6w7-qqqr. Parents: vite (optional peer ^0.27.0 || ^0.28.0), terser-webpack-plugin
   # (optional peer, no range).

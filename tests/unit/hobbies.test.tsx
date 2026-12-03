@@ -12,6 +12,10 @@ vi.mock('motion/react', () => ({
   },
 }))
 
+vi.mock('@/content/hubs/hobbies.mdx', () => ({
+  default: () => <p>hobbies hub intro</p>,
+}))
+
 describe('HobbiesPage', () => {
   it('renders heading', () => {
     render(<HobbiesPage />)
@@ -38,5 +42,15 @@ describe('HobbiesPage', () => {
     render(<HobbiesPage />)
     const imgs = screen.getAllByRole('img')
     expect(imgs.length).toBeGreaterThanOrEqual(4)
+  })
+
+  it('renders the hub intro between the heading and the first card', () => {
+    render(<HobbiesPage />)
+    const intro = screen.getByText('hobbies hub intro')
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.compareDocumentPosition(intro)).toBe(Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(intro.compareDocumentPosition(screen.getByRole('heading', { name: 'Outdoors' }))).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING
+    )
   })
 })

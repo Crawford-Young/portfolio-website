@@ -4,6 +4,8 @@ import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { Card, CardContent } from '@/lib/ui'
 import { Spotlight } from '@/components/effects/spotlight'
 import { GlowCard } from '@/components/effects/glow-card'
+import { Prose } from '@/components/writing/prose'
+import WritingIntro from '@/content/hubs/writing.mdx'
 import { collections, STORY, writingPath } from '@/data/writing'
 
 const SUBSTACK_URL = 'https://crawfordyoung.substack.com/'
@@ -38,6 +40,11 @@ export default function WritingPage(): React.JSX.Element {
           </p>
         </div>
       </Spotlight>
+      <div className="mb-12 max-w-2xl px-2">
+        <Prose>
+          <WritingIntro />
+        </Prose>
+      </div>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {collections.map((collection) => (
           <GlowCard key={collection.slug} className="h-full">

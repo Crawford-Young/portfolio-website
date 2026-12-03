@@ -16,9 +16,11 @@ test('html opts into smooth-scroll handling on route transitions', async ({ page
 test('projects page lists all projects', async ({ page }) => {
   await page.goto('/projects')
   await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible()
-  await expect(page.getByText('@crawfordyoung/ui Component Library')).toBeVisible()
-  await expect(page.getByText('Cybond')).toBeVisible()
-  await expect(page.getByText('HTML Idle Game')).toBeVisible()
+  await expect(
+    page.getByRole('heading', { name: '@crawfordyoung/ui Component Library', level: 2 })
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cybond', level: 2 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'HTML Idle Game', level: 2 })).toBeVisible()
 })
 
 test('component library card shows live and npm links', async ({ page }) => {

@@ -1,6 +1,8 @@
 import type { Metadata } from 'next'
 import { Spotlight } from '@/components/effects/spotlight'
 import { ProjectCard } from '@/components/projects/project-card'
+import { Prose } from '@/components/writing/prose'
+import ProjectsIntro from '@/content/hubs/projects.mdx'
 import { projects } from '@/data/projects'
 
 export const metadata: Metadata = {
@@ -32,6 +34,11 @@ export default function ProjectsPage() {
           </p>
         </div>
       </Spotlight>
+      <div className="mb-12 max-w-2xl px-2">
+        <Prose>
+          <ProjectsIntro />
+        </Prose>
+      </div>
       <div className="flex flex-col gap-4 mb-8">
         {flagships.map((p) => (
           <ProjectCard key={p.slug} project={p} featured />

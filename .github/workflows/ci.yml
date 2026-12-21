@@ -87,6 +87,11 @@ jobs:
           node-version: 22
           cache: pnpm
 
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
       - name: Install just
         uses: extractions/setup-just@v4
 
@@ -125,6 +130,11 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
 
       - name: Install just
         uses: extractions/setup-just@v4

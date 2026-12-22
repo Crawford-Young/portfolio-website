@@ -68,7 +68,7 @@ export function PillNav() {
       <header className="fixed top-0 inset-x-0 z-50 hidden md:flex h-16 items-center justify-between px-6 bg-background/80 backdrop-blur-md border-b border-border/60">
         <Link
           href="/"
-          aria-label="Crawford Young — home"
+          aria-label="CY — Crawford Young home"
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-sm font-bold tracking-tight text-foreground hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           CY
@@ -100,7 +100,7 @@ export function PillNav() {
       <header className="fixed top-0 inset-x-0 z-50 flex md:hidden h-16 items-center justify-between px-6 bg-background/80 backdrop-blur-md border-b border-border/60">
         <Link
           href="/"
-          aria-label="Crawford Young — home"
+          aria-label="CY — Crawford Young home"
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-sm font-bold tracking-tight text-foreground hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           CY

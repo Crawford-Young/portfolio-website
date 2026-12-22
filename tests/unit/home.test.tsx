@@ -60,7 +60,7 @@ describe('HomePage', () => {
     render(<HomePage />)
     expect(screen.getByRole('link', { name: /email me/i })).toHaveAttribute(
       'href',
-      'mailto:crawfordyoung248@gmail.com'
+      'mailto:hello@crawfordyoung.dev'
     )
   })
   it('has link to hobbies', () => {

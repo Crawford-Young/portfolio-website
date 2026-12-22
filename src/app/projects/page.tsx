@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { EmptyState } from '@/lib/ui'
 import { Spotlight } from '@/components/effects/spotlight'
 import { ProjectCard } from '@/components/projects/project-card'
 import { Prose } from '@/components/writing/prose'
@@ -21,10 +22,12 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   const flagships = projects.filter((p) => p.flagship)
   const rest = projects.filter((p) => !p.flagship)
+  const hasProjects = flagships.length > 0 || rest.length > 0
+
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
-      <Spotlight className="rounded-2xl mb-12">
-        <div className="py-12 px-2">
+      <Spotlight className="rounded-2xl mb-6">
+        <div className="py-8 px-2">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">
             Selected work
           </p>
@@ -34,21 +37,31 @@ export default function ProjectsPage() {
           </p>
         </div>
       </Spotlight>
-      <div className="mb-12 max-w-2xl px-2">
+      <div className="mb-8 max-w-2xl px-2">
         <Prose as="div">
           <ProjectsIntro />
         </Prose>
       </div>
-      <div className="flex flex-col gap-4 mb-8">
-        {flagships.map((p) => (
-          <ProjectCard key={p.slug} project={p} featured />
-        ))}
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {rest.map((p) => (
-          <ProjectCard key={p.slug} project={p} />
-        ))}
-      </div>
+      {hasProjects ? (
+        <>
+          {flagships.length > 0 && (
+            <div className="flex flex-col gap-4 mb-8">
+              {flagships.map((p) => (
+                <ProjectCard key={p.slug} project={p} featured />
+              ))}
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {rest.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        <EmptyState message="No projects listed yet." />
+      )}
     </div>
   )
 }

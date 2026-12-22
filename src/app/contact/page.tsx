@@ -69,12 +69,12 @@ export default function ContactPage() {
       <ul className="space-y-6">
         {LINKS.map((link) => (
           <li key={link.id} className="flex items-start gap-4">
-            <link.icon className="h-5 w-5 mt-0.5 text-accent shrink-0" aria-hidden="true" />
+            <link.icon className="h-4 w-4 mt-1 text-accent shrink-0" aria-hidden="true" />
             <div>
               <Link
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                className="font-medium text-foreground underline underline-offset-4"
+                className="font-medium text-foreground underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {link.label}
               </Link>

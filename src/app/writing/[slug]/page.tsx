@@ -42,7 +42,7 @@ export default async function WritingPiecePage({ params }: Params) {
     <div className="mx-auto max-w-2xl px-6 py-16">
       <Link
         href="/writing"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
+        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft className="h-4 w-4" /> Back to writing
       </Link>

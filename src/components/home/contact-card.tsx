@@ -15,12 +15,12 @@ export function ContactCard() {
             Open to opportunities, collaborations, and interesting conversations.
           </p>
           <div className="flex flex-col gap-2 mt-auto">
-            <Button asChild variant="default" size="sm" className="w-full justify-start gap-2">
-              <a href="mailto:crawfordyoung248@gmail.com">
+            <Button asChild variant="default" className="w-full justify-start gap-2 min-h-11">
+              <a href="mailto:hello@crawfordyoung.dev">
                 <Mail className="h-4 w-4" /> Email me
               </a>
             </Button>
-            <Button asChild variant="outline" size="sm" className="w-full justify-start gap-2">
+            <Button asChild variant="outline" className="w-full justify-start gap-2 min-h-11">
               <a
                 href="https://www.linkedin.com/in/crawford-young/"
                 target="_blank"

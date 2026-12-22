@@ -21,21 +21,22 @@ export function FlagshipSection({
       )}
     >
       {project.screenshot && (
-        <div className="w-full md:w-1/2 shrink-0 rounded-xl border border-border/60 overflow-hidden shadow-2xl shadow-black/30">
+        <div className="w-full md:w-1/2 shrink-0 rounded-xl border border-border bg-surface p-1.5 shadow-lg overflow-hidden">
           <Image
             src={project.screenshot}
             alt={`${project.title} screenshot`}
             width={1440}
             height={900}
-            // The 1px-bordered box's inner width: md:w-1/2 of the max-w-5xl px-6 column is 486px
-            // once full width (1024px+) as measured, half the viewport minus px-6 and the 2px of
-            // border below that, and the viewport minus px-6 and border on phones. calc() rather
-            // than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a bare 100vw drops
-            // every candidate under 640w, and doesn't match vw after `(` (a Next quirk an upgrade
-            // could change). tests/e2e/image-sizes.spec.ts checks the chosen candidate against
-            // Next's full candidate list, so a changed quirk or a stale slot fails there.
-            sizes="(min-width: 1024px) 486px, (min-width: 768px) calc(50vw - 26px), calc(100vw - 50px)"
-            className="w-full h-auto"
+            // The 1px-bordered + p-1.5 (12px) bezel's inner width: md:w-1/2 of the max-w-5xl px-6
+            // column is 474px once full width (1024px+), half the viewport minus px-6, border, and
+            // bezel padding below that, and the viewport minus px-6, border, and bezel padding on
+            // phones. calc() rather than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a
+            // bare 100vw drops every candidate under 640w, and doesn't match vw after `(` (a Next
+            // quirk an upgrade could change). tests/e2e/image-sizes.spec.ts checks the chosen
+            // candidate against Next's full candidate list, so a changed quirk or a stale slot fails
+            // there.
+            sizes="(min-width: 1024px) 474px, (min-width: 768px) calc(50vw - 38px), calc(100vw - 62px)"
+            className="w-full h-auto rounded-lg"
           />
         </div>
       )}
@@ -52,23 +53,23 @@ export function FlagshipSection({
         </div>
         <div className="flex flex-wrap gap-3">
           {project.url && (
-            <Button asChild>
+            <Button asChild className="min-h-11">
               <a href={project.url} target="_blank" rel="noreferrer">
                 {project.ctaLabel ?? 'Try it live'} <ExternalLink className="h-4 w-4" />
               </a>
             </Button>
           )}
           {project.repo && (
-            <Button asChild variant="ghost">
+            <Button asChild variant="ghost" className="min-h-11">
               <a href={project.repo} target="_blank" rel="noreferrer">
-                <GithubIcon className="h-4 w-4" /> GitHub
+                <GithubIcon className="h-4 w-4" /> View on GitHub
               </a>
             </Button>
           )}
           {project.npm && (
-            <Button asChild variant="ghost">
+            <Button asChild variant="ghost" className="min-h-11">
               <a href={project.npm} target="_blank" rel="noreferrer">
-                <Package className="h-4 w-4" /> npm
+                <Package className="h-4 w-4" /> Open npm
               </a>
             </Button>
           )}

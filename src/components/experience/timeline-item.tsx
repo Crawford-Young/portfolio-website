@@ -26,7 +26,9 @@ export function WorkTimelineItem({
             <Badge variant="secondary" className="text-xs">
               {item.type}
             </Badge>
-            <span className="text-xs text-muted-foreground">{item.period}</span>
+            <span className="text-xs font-mono tabular-nums text-muted-foreground">
+              {item.period}
+            </span>
           </div>
         </div>
         <p className="text-xs text-muted-foreground mt-1">{item.location}</p>
@@ -34,7 +36,7 @@ export function WorkTimelineItem({
           <div className="rounded-lg border border-border/30 bg-surface/30 px-4 py-3 inline-flex gap-8 mt-4 mb-3">
             {item.stats.map((s) => (
               <div key={s.label}>
-                <p className="text-2xl font-bold text-accent">
+                <p className="text-2xl font-bold font-mono tabular-nums text-accent">
                   <CountUp to={s.value} suffix={s.suffix} />
                 </p>
                 <p className="text-xs text-muted-foreground">{s.label}</p>
@@ -76,7 +78,9 @@ export function EducationTimelineItem({
             <h2 className="font-semibold text-foreground tracking-tight">{item.institution}</h2>
             <p className="text-sm text-muted-foreground">{item.degree}</p>
           </div>
-          <span className="text-xs text-muted-foreground shrink-0">{item.period}</span>
+          <span className="text-xs font-mono tabular-nums text-muted-foreground shrink-0">
+            {item.period}
+          </span>
         </div>
         {item.achievements && (
           <div className="flex flex-wrap gap-1.5 mt-3">

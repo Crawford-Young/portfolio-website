@@ -1,5 +1,13 @@
 import Link from 'next/link'
-import { Card, CardContent, Badge } from '@/lib/ui'
+import {
+  Card,
+  CardContent,
+  Badge,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/lib/ui'
 import { GlowCard } from '@/components/effects/glow-card'
 import { ArrowUpRight, ExternalLink, Package } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/brand-icons'
@@ -14,19 +22,26 @@ export function ProjectCard({
 }) {
   return (
     <GlowCard className="h-full">
-      <Card className="h-full bg-surface/40 backdrop-blur-md border-border/60 hover:border-border transition-colors group">
+      <Card className="h-full transition-colors motion-reduce:transition-none group">
         <CardContent className="p-6 flex flex-col gap-4 h-full">
           <div className="flex items-start justify-between">
             <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
               {project.title}
             </h2>
-            <Link
-              href={`/projects/${project.slug}`}
-              aria-label={`View ${project.title}`}
-              className="shrink-0"
-            >
-              <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors" />
-            </Link>
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    aria-label={`View ${project.title}`}
+                    className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </Link>
+                </TooltipTrigger>
+                <TooltipContent>View {project.title}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed flex-1">
             {featured && project.pitch ? project.pitch : project.description}
@@ -38,15 +53,15 @@ export function ProjectCard({
               </Badge>
             ))}
           </div>
-          <div className="flex gap-4">
+          <div className="flex flex-wrap gap-2">
             {project.repo && (
               <a
                 href={project.repo}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 px-2 -ml-2 rounded-md text-xs text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <GithubIcon className="h-3 w-3" /> Source
+                <GithubIcon className="h-4 w-4" /> View source
               </a>
             )}
             {project.url && (
@@ -54,9 +69,9 @@ export function ProjectCard({
                 href={project.url}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 px-2 rounded-md text-xs text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <ExternalLink className="h-3 w-3" /> Live
+                <ExternalLink className="h-4 w-4" /> Open live site
               </a>
             )}
             {project.npm && (
@@ -64,9 +79,9 @@ export function ProjectCard({
                 href={project.npm}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                className="inline-flex min-h-11 items-center gap-1.5 px-2 rounded-md text-xs text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Package className="h-3 w-3" /> npm
+                <Package className="h-4 w-4" /> Open npm
               </a>
             )}
           </div>

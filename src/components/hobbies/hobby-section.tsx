@@ -12,11 +12,10 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
   return (
     <section
       className={cn(
-        'relative rounded-2xl border border-border/60 overflow-hidden',
+        'relative rounded-xl border border-border bg-card shadow overflow-hidden',
         'flex flex-col md:flex-row items-start gap-8 p-8 md:p-10',
-        'bg-surface/40 backdrop-blur-md',
         'motion-safe:transition-shadow motion-safe:duration-300',
-        'hover:border-border hover:shadow-lg hover:shadow-black/20',
+        'hover:shadow-lg',
         reverse && 'md:flex-row-reverse'
       )}
       style={{ boxShadow: `0 1px 0 0 ${hobby.accentColor} inset` }}

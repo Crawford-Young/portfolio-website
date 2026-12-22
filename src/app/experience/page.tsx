@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { Separator } from '@/lib/ui'
-import { WorkTimelineItem } from '@/components/experience/timeline-item'
-import { EducationTimelineItem } from '@/components/experience/timeline-item'
+import { EmptyState, Separator } from '@/lib/ui'
+import { WorkTimelineItem, EducationTimelineItem } from '@/components/experience/timeline-item'
 import { workExperience, education } from '@/data/experience'
 
 export const metadata: Metadata = {
@@ -32,9 +31,13 @@ export default function ExperiencePage() {
         <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-8">
           Work
         </p>
-        {workExperience.map((item, i) => (
-          <WorkTimelineItem key={item.id} item={item} isLast={i === workExperience.length - 1} />
-        ))}
+        {workExperience.length > 0 ? (
+          workExperience.map((item, i) => (
+            <WorkTimelineItem key={item.id} item={item} isLast={i === workExperience.length - 1} />
+          ))
+        ) : (
+          <EmptyState message="No work experience listed yet." />
+        )}
       </section>
 
       <Separator className="my-12" />
@@ -43,9 +46,13 @@ export default function ExperiencePage() {
         <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-8">
           Education
         </p>
-        {education.map((item, i) => (
-          <EducationTimelineItem key={item.id} item={item} isLast={i === education.length - 1} />
-        ))}
+        {education.length > 0 ? (
+          education.map((item, i) => (
+            <EducationTimelineItem key={item.id} item={item} isLast={i === education.length - 1} />
+          ))
+        ) : (
+          <EmptyState message="No education listed yet." />
+        )}
       </section>
     </div>
   )

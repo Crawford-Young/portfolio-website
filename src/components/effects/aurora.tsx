@@ -7,10 +7,10 @@ type AuroraColor = 'emerald' | 'indigo' | 'amber' | 'pink'
 type AuroraIntensity = 'subtle' | 'medium' | 'strong'
 
 const COLOR_MAP: Record<AuroraColor, [string, string, string]> = {
-  emerald: ['16,185,129', '5,150,105', '16,185,129'],
-  indigo: ['99,102,241', '79,70,229', '99,102,241'],
-  amber: ['245,158,11', '217,119,6', '245,158,11'],
-  pink: ['236,72,153', '219,39,119', '236,72,153'],
+  emerald: ['var(--accent)', 'var(--accent-active)', 'var(--accent)'],
+  indigo: ['99 102 241', '79 70 229', '99 102 241'],
+  amber: ['245 158 11', '217 119 6', '245 158 11'],
+  pink: ['236 72 153', '219 39 119', '236 72 153'],
 }
 
 const OPACITY_MAP: Record<AuroraIntensity, { a: string; b: string; c: string }> = {
@@ -40,9 +40,9 @@ export function Aurora({ className, color = 'emerald', intensity = 'subtle' }: A
           position: 'absolute',
           inset: 0,
           background: `
-            radial-gradient(ellipse 80% 50% at 50% -10%, rgba(${c1},${a}), transparent),
-            radial-gradient(ellipse 50% 40% at 20% 60%, rgba(${c2},${b}), transparent),
-            radial-gradient(ellipse 50% 40% at 80% 40%, rgba(${c3},${c}), transparent)
+            radial-gradient(ellipse 80% 50% at 50% -10%, rgb(${c1} / ${a}), transparent),
+            radial-gradient(ellipse 50% 40% at 20% 60%, rgb(${c2} / ${b}), transparent),
+            radial-gradient(ellipse 50% 40% at 80% 40%, rgb(${c3} / ${c}), transparent)
           `,
           animation: reduced ? 'none' : 'cy-aurora 12s ease-in-out infinite alternate',
         }}

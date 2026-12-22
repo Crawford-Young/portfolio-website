@@ -6,7 +6,7 @@ export const hobbies: Hobby[] = [
     title: 'Outdoors',
     description:
       'Hiking, camping, and being out in nature whenever possible. Spent summers at Camp Rockmont in the Blue Ridge Mountains — that love for the outdoors never left.',
-    accentColor: 'rgba(16, 185, 129, 0.15)',
+    accentColor: 'rgb(var(--accent) / 0.15)',
     photo: '/outdoors.jpeg',
     details: [
       {
@@ -40,7 +40,7 @@ export const hobbies: Hobby[] = [
     id: 'instruments',
     title: 'Playing Instruments',
     description: "Started with band in high school and it stuck. I've been playing ever since.",
-    accentColor: 'rgba(99, 102, 241, 0.15)',
+    accentColor: 'rgb(var(--accent) / 0.15)',
     photo: '/instruments.JPG',
     details: [
       {
@@ -74,7 +74,7 @@ export const hobbies: Hobby[] = [
     title: 'Chess',
     description:
       'Competitive since high school. Chess sharpened my thinking in ways that transferred directly to software — pattern recognition, planning ahead, and knowing when to sacrifice for position.',
-    accentColor: 'rgba(245, 158, 11, 0.15)',
+    accentColor: 'rgb(var(--accent) / 0.15)',
     photo: '/chess.png',
     details: [
       {
@@ -96,7 +96,7 @@ export const hobbies: Hobby[] = [
     title: 'Video Games',
     description:
       'Games are part of how I got into programming. Taking apart how a game works — the systems, the feedback loops, the UX — is still one of my favourite ways to think about product design.',
-    accentColor: 'rgba(236, 72, 153, 0.15)',
+    accentColor: 'rgb(var(--accent) / 0.15)',
     photo: '/gaming.JPG',
     details: [
       {
@@ -130,7 +130,7 @@ export const hobbies: Hobby[] = [
     title: 'Writing & Philosophy',
     description:
       'Writing is how I process things. Philosophy is why I think it matters. Camus in particular — absurdism as optimism rather than despair.',
-    accentColor: 'rgba(168, 85, 247, 0.15)',
+    accentColor: 'rgb(var(--accent) / 0.15)',
     photo: '/profilePic.jpg',
     details: [
       {

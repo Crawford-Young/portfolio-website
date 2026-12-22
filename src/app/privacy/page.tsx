@@ -3,11 +3,11 @@ import Link from 'next/link'
 import { Separator } from '@/lib/ui'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy policy',
   description: 'What crawfordyoung.dev collects, why, and what you can do about it.',
   alternates: { canonical: '/privacy' },
   openGraph: {
-    title: 'Privacy Policy',
+    title: 'Privacy policy',
     description: 'What crawfordyoung.dev collects, why, and what you can do about it.',
     url: '/privacy',
     siteName: 'Crawford Young',
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Legal</p>
-      <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-3">Privacy Policy</h1>
+      <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-3">Privacy policy</h1>
       <p className="text-muted-foreground mb-14">Effective {EFFECTIVE_DATE}.</p>
 
       <div className="space-y-12 text-muted-foreground leading-relaxed">

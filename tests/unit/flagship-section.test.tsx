@@ -27,7 +27,7 @@ describe('FlagshipSection', () => {
     render(<FlagshipSection project={project} />)
     expect(screen.getByRole('img', { name: /cybond screenshot/i })).toHaveAttribute(
       'sizes',
-      '(min-width: 1024px) 486px, (min-width: 768px) calc(50vw - 26px), calc(100vw - 50px)'
+      '(min-width: 1024px) 474px, (min-width: 768px) calc(50vw - 38px), calc(100vw - 62px)'
     )
   })
 

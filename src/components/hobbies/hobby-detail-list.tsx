@@ -63,7 +63,7 @@ export function HobbyDetailList({
               <AccordionItem key={d.id} value={d.id} className="border-border/50">
                 <AccordionTrigger className="py-3 hover:no-underline">
                   <span className="flex items-center gap-2">
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                    <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                     {d.label}
                   </span>
                 </AccordionTrigger>
@@ -85,11 +85,11 @@ export function HobbyDetailList({
                 href={d.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 bg-surface/60 px-3 py-2 text-sm transition-colors hover:border-border"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors motion-reduce:transition-none hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Icon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span>{d.label}</span>
-                <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground/60" />
+                <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground/60" />
               </a>
             )
           })}

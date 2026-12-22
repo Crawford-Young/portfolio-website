@@ -102,4 +102,17 @@ describe('SplitText', () => {
     expect(text.childElementCount).toBe(0)
     expect(container.querySelector('[data-delay], [aria-label]')).toBeNull()
   })
+
+  it('renders visible text on SSR without trapping letters at opacity:0', async () => {
+    stubReducedMotion(false)
+    const { renderToString } = await import('react-dom/server')
+    const html = renderToString(
+      <h1>
+        <SplitText text="Hello World" className="headline" />
+      </h1>
+    )
+    expect(html).toContain('Hello World')
+    expect(html).toContain('class="relative headline"')
+    expect(html).not.toContain('opacity:0')
+  })
 })

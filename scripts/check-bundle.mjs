@@ -1,9 +1,9 @@
 // Run after `next build`: fails unless the client chunks carry exactly one copy of framer-motion.
-// @crawfordyoung/ui declares an open `framer-motion >=12` peer, so a re-resolution (Dependabot,
-// a ui bump) can pull in a second framer-motion copy next to motion's and ship it as an extra
-// ~137 KB with nothing else failing. The fingerprint is an entry of the transform alias table in
-// motion-dom (`transformPerspective: "perspective"`). Every framer-motion version pins motion-dom
-// exactly, so each copy brings one table, and the entry survives minification. The bare prop name
+// @crawfordyoung/ui declares an open `framer-motion >=12` peer, so a re-resolution (Dependabot, a
+// ui bump) can pull in a second framer-motion copy next to motion's and ship it as an extra ~137
+// KB with nothing else failing. The fingerprint is an entry of the transform alias table in
+// motion-dom (`transformPerspective: "perspective"`). motion 15 pins motion-dom exactly, so a
+// second version brings its own table, and the entry survives minification. The bare prop name
 // won't do: since motion 15 the on-demand layout chunk mentions it too. Occurrences are counted,
 // not chunks, so two copies bundled into one chunk fail as well. Zero matches fails too: it means
 // the fingerprint went stale and this check is blind, so update or remove it.

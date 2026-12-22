@@ -91,13 +91,9 @@
   }
 }
 
-/* Library Accordion's motion-reduce:animate-none (0,1,0) loses on specificity to data-[state=open]:animate-accordion-* (0,2,0); honor reduced motion here */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  [class*='animate-accordion'] {
-    animation: none !important;
   }
   [data-split-text] [aria-hidden='true'] span {
     opacity: 1 !important;
@@ -110,7 +106,7 @@
 :root:not(.dark) .text-accent,
 :root:not(.dark) .hover\:text-accent:hover,
 :root:not(.dark) .group:hover .group-hover\:text-accent {
-  color: rgb(4 120 87);
+  color: rgb(var(--accent-text));
 }
 
 html {

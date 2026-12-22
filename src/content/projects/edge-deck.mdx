@@ -1,0 +1,25 @@
+## What it is
+
+edge-deck is a fullscreen touch app for one oddly shaped screen: a 2560 by 720 strip display. It has two setups, picked from a rail on the left. Stream controls OBS and shows how the broadcast is doing. Code shows the Claude Code agents I have running, which of them are waiting on me, and my open pull requests and in-progress issues.
+
+When OBS goes live, the app switches to Stream by itself, and when the stream ends it goes back to whichever setup I last tapped. A tap mid-stream still wins.
+
+## How it works
+
+It's a Tauri app, with Rust underneath and React on top. At launch it looks for a display that is exactly 2560 by 720 and fills it. If there isn't one, it opens as an ordinary window.
+
+Touch targets are at least 96 pixels. Ending a stream takes a second tap within four seconds. In the agent graph, tapping a node too small to hit reliably zooms in on it first, and only a node big enough to tap does anything. For a local session, that means bringing its terminal window to the front.
+
+Windows normally moves the mouse cursor to wherever you touch, so a tap would leave it stranded on the strip. A background thread remembers where the real mouse last was and puts the cursor back about 50 milliseconds after the last finger lifts.
+
+The agent data comes from the engine inside Strate, my other desktop app, which edge-deck runs in its own process with its own database. The graph is laid out by a small physics simulation, and those are sensitive: the tests and the app run on different JavaScript engines, whose sine and cosine can disagree in the last few bits. So the layout uses its own versions, built from plain arithmetic, and the same agents settle in the same places in both.
+
+## Where it stands
+
+The Code setup shows live data, and the OBS side can switch scenes, mute audio, and start or stop streaming and recording.
+
+Twitch is the unfinished half. Sign-in, chat, follows, subs, raids and viewer counts are all written and tested against scripted stand-ins for Twitch, but the app has no Twitch client ID yet. Until it does, the chat and events panels say Twitch isn't set up yet.
+
+The cursor trick has an asterisk too. In a live check the cursor never appeared on the strip at all, so nothing proved my code was what kept it off. The README lists the control test that would settle it.
+
+Rows in the GitHub panel can't be tapped yet. The app is Windows only, there's no packaged release, and running it means building from source.

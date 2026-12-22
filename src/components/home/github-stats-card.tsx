@@ -13,7 +13,7 @@ export async function GitHubStatsCard() {
   const stats = unavailable
     ? []
     : [
-        { label: 'Stars', value: String(starsResult.stars) },
+        ...(starsResult.stars > 0 ? [{ label: 'Stars', value: String(starsResult.stars) }] : []),
         { label: 'Repos', value: String(profile.repos) },
         { label: 'Followers', value: String(profile.followers) },
       ]

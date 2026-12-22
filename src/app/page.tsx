@@ -10,21 +10,38 @@ import { AboutCard } from '@/components/home/about-card'
 import { HobbiesTeaserCard } from '@/components/home/hobbies-teaser-card'
 import { ContactCard } from '@/components/home/contact-card'
 import { GitHubStatsCard } from '@/components/home/github-stats-card'
-import { projects } from '@/data/projects'
+import { projects, projectSections } from '@/data/projects'
+import { SITE_OPEN_GRAPH } from '@/lib/page-metadata'
+import { homeStructuredData, serializeJsonLd } from '@/lib/structured-data'
+
+const HOME_PROJECTS_PER_SECTION = 4
 
 // Canonical lives here, not in the root layout: a layout-level canonical would be
 // inherited by any future page that forgets its own and point it at the home page.
-// og:url for '/' comes from the root layout's openGraph block.
+// The title and description for '/' come from the root layout; the openGraph block is
+// repeated here so the share image is served from SITE_URL (see SITE_OPEN_GRAPH).
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
+  openGraph: SITE_OPEN_GRAPH,
 }
 
 export default function HomePage() {
   const flagships = projects.filter((p) => p.flagship)
-  const rest = projects.filter((p) => !p.flagship)
+  const moreSections = projectSections
+    .map((section) => ({
+      ...section,
+      items: projects
+        .filter((p) => !p.flagship && p.category === section.category)
+        .slice(0, HOME_PROJECTS_PER_SECTION),
+    }))
+    .filter((section) => section.items.length > 0)
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeStructuredData) }}
+      />
       <Hero />
       <div className="mx-auto max-w-5xl px-6 pb-16 flex flex-col gap-20">
         {/* Flagship showcases */}
@@ -38,21 +55,25 @@ export default function HomePage() {
           <EmptyState message="No featured projects yet." />
         )}
 
-        {/* Other projects */}
-        <section>
-          <h2 className="text-xl font-semibold tracking-tight mb-6">More projects</h2>
-          {rest.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {rest.map((p) => (
-                <ProjectCard key={p.slug} project={p} />
-              ))}
-            </div>
+        {/* Other projects, a few per section; /projects has them all */}
+        <section className="flex flex-col gap-12">
+          {moreSections.length > 0 ? (
+            moreSections.map(({ category, title, items }) => (
+              <div key={category}>
+                <h2 className="text-xl font-semibold tracking-tight mb-6">{title}</h2>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {items.map((p) => (
+                    <ProjectCard key={p.slug} project={p} />
+                  ))}
+                </div>
+              </div>
+            ))
           ) : (
             <EmptyState message="No additional projects yet." />
           )}
           <Link
             href="/projects"
-            className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="-mt-6 inline-flex min-h-11 self-start items-center gap-1.5 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             All projects <ArrowRight className="h-4 w-4" />
           </Link>

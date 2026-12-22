@@ -2,19 +2,15 @@ import type { Metadata } from 'next'
 import { EmptyState, Separator } from '@/lib/ui'
 import { WorkTimelineItem, EducationTimelineItem } from '@/components/experience/timeline-item'
 import { workExperience, education } from '@/data/experience'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Experience',
-  description: 'Work history and education for Crawford Young.',
-  alternates: { canonical: '/experience' },
-  openGraph: {
-    title: 'Experience',
-    description: 'Work history and education for Crawford Young.',
-    url: '/experience',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
-}
+  description:
+    'Where Crawford Young has worked and studied: software engineering at Aderant and FloQast, summers at Camp Rockmont, and computer science at Auburn University.',
+  path: '/experience',
+  type: 'website',
+})
 
 export default function ExperiencePage() {
   return (

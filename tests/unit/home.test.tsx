@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import HomePage from '@/app/page'
+import { projects, projectSections } from '@/data/projects'
 
 vi.mock('next/image', () => ({
   default: ({
@@ -83,10 +84,19 @@ describe('HomePage', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: "Cy's Music" })).toBeInTheDocument()
   })
-  it('renders non-flagship projects in the More projects grid', () => {
+  it('shows a few non-flagship projects per section, web apart from games', () => {
     render(<HomePage />)
-    expect(screen.getByRole('heading', { name: /more projects/i })).toBeInTheDocument()
-    expect(screen.getByText('Chess Puzzle Generator')).toBeInTheDocument()
+    for (const { category, title } of projectSections) {
+      const group = screen.getByRole('heading', { level: 2, name: title }).parentElement
+      const shown = within(group as HTMLElement)
+        .getAllByRole('heading', { level: 3 })
+        .map((h) => h.textContent)
+      const eligible = projects
+        .filter((p) => !p.flagship && p.category === category)
+        .map((p) => p.title)
+      expect(shown).toEqual(eligible.slice(0, 4))
+    }
+    expect(screen.getByRole('link', { name: /all projects/i })).toHaveAttribute('href', '/projects')
   })
   it('keeps the contact anchor for nav', () => {
     const { container } = render(<HomePage />)

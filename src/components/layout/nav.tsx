@@ -48,9 +48,12 @@ export function PillNav() {
     const onBreakpoint = (e: MediaQueryListEvent) => {
       if (e.matches) setOpen(false)
     }
+    // Back and Forward (Android's back gesture too) change the page without a click in here.
+    const onHistory = () => setOpen(false)
 
     document.addEventListener('keydown', onKeyDown)
     desktop.addEventListener('change', onBreakpoint)
+    window.addEventListener('popstate', onHistory)
     return () => {
       document.body.style.overflow = previousOverflow
       covered.forEach((element) => {
@@ -58,6 +61,7 @@ export function PillNav() {
       })
       document.removeEventListener('keydown', onKeyDown)
       desktop.removeEventListener('change', onBreakpoint)
+      window.removeEventListener('popstate', onHistory)
     }
   }, [open])
 
@@ -128,7 +132,7 @@ export function PillNav() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col items-center justify-center gap-6"
+          className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col items-center justify-center-safe gap-6 overflow-y-auto py-16"
         >
           {NAV_LINKS.map(({ href, label }, index) => (
             <Link

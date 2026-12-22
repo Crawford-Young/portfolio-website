@@ -6,6 +6,7 @@ import { ArrowLeft, ExternalLink, Package } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/brand-icons'
 import { Prose } from '@/components/writing/prose'
 import { projects } from '@/data/projects'
+import { pageMetadata } from '@/lib/page-metadata'
 import { projectContent } from './content-map'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -18,18 +19,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params
   const project = projects.find((p) => p.slug === slug)
   if (!project) return { title: 'Not found' }
-  return {
+  return pageMetadata({
     title: project.title,
     description: project.description,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      title: project.title,
-      description: project.description,
-      url: `/projects/${project.slug}`,
-      siteName: 'Crawford Young',
-      type: 'article',
-    },
-  }
+    path: `/projects/${project.slug}`,
+    type: 'article',
+  })
 }
 
 export default async function ProjectDetailPage({ params }: Params) {
@@ -52,6 +47,7 @@ export default async function ProjectDetailPage({ params }: Params) {
       <h1 className="text-3xl md:text-4xl font-bold tracking-[-0.03em]">{project.title}</h1>
       <p className="mt-4 text-muted-foreground leading-relaxed">{project.description}</p>
       <div className="flex flex-wrap gap-2 mt-6">
+        {project.inProgress && <Badge variant="outline">In progress</Badge>}
         {project.tech.map((t) => (
           <Badge key={t} variant="secondary">
             {t}

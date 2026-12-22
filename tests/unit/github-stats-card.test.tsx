@@ -57,6 +57,15 @@ describe('GitHubStatsCard', () => {
     expect(screen.getByText('Followers')).toBeInTheDocument()
   })
 
+  it('leaves the Stars stat out while there are none, and keeps the others', async () => {
+    vi.mocked(getGitHubStars).mockResolvedValueOnce({ unavailable: false, stars: 0 })
+    render(await GitHubStatsCard())
+    expect(screen.queryByText('Stars')).not.toBeInTheDocument()
+    expect(screen.queryByText('0')).not.toBeInTheDocument()
+    expect(screen.getByText('Repos')).toBeInTheDocument()
+    expect(screen.getByText('Followers')).toBeInTheDocument()
+  })
+
   it('renders a calm unavailable message instead of zeros when GitHub fetch fails', async () => {
     vi.mocked(getGitHubProfile).mockResolvedValueOnce({ unavailable: true })
     vi.mocked(getGitHubStars).mockResolvedValueOnce({ unavailable: true })

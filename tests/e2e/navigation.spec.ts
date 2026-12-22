@@ -17,10 +17,10 @@ test('projects page lists all projects', async ({ page }) => {
   await page.goto('/projects')
   await expect(page.getByRole('heading', { name: 'Projects', level: 1 })).toBeVisible()
   await expect(
-    page.getByRole('heading', { name: '@crawfordyoung/ui Component Library', level: 2 })
+    page.getByRole('heading', { name: '@crawfordyoung/ui Component Library', level: 3 })
   ).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Cybond', level: 2 })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'HTML Idle Game', level: 2 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Cybond', level: 3 })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'HTML Idle Game', level: 3 })).toBeVisible()
 })
 
 test('component library card shows live and npm links', async ({ page }) => {
@@ -116,5 +116,46 @@ test.describe('phone menu', () => {
 
     await page.setViewportSize({ width: 390, height: 844 })
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
+  })
+
+  test('the browser Back button closes the menu', async ({ page }) => {
+    await page.goto('/projects')
+    await page.getByRole('link', { name: 'View Cybond' }).click()
+    await expect(page).toHaveURL('/projects/cybond')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    await expect(page.locator('main')).toHaveAttribute('inert')
+
+    await page.goBack()
+    await expect(page).toHaveURL('/projects')
+    await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
+    await expect(page.locator('main')).not.toHaveAttribute('inert')
+  })
+
+  test('the Games link lands on its section, clear of the header', async ({ page }) => {
+    // Reduced motion makes the jump instant, so the position below is the final one.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/projects')
+    await page.getByRole('main').getByRole('link', { name: 'Games' }).click()
+    await expect(page).toHaveURL('/projects#games')
+    const heading = page.getByRole('region', { name: 'Games' }).getByRole('heading', { level: 2 })
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    const header = await page.locator('header:visible').boundingBox()
+    const { y } = (await heading.boundingBox())!
+    expect(y).toBeGreaterThanOrEqual(header!.y + header!.height)
+  })
+
+  test('every link can be reached on a phone held sideways', async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 375 })
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('navigation', { name: 'Mobile' })
+    const header = await page.locator('header:visible').boundingBox()
+    const home = await menu.getByRole('link', { name: 'Home' }).boundingBox()
+    expect(home!.y).toBeGreaterThanOrEqual(header!.y + header!.height)
+
+    await menu.getByRole('link', { name: 'About' }).scrollIntoViewIfNeeded()
+    await expect(menu.getByRole('link', { name: 'About' })).toBeInViewport({ ratio: 1 })
+    await menu.getByRole('link', { name: 'Home' }).click()
+    await expect(page).toHaveURL('/')
   })
 })

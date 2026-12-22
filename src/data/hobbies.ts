@@ -109,7 +109,7 @@ export const hobbies: Hobby[] = [
         id: 'val',
         icon: 'Crosshair',
         label: 'Valorant',
-        detail: 'Ascendant. Fill player, mostly sentinel.',
+        detail: 'Ascendant, which is both my goal and my peak. Fill player, mostly sentinel.',
       },
       {
         id: 'ow',

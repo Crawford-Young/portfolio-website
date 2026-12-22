@@ -7,32 +7,33 @@ import { Footer } from '@/components/layout/footer'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_OPEN_GRAPH,
+  SITE_TITLE,
+  TWITTER,
+} from '@/lib/page-metadata'
 import { SITE_URL } from '@/lib/site-routes'
 import './globals.css'
-
-const SITE_DESCRIPTION =
-  'AI products and developer tools by Crawford Young — Cybond, @crawfordyoung/ui, and more. Shipped, tested, and live.'
 
 // `metadataBase` on its own emits nothing: it resolves RELATIVE urls inside other
 // metadata fields, so the openGraph block below is what actually advertises a
 // canonical origin. Do not "simplify" it away — without it this page carries no
 // og:url and no canonical link, and that absence looks identical to correctness.
-// No `images` key: this repo ships no OG image, and naming one would serve a 404
-// to every social scraper. `other` carries the AdSense verification tag in the
-// SERVED html, so verification does not depend on the crawler running the
-// lazyOnload loader below; the id is a literal on purpose, since binding it to
-// NEXT_PUBLIC_ADSENSE_CLIENT would let an unset var silently remove it.
+// It also carries the share image. A page that exports its own openGraph block
+// replaces this one whole, so pages build theirs with `pageMetadata`, which includes
+// the image too. `twitter` is inherited, so it is set only here.
+// `other` carries the AdSense verification tag in the SERVED html, so verification
+// does not depend on the crawler running the lazyOnload loader below; the id is a
+// literal on purpose, since binding it to NEXT_PUBLIC_ADSENSE_CLIENT would let an
+// unset var silently remove it.
 export const metadata: Metadata = {
-  title: { default: 'Crawford Young', template: '%s | Crawford Young' },
+  title: { default: SITE_TITLE, template: `%s | ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
-  openGraph: {
-    title: 'Crawford Young',
-    description: SITE_DESCRIPTION,
-    url: '/',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
+  openGraph: SITE_OPEN_GRAPH,
+  twitter: TWITTER,
   other: { 'google-adsense-account': 'ca-pub-4628379278051632' },
 }
 

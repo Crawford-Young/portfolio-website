@@ -1,0 +1,27 @@
+## What it is
+
+MetroDuel is a phone game about how well you know a tempo. Two players get the same target, somewhere between 40 and 200 beats per minute, and whoever lands closer wins the round.
+
+There are two ways to play. In one, the game shows you a number and you tap it out, four taps. In the other, you hear eight clicks, with one replay if you need it, and dial in the number you think you heard.
+
+It started as Metronome Duel, the hot-seat game in Cy's Music. The rules, scoring and click sound are ported from there. MetroDuel is a separate iPhone app that adds computer opponents and a record of how you've done.
+
+## How it works
+
+Both players start with 160 health. The loser of a round takes the difference between the two misses, multiplied by one plus the number of rounds the winner had already won, so a lead snowballs. A tie hurts nobody.
+
+You can pass one phone back and forth, with a screen telling the other player to look away, or play alone against four opponents: Rookie, Regular, Pro and Maestro. Beating one unlocks the next. They don't listen to anything. Each takes the true tempo and adds a random miss, up to 40 beats per minute for Rookie in guess mode and 5 for Maestro, then waits a moment as if thinking.
+
+Taps count when your finger lands, since that's the beat, and lifting it isn't. The buttons that follow a turn sit away from the tap pad and ignore presses for the first 400 milliseconds, so one tap too many can't skip the result.
+
+It's built with Expo and React Native. Stats stay on the phone, with no account and no server.
+
+## What broke
+
+The clicks pause whatever else is playing, and iOS keeps that hold on the sound for the whole app. Closing a click player doesn't let go of it, so your music would stay paused. Now one piece of code counts the players in use, and the last one out gives the sound back.
+
+The ported code also read the clock separately for each beat, so the clock could move partway through and push the later clicks late. In a game about tempo, that matters. The phone version reads it once and places every click from there.
+
+## Where it stands
+
+In progress, and nobody can download it yet. Both modes, the opponents, hot-seat play and the stats are written, but running it means building the app yourself from the repo. The vibration setting saves your choice and then does nothing. Android isn't planned for the first version.

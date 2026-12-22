@@ -1,0 +1,23 @@
+## What it is
+
+Strate is a desktop app for watching Claude Code agents work. One session can start subagents, and those can start more, so a single task can turn into a tree of them. Strate draws that tree live: who is working, on what, started by whom, at what cost, and which one is waiting for an answer from me.
+
+It only reads. Strate never changes Claude Code's settings, and it never starts, stops or replies to an agent.
+
+## How it works
+
+Claude Code writes a transcript for every session to disk. A Rust core follows those files as they grow and stores each record in a local SQLite database. The records and the position reached in the file are saved together, so a crash halfway means a batch gets read again, without duplicates. Once a second it also asks the `claude` command which sessions are alive.
+
+The window is Tauri with a React front end. The live view is a graph with a card per agent, showing its folder, its branch and how full its context is. Selecting a card opens that agent's transcript beside it.
+
+The second view, Audit, looks backwards. It breaks spend and hours down by repo, issue, pull request and agent, and exports to CSV. Each request is counted once, even when the transcript records it several times, and a model with no known price is reported as unpriced, never as zero. The accounting is a port of a script in my claude-config repo, and the tests hold the two to within 1% of each other on cost.
+
+The core doesn't depend on the window around it, and my other desktop app, edge-deck, runs the same engine for its agent panel.
+
+## What broke
+
+One question from an agent could show up as two. Strate can hear about a wait twice: from the once-a-second check, and from an optional hook that fires when Claude Code asks for permission. It pairs them when they start within five seconds of each other. But the first kind's start time was really the time its entry last changed, so an update during the wait, or a restart of Strate, moved it and broke the pair. The start now has its own column, set when the wait is first seen and kept until it ends, with a test on the pairing.
+
+## Where it stands
+
+The live view, the transcript panel and Audit all work. It's still an early build that runs from source on Windows 11, and there's no packaged release. The core is also tested on Linux and macOS, but the app itself isn't yet. It can show cloud sessions if you opt in, though their transcripts and costs stay on claude.ai, so Strate marks those as unknown. It's built for one user first, and generalizing it comes later.

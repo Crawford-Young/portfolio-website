@@ -15,22 +15,17 @@ import { GlowCard } from '@/components/effects/glow-card'
 import { Prose } from '@/components/writing/prose'
 import WritingIntro from '@/content/hubs/writing.mdx'
 import { collections, STORY, writingPath } from '@/data/writing'
+import { pageMetadata } from '@/lib/page-metadata'
 
 const SUBSTACK_URL = 'https://crawfordyoung.substack.com/'
 const SINGLE_POEM_COUNT = 1
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Writing',
   description: 'Poetry collections and a short story — plus where to read more on Substack.',
-  alternates: { canonical: '/writing' },
-  openGraph: {
-    title: 'Writing',
-    description: 'Poetry collections and a short story — plus where to read more on Substack.',
-    url: '/writing',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
-}
+  path: '/writing',
+  type: 'website',
+})
 
 function poemCountLabel(count: number): string {
   return count === SINGLE_POEM_COUNT ? '1 poem' : `${count} poems`

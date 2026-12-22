@@ -46,7 +46,7 @@ async function violationSummary(page: Page): Promise<string[]> {
 }
 
 // Reduced motion makes every scan deterministic: the site honours the preference (SplitText
-// renders static text, globals.css stops the accordion keyframes), so axe never samples
+// renders static text, the library's accordion animates only under motion-safe), so axe never samples
 // colour contrast off a letter that is still fading in. Waiting out the entrance animations
 // instead is covered once, for the home page, by the motion-on scan at the bottom of this file.
 test.use({ reducedMotion: 'reduce' })

@@ -1,7 +1,7 @@
 dev:
     pnpm dev
 
-# The bundle check fails if framer-motion ships in more than one client chunk.
+# The bundle check fails unless the client chunks carry exactly one copy of framer-motion.
 build:
     pnpm build
     node scripts/check-bundle.mjs

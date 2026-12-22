@@ -67,7 +67,7 @@ describe('PillNav', () => {
     expect(document.body.style.overflow).toBe('')
   })
 
-  it('marks the active mobile route and traps Tab focus within mobile nav links', async () => {
+  it('marks the active mobile route and focuses the first link on open', async () => {
     mockPathname = '/projects'
     const user = userEvent.setup()
     render(<PillNav />)
@@ -78,12 +78,32 @@ describe('PillNav', () => {
     expect(links[0]).toHaveFocus()
     expect(links[1]).toHaveAttribute('aria-current', 'page')
     expect(links[1]).toHaveClass('text-accent')
+  })
 
-    await user.keyboard('{Shift>}{Tab}{/Shift}')
-    expect(links[links.length - 1]).toHaveFocus()
+  it('makes the covered page inert only while the menu is open', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <PillNav />
+        <main />
+        <footer />
+      </>
+    )
+    const covered = [document.querySelector('main'), document.querySelector('footer')]
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    covered.forEach((element) => expect(element).toHaveProperty('inert', true))
 
-    await user.keyboard('{Tab}')
-    expect(links[0]).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Close menu' }))
+    covered.forEach((element) => expect(element).toHaveProperty('inert', false))
+  })
+
+  it('closes the menu when its CY home link is followed', async () => {
+    const user = userEvent.setup()
+    render(<PillNav />)
+    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    const homeLinks = screen.getAllByRole('link', { name: 'CY — Crawford Young home' })
+    await user.click(homeLinks[1])
+    expect(screen.queryByRole('navigation', { name: 'Mobile' })).not.toBeInTheDocument()
   })
 
   it('Escape key closes the mobile overlay and returns focus to menu button', async () => {

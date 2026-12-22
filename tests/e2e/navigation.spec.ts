@@ -81,3 +81,40 @@ test('project detail back link returns to projects', async ({ page }) => {
   await page.getByRole('link', { name: /back to projects/i }).click()
   await expect(page).toHaveURL('/projects')
 })
+
+test.describe('phone menu', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('Tab reaches the close button and never the page behind the menu', async ({ page }) => {
+    await page.goto('/projects')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const links = page.getByRole('navigation', { name: 'Mobile' }).getByRole('link')
+    await expect(links.first()).toBeFocused()
+
+    const closeButton = page.getByRole('button', { name: 'Close menu' })
+    await page.keyboard.press('Shift+Tab')
+    await expect(closeButton).toBeFocused()
+
+    for (let i = 0; i < (await links.count()); i++) await page.keyboard.press('Tab')
+    await expect(links.last()).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('main :focus, footer :focus')).toHaveCount(0)
+
+    await closeButton.focus()
+    await page.keyboard.press('Enter')
+    await expect(links).toHaveCount(0)
+  })
+
+  test('widening past the phone layout closes the menu and unlocks scrolling', async ({ page }) => {
+    await page.goto('/about')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    await expect(page.locator('body')).toHaveCSS('overflow', 'hidden')
+
+    await page.setViewportSize({ width: 844, height: 390 })
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+    await expect(page.locator('main')).not.toHaveAttribute('inert')
+
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
+  })
+})

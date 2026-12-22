@@ -18,7 +18,7 @@ Personal portfolio site deployed on Vercel. No backend, no database, no auth. St
 | Concern         | This project                                | Workspace default            |
 | --------------- | ------------------------------------------- | ---------------------------- |
 | UI components   | `@crawfordyoung/ui` (own component library) | Custom Radix+CVA per project |
-| Animation       | `motion` (Framer Motion v14)                | Tailwind transitions only    |
+| Animation       | `motion` (Framer Motion v15)                | Tailwind transitions only    |
 | Database        | None                                        | Neon / MongoDB               |
 | Auth            | None                                        | Auth.js v5                   |
 | Forms           | None                                        | Server Actions + Zod         |
@@ -44,13 +44,12 @@ Personal portfolio site deployed on Vercel. No backend, no database, no auth. St
 
 `src/app/globals.css` maps `@crawfordyoung/ui` CSS variables → Tailwind v4 utilities via `@theme inline` — **any new library token needs a mapping line added there after a ui bump.** `tests/unit/theme-tokens.test.ts` enforces it: it reads every RGB colour token from the installed library's `styles.css` and fails on any without a `--color-<token>` line.
 
-The same file also carries three consumer-side patches for gaps in the library, each an upstream-fix candidate — remove the corresponding override once a future `@crawfordyoung/ui` release ships the fix:
+The same file also carries two consumer-side patches for gaps in the library, each an upstream-fix candidate — remove the corresponding override once a future `@crawfordyoung/ui` release ships the fix:
 
 | Patch                                                                                     | Why it lives here                                                                                                                                                                     |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Accordion `@keyframes` + `--animate-accordion-*` tokens in a second `@theme inline` block | The library's Accordion keyframes ship in its Tailwind-v3 preset, which this Tailwind-v4 CSS-first setup does not consume                                                             |
-| `prefers-reduced-motion` guard on `[class*='animate-accordion']`                          | Library Accordion's own `motion-reduce:animate-none` (still so in 0.40) loses on specificity to its `data-[state=…]:animate-accordion-*` classes, so the animation runs unguarded     |
-| `:root:not(.dark) .text-accent { color: rgb(4 120 87) }`                                  | Library light theme keeps `--accent` at emerald-500 (~2.5:1 on white) — fails WCAG AA as text. Buttons are unaffected: light theme pairs `bg-accent` with black `--accent-foreground` |
+| `:root:not(.dark) .text-accent { color: rgb(var(--accent-text)) }`                        | Library light theme keeps `--accent` at emerald-500 (~2.5:1 on white) — fails WCAG AA as text. Buttons are unaffected: light theme pairs `bg-accent` with black `--accent-foreground` |
 
 ---
 
@@ -107,7 +106,7 @@ All other workspace DoD items remain required.
 - Required CI workflow name for E2E: **"E2E Accessibility"** — this name is enforced as a branch protection rule; renaming it breaks the required check
 - Playwright `webServer` uses `pnpm dev` (not `pnpm build && pnpm start`)
 - **Axe sweep:** `tests/e2e/a11y.spec.ts` runs `@axe-core/playwright` (WCAG 2.1 A + AA tags) on every `siteRoutes()` entry in both themes (seeded via `localStorage.theme`, `html.dark` asserted) at 1280×900 and 390×844, under `reducedMotion: 'reduce'` so contrast is never sampled mid-fade — 80 tests, zero violations required, part of `just e2e` and so of the "E2E Accessibility" job. New pages join it by joining `siteRoutes()`. Run it alone with `PORT=<own port> pnpm exec playwright test tests/e2e/a11y.spec.ts`. Fix a violation in `src/`; `disableRules`/`exclude` only for third-party markup the repo doesn't own.
-- `just build` (CI's Build job) runs `scripts/check-bundle.mjs` after `next build`: it fails unless exactly one client chunk carries framer-motion. `@crawfordyoung/ui`'s open `framer-motion >=12` peer can otherwise re-resolve to a second copy (+137 KB) with nothing failing.
+- `just build` (CI's Build job) runs `scripts/check-bundle.mjs` after `next build`: it fails unless the client chunks carry exactly one copy of framer-motion (Motion 15's on-demand layout chunk is part of that copy). `@crawfordyoung/ui`'s open `framer-motion >=12` peer can otherwise re-resolve to a second copy (+137 KB) with nothing failing.
 - After every push to a PR, run `gh pr checks <number> --watch` and wait for green before moving on
 
 ---

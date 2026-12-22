@@ -5,8 +5,10 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const SCRIPT = join(process.cwd(), 'scripts/check-bundle.mjs')
-// A minified framer-motion chunk keeps its transform-prop names as string literals.
-const FRAMER_CHUNK = 'var t=["transformPerspective","x","y","z"];'
+// A minified framer-motion copy keeps motion-dom's transform alias table.
+const FRAMER_CHUNK = 'let H={x:"translateX",transformPerspective:"perspective"};'
+// Motion 15's on-demand layout chunk names the prop but carries no alias table.
+const LAYOUT_CHUNK = 'let{transformPerspective:a}=c;a&&(d=`perspective(${a}px) ${d}`);'
 const OTHER_CHUNK = 'var e=1;'
 
 interface RunResult {
@@ -48,6 +50,17 @@ describe('scripts/check-bundle.mjs', () => {
     expect(status).toBe(1)
     expect(output).toContain('a.js')
     expect(output).toContain(join('app', 'b.js'))
+  })
+
+  it('passes when the on-demand layout chunk of the same copy names the prop too', () => {
+    chunk('a.js', FRAMER_CHUNK)
+    chunk('layout.js', LAYOUT_CHUNK)
+    expect(run().status).toBe(0)
+  })
+
+  it('fails when two copies are bundled into one chunk', () => {
+    chunk('a.js', FRAMER_CHUNK + FRAMER_CHUNK)
+    expect(run().status).toBe(1)
   })
 
   it('fails when no chunk carries the fingerprint, since the check would be blind', () => {

@@ -131,6 +131,19 @@ test.describe('phone menu', () => {
     await expect(page.locator('main')).not.toHaveAttribute('inert')
   })
 
+  test('the Games link lands on its section, clear of the header', async ({ page }) => {
+    // Reduced motion makes the jump instant, so the position below is the final one.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/projects')
+    await page.getByRole('main').getByRole('link', { name: 'Games' }).click()
+    await expect(page).toHaveURL('/projects#games')
+    const heading = page.getByRole('region', { name: 'Games' }).getByRole('heading', { level: 2 })
+    await expect(heading).toBeInViewport({ ratio: 1 })
+    const header = await page.locator('header:visible').boundingBox()
+    const { y } = (await heading.boundingBox())!
+    expect(y).toBeGreaterThanOrEqual(header!.y + header!.height)
+  })
+
   test('every link can be reached on a phone held sideways', async ({ page }) => {
     await page.setViewportSize({ width: 667, height: 375 })
     await page.goto('/about')

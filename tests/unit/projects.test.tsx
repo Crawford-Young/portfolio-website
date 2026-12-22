@@ -41,9 +41,12 @@ describe('ProjectsPage', () => {
   })
   it('marks unfinished projects, and only those', () => {
     render(<ProjectsPage />)
-    expect(screen.queryAllByText('In progress')).toHaveLength(
-      projects.filter((p) => p.inProgress).length
-    )
+    const unfinished = projects.filter((p) => p.inProgress).map((p) => p.title)
+    expect(unfinished.length).toBeGreaterThan(0)
+    const badged = screen
+      .queryAllByText('In progress')
+      .map((badge) => badge.closest('.group')?.querySelector('h3')?.textContent)
+    expect(badged.sort()).toEqual(unfinished.sort())
   })
   it('renders flagship cards with pitch copy', () => {
     render(<ProjectsPage />)

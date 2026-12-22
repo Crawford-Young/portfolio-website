@@ -8,7 +8,7 @@ Each server runs one camp. The first player in is the director, and later player
 
 Every camper has three needs: fun, food and rest. They walk between activities to keep them topped up. If no counselor is watching and a need runs out, the camper heads for the woods. Some wander off at random too.
 
-The game doesn't tell you when that starts. A camper on the way out looks like any other camper on a walk, with no marker and no penalty. Catch them before the fence and you can call them back. Once they're past it, a red exclamation mark appears on the hillside, the camp loses a star, and you walk out and bring them home. Stars set how quickly new campers arrive, so a few lost children is also a business problem. Each counselor watches three campers, and a watched camper doesn't go missing.
+The game doesn't tell you when that starts. A camper on the way out looks like any other camper on a walk, with no marker and no penalty. Catch them before the fence and you can call them back. Once they're past it, a red exclamation mark appears on the hillside, the camp loses a star, and you walk out and bring them home. Stars set how quickly new campers arrive and how much each one pays, so a few lost children is also a business problem. Each counselor watches three campers, and a watched camper doesn't go missing.
 
 Nothing in the valley is placed by hand. The server builds it at startup from layout data in the code. One height function shapes the terrain, and campers find their way over a network of trails with Dijkstra's algorithm. Runaways get their own routing: along the trails first, then overland to a hideout, keeping to dry ground.
 

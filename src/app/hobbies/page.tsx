@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import { EmptyState } from '@/lib/ui'
 import { HobbySection } from '@/components/hobbies/hobby-section'
@@ -36,7 +37,11 @@ export default function HobbiesPage() {
       {hobbies.length > 0 ? (
         <div className="flex flex-col gap-5">
           {hobbies.map((hobby, i) => (
-            <HobbySection key={hobby.id} hobby={hobby} reverse={i % 2 === 1} />
+            // Nothing here suspends. Each boundary hydrates in a task of its own, so the page's
+            // accordions don't block the main thread in one go on a phone.
+            <Suspense key={hobby.id}>
+              <HobbySection hobby={hobby} reverse={i % 2 === 1} />
+            </Suspense>
           ))}
         </div>
       ) : (

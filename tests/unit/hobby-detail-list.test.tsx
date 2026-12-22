@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { HobbyDetailList } from '@/components/hobbies/hobby-detail-list'
 import type { HobbyDetail } from '@/types'
@@ -21,39 +21,39 @@ const details: HobbyDetail[] = [
 ]
 
 describe('HobbyDetailList', () => {
-  it('renders one accordion trigger per expandable detail', () => {
-    render(<HobbyDetailList details={details} />)
-    expect(screen.getByRole('button', { name: /lacrosse/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /club volleyball/i })).toBeInTheDocument()
+  it('renders one closed disclosure per expandable detail', () => {
+    render(<HobbyDetailList group="sports" details={details} />)
+    const items = screen.getAllByRole('group')
+    expect(items).toHaveLength(2)
+    for (const item of items) expect(item).not.toHaveAttribute('open')
+    expect(within(items[0]).getByRole('heading', { level: 3, name: 'Lacrosse' })).toBeVisible()
+    expect(
+      within(items[1]).getByRole('heading', { level: 3, name: 'Club Volleyball' })
+    ).toBeVisible()
   })
 
-  it('hides detail text until its trigger is clicked', async () => {
-    render(<HobbyDetailList details={details} />)
-    expect(screen.queryByText('Played all four years of high school.')).not.toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: /lacrosse/i }))
+  it('hides detail text until its summary is clicked', async () => {
+    render(<HobbyDetailList group="sports" details={details} />)
+    expect(screen.getByText('Played all four years of high school.')).not.toBeVisible()
+    await userEvent.click(screen.getByText('Lacrosse'))
     expect(screen.getByText('Played all four years of high school.')).toBeVisible()
   })
 
-  it('closes the open item when another opens (single-open)', async () => {
-    render(<HobbyDetailList details={details} />)
-    await userEvent.click(screen.getByRole('button', { name: /lacrosse/i }))
-    await userEvent.click(screen.getByRole('button', { name: /club volleyball/i }))
-    expect(screen.getByRole('button', { name: /lacrosse/i })).toHaveAttribute(
-      'aria-expanded',
-      'false'
-    )
-    expect(screen.getByText('Played club volleyball at Auburn for a year.')).toBeVisible()
+  // jsdom doesn't close the others in a named group; tests/e2e/hobbies.spec.ts drives that.
+  it('puts every disclosure in the group it is given', () => {
+    render(<HobbyDetailList group="sports" details={details} />)
+    for (const item of screen.getAllByRole('group')) expect(item).toHaveAttribute('name', 'sports')
   })
 
   it('renders link details as external anchors, not triggers', () => {
-    render(<HobbyDetailList details={details} />)
+    render(<HobbyDetailList group="sports" details={details} />)
     const link = screen.getByRole('link', { name: /challenge me/i })
     expect(link).toHaveAttribute('href', 'https://www.chess.com/member/carsickyak')
     expect(link).toHaveAttribute('target', '_blank')
   })
 
-  it('renders nothing accordion-shaped when all details are links', () => {
-    render(<HobbyDetailList details={[details[2]]} />)
-    expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  it('renders no disclosures when all details are links', () => {
+    render(<HobbyDetailList group="sports" details={[details[2]]} />)
+    expect(screen.queryByRole('group')).not.toBeInTheDocument()
   })
 })

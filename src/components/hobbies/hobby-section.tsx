@@ -58,7 +58,7 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
           {hobby.description}
         </p>
 
-        {hobby.details.length > 0 && <HobbyDetailList details={hobby.details} />}
+        {hobby.details.length > 0 && <HobbyDetailList group={hobby.id} details={hobby.details} />}
       </div>
     </section>
   )

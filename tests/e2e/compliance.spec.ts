@@ -117,7 +117,7 @@ for (const route of siteRoutes()) {
   // when nothing suspends. Without javascript that part of the page never appears.
   test(`${route} serves no html that needs javascript to show`, async ({ request }) => {
     const html = await (await request.get(route)).text()
-    expect(html).not.toMatch(/<div hidden(="")? id="S:/)
+    expect(html).not.toMatch(/ id="S:/)
   })
 
   // A page's own openGraph block replaces the root layout's, image included, so a share

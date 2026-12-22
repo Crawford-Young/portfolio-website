@@ -2,40 +2,44 @@ import { expect, test } from '@playwright/test'
 
 import { hobbies } from '@/data/hobbies'
 
-// Details with a link render as links; the rest are accordion items.
-const EXPANDABLE = hobbies.flatMap((hobby) => hobby.details).filter((detail) => !detail.href)
+// Details with a link render as links; the rest are disclosures.
+const LISTS = hobbies.map((hobby) => ({
+  title: hobby.title,
+  items: hobby.details.filter((detail) => !detail.href),
+}))
 
-test('every hobby detail opens from the keyboard', async ({ page }) => {
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
+for (const javaScriptEnabled of [true, false]) {
+  test.describe(`javascript ${javaScriptEnabled ? 'on' : 'off'}`, () => {
+    test.use({ javaScriptEnabled })
 
-  await page.goto('/hobbies')
-  const triggers = page.getByRole('main').locator('button[aria-expanded]')
-  await expect(triggers).toHaveCount(EXPANDABLE.length)
+    test('every hobby detail opens from the keyboard and closes its siblings', async ({ page }) => {
+      const errors: string[] = []
+      page.on('pageerror', (error) => errors.push(error.message))
+      await page.goto('/hobbies')
 
-  for (const trigger of await triggers.all()) {
-    await expect(trigger).toHaveAttribute('aria-expanded', 'false')
-    // Each section hydrates on its own schedule, so press until its handler is attached.
-    await expect(async () => {
-      if ((await trigger.getAttribute('aria-expanded')) === 'false') await trigger.press('Enter')
-      await expect(trigger).toHaveAttribute('aria-expanded', 'true', { timeout: 500 })
-    }).toPass()
-    const panelId = await trigger.getAttribute('aria-controls')
-    await expect(page.locator(`[id="${panelId}"]`)).toHaveText(/\S/)
-  }
+      const lists = page.getByRole('main').locator('details')
+      await expect(lists).toHaveCount(LISTS.flatMap((list) => list.items).length)
 
-  // A server/client mismatch is thrown as a page error.
-  expect(errors).toEqual([])
-})
+      for (const hobby of hobbies) {
+        await expect(page.getByRole('heading', { level: 2, name: hobby.title })).toBeVisible()
+        await expect(page.getByText(hobby.description)).toBeVisible()
+      }
 
-test.describe('without javascript', () => {
-  test.use({ javaScriptEnabled: false })
+      for (const { items } of LISTS) {
+        for (const [index, item] of items.entries()) {
+          const summary = page.locator('summary').filter({ hasText: item.label })
+          await expect(page.getByText(item.detail ?? '', { exact: true })).toBeHidden()
+          await summary.press('Enter')
+          await expect(page.getByText(item.detail ?? '', { exact: true })).toBeVisible()
+          if (index > 0) {
+            await expect(
+              page.getByText(items[index - 1].detail ?? '', { exact: true })
+            ).toBeHidden()
+          }
+        }
+      }
 
-  test('every hobby section is visible', async ({ page }) => {
-    await page.goto('/hobbies')
-    for (const hobby of hobbies) {
-      await expect(page.getByRole('heading', { level: 2, name: hobby.title })).toBeVisible()
-      await expect(page.getByText(hobby.description)).toBeVisible()
-    }
+      expect(errors).toEqual([])
+    })
   })
-})
+}

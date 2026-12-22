@@ -46,7 +46,7 @@ async function violationSummary(page: Page): Promise<string[]> {
 }
 
 // Reduced motion makes every scan deterministic: the site honours the preference (globals.css
-// turns off the headline and accordion animations), so axe never samples
+// turns off the headline and disclosure animations), so axe never samples
 // colour contrast off a letter that is still fading in. Waiting out the entrance animations
 // instead is covered once, for the home page, by the motion-on scan at the bottom of this file.
 test.use({ reducedMotion: 'reduce' })

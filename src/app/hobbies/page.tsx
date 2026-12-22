@@ -1,4 +1,3 @@
-import { Activity } from 'react'
 import type { Metadata } from 'next'
 import { EmptyState } from '@/lib/ui'
 import { HobbySection } from '@/components/hobbies/hobby-section'
@@ -37,12 +36,7 @@ export default function HobbiesPage() {
       {hobbies.length > 0 ? (
         <div className="flex flex-col gap-5">
           {hobbies.map((hobby, i) => (
-            // Always visible: Activity is here to hydrate each section in a task of its own, so the
-            // accordions don't block the main thread in one go on a phone. Suspense would split
-            // it too, but React then streams the sections as hidden HTML that needs JavaScript.
-            <Activity key={hobby.id}>
-              <HobbySection hobby={hobby} reverse={i % 2 === 1} />
-            </Activity>
+            <HobbySection key={hobby.id} hobby={hobby} reverse={i % 2 === 1} />
           ))}
         </div>
       ) : (

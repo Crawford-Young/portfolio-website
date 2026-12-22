@@ -8,7 +8,7 @@ Live at **https://crawfordyoung.dev**.
 
 - **Home** (`src/app/page.tsx`): Hero (pitch H1 "I build AI products and developer tools.", avatar eyebrow, "Try Cybond" + GitHub CTAs) → three full-width `FlagshipSection`s with alternating screenshot sides (`@crawfordyoung/ui`, Cybond, Cy's Music) → up to four more projects per section, web and games (`ProjectCard`) → "About the builder" bento strip (About / Hobbies teaser / GitHub stats / Contact, `id="contact"` anchor).
 - **Projects page**: two sections, "Web, apps and tools" and "Games", with jump links. In each, flagships come first (full-width, pitch copy via `ProjectCard`'s `featured` prop), then the rest in a 2-column grid. Unfinished projects carry an "In progress" badge.
-- **Hobbies page**: per-hobby `Accordion` (single-open, from `@crawfordyoung/ui`) replacing the old expandable cards.
+- **Hobbies page**: per-hobby native `<details>` lists (one open at a time per hobby), so they work before and without JavaScript.
 - **Writing hub** (`src/app/writing/`): `/writing` lists three poem collections and one short story; each piece lives at `/writing/<slug>` with per-poem anchor links. Content is MDX — see [Writing & content pipeline](#writing--content-pipeline).
 - **About page** (`src/app/about/`): ~400-word first-person bio rendered from `src/content/about.mdx`, linked last in the nav.
 - **Project detail pages** (`src/app/projects/[slug]/`): each project carries a 300–600-word MDX write-up (newer ones: what it is, how it works, what broke if anything did, where it stands; older ones: problem, approach, what I'd do differently, what broke) rendered below the CTA row.

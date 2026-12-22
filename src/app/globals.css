@@ -66,28 +66,21 @@
   --font-mono: var(--font-mono);
 }
 
-/* Accordion height animation — keyframes live in the library's Tailwind v3 preset,
-   which this Tailwind v4 CSS-first setup does not consume */
-@theme inline {
-  --animate-accordion-down: accordion-down 200ms ease-out;
-  --animate-accordion-up: accordion-up 200ms ease-out;
-}
-
-@keyframes accordion-down {
-  from {
+/* Native <details> that slide open. A browser without ::details-content or interpolate-size opens
+   them at once, as does reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure {
+    interpolate-size: allow-keywords;
+  }
+  .disclosure::details-content {
     height: 0;
+    overflow: clip;
+    transition:
+      height 200ms ease-out,
+      content-visibility 200ms allow-discrete;
   }
-  to {
-    height: var(--radix-accordion-content-height);
-  }
-}
-
-@keyframes accordion-up {
-  from {
-    height: var(--radix-accordion-content-height);
-  }
-  to {
-    height: 0;
+  .disclosure[open]::details-content {
+    height: auto;
   }
 }
 

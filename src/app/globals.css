@@ -91,13 +91,24 @@
   }
 }
 
+/* One letter of the SplitText headline; each letter sets its own animation-delay. */
+@keyframes split-letter {
+  from {
+    opacity: 0;
+    transform: translateY(110%);
+  }
+}
+
+.split-letter {
+  animation: split-letter 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  [data-split-text] [aria-hidden='true'] span {
-    opacity: 1 !important;
-    transform: none !important;
+  .split-letter {
+    animation: none;
   }
 }
 

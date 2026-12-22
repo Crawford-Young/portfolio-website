@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import AboutContent from '@/content/about.mdx'
+import { JsonLd } from '@/components/json-ld'
 import { Prose } from '@/components/writing/prose'
 import { pageMetadata } from '@/lib/page-metadata'
+import { aboutStructuredData } from '@/lib/structured-data'
 
 export const metadata: Metadata = pageMetadata({
   title: 'About',
@@ -14,6 +16,7 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage(): React.JSX.Element {
   return (
     <div className="mx-auto max-w-2xl px-6 py-16">
+      <JsonLd data={aboutStructuredData} />
       <Prose>
         <AboutContent />
       </Prose>

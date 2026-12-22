@@ -1,6 +1,14 @@
 // 'web' also holds apps and tools; the section headings live in src/data/projects.ts
 export type ProjectCategory = 'web' | 'games'
 
+export interface Screenshot {
+  readonly src: string // public-dir path, e.g. '/screenshots/cybond.png'
+  readonly width: number // intrinsic size of the file, checked by tests/e2e/image-sizes.spec.ts
+  readonly height: number
+  readonly alt: string
+  readonly caption?: string // shown under the picture on the project page
+}
+
 export type Project = {
   slug: string
   category: ProjectCategory
@@ -14,7 +22,7 @@ export type Project = {
   flagship?: boolean
   pitch?: string // marketing pitch shown in flagship/featured contexts
   ctaLabel?: string // primary CTA text, e.g. 'Try it live'
-  screenshot?: string // public-dir path, e.g. '/screenshots/cybond.png'
+  screenshot?: Screenshot
 }
 
 export type WorkExperience = {

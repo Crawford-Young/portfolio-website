@@ -23,7 +23,12 @@ export const projects: Project[] = [
     pitch:
       'A production React component library built on Radix primitives — accessible, fully tested, and documented in Storybook.',
     ctaLabel: 'Open Storybook',
-    screenshot: '/screenshots/ui.png',
+    screenshot: {
+      src: '/screenshots/ui.png',
+      width: 1440,
+      height: 900,
+      alt: "The library's Storybook, open on its page of color tokens, with the component list beside it.",
+    },
   },
   {
     slug: 'strate',
@@ -44,6 +49,13 @@ export const projects: Project[] = [
     tech: ['Rust', 'Tauri', 'React', 'TypeScript', 'd3-force'],
     repo: 'https://github.com/Crawford-Young/edge-deck',
     inProgress: true,
+    screenshot: {
+      src: '/screenshots/edge-deck.png',
+      width: 2560,
+      height: 720,
+      alt: "edge-deck's Code view: two agents waiting for an answer, a graph of running agents, and a list of GitHub pull requests and issues.",
+      caption: 'The Code view, with sample data.',
+    },
   },
   {
     slug: 'carsickyak-site',
@@ -54,6 +66,12 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS', '@crawfordyoung/ui', 'Zod', 'Playwright'],
     url: 'https://carsickyak.crawfordyoung.dev',
     repo: 'https://github.com/Crawford-Young/carsickyak-site',
+    screenshot: {
+      src: '/screenshots/carsickyak.jpg',
+      width: 1440,
+      height: 640,
+      alt: "CarsickYak's home page: the yak logo over a mountain sunset, the line 'chief vibe officer', and a badge saying the stream is offline.",
+    },
   },
   {
     slug: 'claude-config',
@@ -73,13 +91,20 @@ export const projects: Project[] = [
     tech: ['Next.js', 'TypeScript', 'MongoDB', 'Auth.js', 'D3', 'Zod'],
     repo: 'https://github.com/Crawford-Young/creator-coach',
     inProgress: true,
+    screenshot: {
+      src: '/screenshots/creator-coach.png',
+      width: 1440,
+      height: 900,
+      alt: "Creator Coach's overview page: Twitch follower and YouTube subscriber counts with trend lines, and charts of both over 90 days.",
+      caption: 'The overview page, with sample data.',
+    },
   },
   {
     slug: 'portfolio-website',
     category: 'web',
     title: 'Portfolio Website',
     description:
-      'Personal website built with Next.js, @crawfordyoung/ui, and Framer Motion effects. Deployed on Vercel.',
+      'Personal website built with Next.js and @crawfordyoung/ui, with a few motion effects. Deployed on Vercel.',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     url: 'https://crawfordyoung.dev',
     repo: 'https://github.com/Crawford-Young/portfolio-website',
@@ -96,7 +121,13 @@ export const projects: Project[] = [
     pitch:
       'A week calendar for the habits you want to keep. Give each one a weekly target, let Cy, the built-in AI assistant, propose events you approve, and share your week with friends at the level of detail you choose.',
     ctaLabel: 'Try it live',
-    screenshot: '/screenshots/cybond.png',
+    screenshot: {
+      src: '/screenshots/cybond.png',
+      width: 1440,
+      height: 900,
+      alt: "Cybond's week calendar, filled with color-coded events such as morning runs, deep work and gym sessions.",
+      caption: 'The week calendar, with sample data.',
+    },
   },
   {
     slug: 'web-dev-club',
@@ -125,9 +156,14 @@ export const projects: Project[] = [
     repo: 'https://github.com/Crawford-Young/InstrumentTuner',
     flagship: true,
     pitch:
-      'Tune up, keep time, then settle it in Metronome Duel — a head-to-head tempo battle with health bars and streak multipliers. A full music toolkit, right in the browser.',
+      'Tune up, keep time, then settle it in Metronome Duel — a head-to-head tempo battle with health bars and a multiplier that grows with every round you win. A full music toolkit, right in the browser.',
     ctaLabel: 'Open the app',
-    screenshot: '/screenshots/tuner.png',
+    screenshot: {
+      src: '/screenshots/tuner.png',
+      width: 1440,
+      height: 900,
+      alt: 'The tuner page set to guitar: a needle gauge, buttons for the six strings and a Start button.',
+    },
   },
   {
     slug: 'metroduel',
@@ -138,6 +174,13 @@ export const projects: Project[] = [
     tech: ['Expo', 'React Native', 'TypeScript', 'Zustand', 'NativeWind'],
     repo: 'https://github.com/Crawford-Young/metroduel',
     inProgress: true,
+    screenshot: {
+      src: '/screenshots/metroduel.png',
+      width: 780,
+      height: 1688,
+      alt: "MetroDuel's New match screen: tap or guess the BPM, play the AI or a friend on one phone, and pick an AI tier.",
+      caption: 'The New match screen.',
+    },
   },
   {
     slug: 'what-is-dark',
@@ -168,6 +211,23 @@ export const projects: Project[] = [
     tech: ['Roblox', 'Luau', 'Rojo', 'Lune'],
     repo: 'https://github.com/Crawford-Young/camp-director',
     inProgress: true,
+  },
+  {
+    slug: 'flatline',
+    category: 'games',
+    title: 'Flatline',
+    description:
+      'A third-person shooter in Godot, set inside a dying body, where you play a white blood cell keeping bacteria off the lung tissue. Early work, with no art yet.',
+    tech: ['Godot 4', 'GDScript', 'GUT', 'Node.js'],
+    repo: 'https://github.com/Crawford-Young/flatline',
+    inProgress: true,
+    screenshot: {
+      src: '/screenshots/flatline.png',
+      width: 1152,
+      height: 648,
+      alt: 'A greybox fight in Flatline: a plain grey figure shoots a red ball-shaped enemy inside a red, grid-lined chamber, with health, oxygen, dash and ammo shown in the corner.',
+      caption: 'An early greybox build, before any art pass.',
+    },
   },
   {
     slug: 'ai-pacman',

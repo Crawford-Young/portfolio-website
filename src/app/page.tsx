@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { EmptyState } from '@/lib/ui'
+import { JsonLd } from '@/components/json-ld'
 import { Hero } from '@/components/home/hero'
 import { FlagshipSection } from '@/components/home/flagship-section'
 import { ProjectCard } from '@/components/projects/project-card'
@@ -12,7 +13,7 @@ import { ContactCard } from '@/components/home/contact-card'
 import { GitHubStatsCard } from '@/components/home/github-stats-card'
 import { projects, projectSections } from '@/data/projects'
 import { SITE_OPEN_GRAPH } from '@/lib/page-metadata'
-import { homeStructuredData, serializeJsonLd } from '@/lib/structured-data'
+import { homeStructuredData } from '@/lib/structured-data'
 
 const HOME_PROJECTS_PER_SECTION = 4
 
@@ -38,10 +39,7 @@ export default function HomePage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeStructuredData) }}
-      />
+      <JsonLd data={homeStructuredData} />
       <Hero />
       <div className="mx-auto max-w-5xl px-6 pb-16 flex flex-col gap-20">
         {/* Flagship showcases */}

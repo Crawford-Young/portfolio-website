@@ -1,5 +1,3 @@
-'use client'
-
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/lib/ui'
 import {
   Trophy,

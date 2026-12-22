@@ -36,7 +36,7 @@ All long-form prose is MDX compiled by `@next/mdx`. The moving parts:
 - `inProgress: boolean`: adds the "In progress" badge
 - `flagship: boolean` — shows in the home/projects flagship treatment
 - `pitch: string` — marketing copy for flagship/featured contexts
-- `screenshot: string` — `public/screenshots/` path, 1440×900
+- `screenshot: { src, width, height, alt, caption? }`: a picture in `public/screenshots/`, shown on the project page (and in the flagship section on the home page, which wants 1440×900)
 - `ctaLabel: string` — primary CTA text (e.g. "Try it live")
 
 ## Getting Started

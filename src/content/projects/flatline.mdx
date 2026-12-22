@@ -1,0 +1,25 @@
+## What it is
+
+Flatline is a third-person shooter set inside a dying body. You're a white blood cell, and bacteria are eating the lung around you. It's early work: the stage is a greybox, which means plain shapes and movement, with no art yet.
+
+You can't win a run. You hold out as long as you can, and your score is the time you lasted.
+
+## How it works
+
+You swim in every direction, with a gun and a dash that holds three charges. The chamber wall is lined with twelve patches of tissue, and the bacteria come in waves, each one bigger than the last. If a bacterium is close to you, it goes for you. If not, it heads for the nearest tissue that's still alive.
+
+That matters because the tissue is how the body breathes. Blood oxygen holds steady while at least two thirds of the tissue lives, and drains when you lose more than that. A run ends when you die or when the oxygen runs out, so looking after yourself isn't enough.
+
+A bacterium swells and turns amber before it bites, so you can see it coming. Dash away and it misses. Shoot it and you break the bite.
+
+I tune the feel from recordings. A probe can run alongside the game and log each ride, and a script turns the log into numbers: top speed, how long a stop takes, how far a dash carries, how many shots landed.
+
+## What broke
+
+I could kill every bacterium and still lose all the tissue. The recording of one ride showed 60 kills out of 60, and exactly 60 bites on the tissue. Each bacterium got one bite in before it died, and 60 bites was precisely what all twelve patches could take together. Shooting well made no difference. Each patch now has three times the health, so one bite per bacterium no longer clears the wall.
+
+## Where it stands
+
+It's in progress, and near the beginning. There's one chamber, one enemy and one gun, and a run plays from the first wave to the end screen and restarts.
+
+There's no art, no sound and no build to download. For now it only runs from source, in Godot.

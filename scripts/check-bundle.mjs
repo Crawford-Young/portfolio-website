@@ -1,33 +1,30 @@
-// Run after `next build`: fails unless the client chunks carry exactly one copy of framer-motion.
-// @crawfordyoung/ui declares an open `framer-motion >=12` peer, so a re-resolution (Dependabot, a
-// ui bump) can pull in a second framer-motion copy next to motion's and ship it as an extra ~137
-// KB with nothing else failing. The fingerprint is an entry of the transform alias table in
-// motion-dom (`transformPerspective: "perspective"`). motion 15 pins motion-dom exactly, so a
-// second version brings its own table, and the entry survives minification. The bare prop name
-// won't do: since motion 15 the on-demand layout chunk mentions it too. Occurrences are counted,
-// not chunks, so two copies bundled into one chunk fail as well. Zero matches fails too: it means
-// the fingerprint went stale and this check is blind, so update or remove it.
+// Run after `next build`: fails when framer-motion ships to the browser. This site animates with
+// CSS, but @crawfordyoung/ui has a `framer-motion >=12` peer and a few components that import it,
+// so using one of them (or a ui bump) would add ~137 KB with nothing else failing.
+// The fingerprint is an entry of the transform alias table in motion-dom
+// (`transformPerspective: "perspective"`), which survives minification. A renamed entry would
+// leave this check blind, so tests/unit/check-bundle.test.ts looks for it in the installed copy.
 // Usage: node scripts/check-bundle.mjs [chunks dir, default .next/static/chunks]
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 
-const FINGERPRINT = /transformPerspective:\s*["'`]perspective["'`]/g
-const EXPECTED_COPIES = 1
+const FINGERPRINT = /transformPerspective:\s*["'`]perspective["'`]/
 
 const dir = process.argv[2] ?? '.next/static/chunks'
-const matches = readdirSync(dir, { recursive: true })
-  .filter((file) => file.endsWith('.js'))
-  .flatMap((file) =>
-    (readFileSync(join(dir, file), 'utf8').match(FINGERPRINT) ?? []).map(() => file)
-  )
-  .sort()
+const chunks = readdirSync(dir, { recursive: true }).filter((file) => file.endsWith('.js'))
+if (chunks.length === 0) {
+  console.error(`check-bundle: no .js files in ${dir}`)
+  process.exit(1)
+}
 
-if (matches.length !== EXPECTED_COPIES) {
+const carriers = chunks
+  .filter((file) => FINGERPRINT.test(readFileSync(join(dir, file), 'utf8')))
+  .sort()
+if (carriers.length > 0) {
   console.error(
-    `check-bundle: expected ${EXPECTED_COPIES} framer-motion copy (fingerprint ${FINGERPRINT}) ` +
-      `in ${dir}, found ${matches.length}:\n` +
-      matches.map((file) => `  ${file}`).join('\n')
+    `check-bundle: framer-motion (fingerprint ${FINGERPRINT}) ships in ${dir}:\n` +
+      carriers.map((file) => `  ${file}`).join('\n')
   )
   process.exit(1)
 }
-console.log(`check-bundle: one framer-motion copy (${matches[0]})`)
+console.log(`check-bundle: no framer-motion in ${chunks.length} chunks`)

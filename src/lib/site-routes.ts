@@ -23,9 +23,10 @@ export function siteRoutes(): readonly string[] {
   ]
 }
 
-export function buildSitemap(lastModified: Date): MetadataRoute.Sitemap {
+// No lastModified: the build date isn't when a page's content changed, and a crawler that
+// catches the date being wrong stops trusting it.
+export function buildSitemap(): MetadataRoute.Sitemap {
   return siteRoutes().map((route) => ({
     url: route === '/' ? SITE_URL : `${SITE_URL}${route}`,
-    lastModified,
   }))
 }

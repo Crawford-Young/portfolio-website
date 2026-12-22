@@ -135,7 +135,7 @@ test.describe('phone menu', () => {
     // Reduced motion makes the jump instant, so the position below is the final one.
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/projects')
-    await page.getByRole('main').getByRole('link', { name: 'Games' }).click()
+    await page.getByRole('main').getByRole('link', { name: 'Games', exact: true }).click()
     await expect(page).toHaveURL('/projects#games')
     const heading = page.getByRole('region', { name: 'Games' }).getByRole('heading', { level: 2 })
     await expect(heading).toBeInViewport({ ratio: 1 })

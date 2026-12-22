@@ -1,14 +1,9 @@
-'use client'
-
 import Image from 'next/image'
-import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { HobbyDetailList } from './hobby-detail-list'
 import type { Hobby } from '@/types'
 
 export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse?: boolean }) {
-  const [imgError, setImgError] = useState(false)
-
   return (
     <section
       className={cn(
@@ -31,7 +26,7 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
 
       {/* Photo */}
       <div className="w-full md:w-56 h-44 md:h-56 rounded-xl border border-border/50 overflow-hidden shrink-0">
-        {hobby.photo && !imgError ? (
+        {hobby.photo ? (
           <Image
             src={hobby.photo}
             alt={hobby.title}
@@ -46,7 +41,6 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
             // fails there.
             sizes="(min-width: 768px) 222px, calc(100vw - 116px)"
             className="w-full h-full object-cover"
-            onError={() => setImgError(true)}
           />
         ) : (
           <div

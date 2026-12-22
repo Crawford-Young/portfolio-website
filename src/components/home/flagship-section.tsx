@@ -23,10 +23,10 @@ export function FlagshipSection({
       {project.screenshot && (
         <div className="w-full md:w-1/2 shrink-0 rounded-xl border border-border bg-surface p-1.5 shadow-lg overflow-hidden">
           <Image
-            src={project.screenshot}
-            alt={`${project.title} screenshot`}
-            width={1440}
-            height={900}
+            src={project.screenshot.src}
+            alt={project.screenshot.alt}
+            width={project.screenshot.width}
+            height={project.screenshot.height}
             // The 1px-bordered + p-1.5 (12px) bezel's inner width: md:w-1/2 of the max-w-5xl px-6
             // column is 474px once full width (1024px+), half the viewport minus px-6, border, and
             // bezel padding below that, and the viewport minus px-6, border, and bezel padding on

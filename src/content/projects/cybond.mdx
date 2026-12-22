@@ -4,15 +4,15 @@ There's so much AI help for productivity now, and almost none of it solves the a
 
 ## The approach
 
-The core model took real iteration to get right. An activity is a metadata-only template — a title, session length bounds, a weekly target — with no schedule of its own. An event series holds a recurrence rule and materializes independent events on a rolling eight-week window; each generated event is an ordinary, fully editable calendar row with no sync back to the rule. Progress is a weekly fit score, completed sessions over target, derived on read.
+The core model took real iteration to get right. An event series holds a recurrence rule and materializes independent events on a rolling eight-week window; each generated event is an ordinary, fully editable calendar row with no sync back to the rule. A habit is that same series with tracking switched on and a weekly target. Progress is a weekly fit score, completed sessions over target, derived on read.
 
-On top of that sits Cy, the AI assistant. It reads your activities and week, and proposes calendar changes as approval cards — a dashed preview of the event on that day's schedule, with a confirm and a deny. Nothing writes to your calendar without your click, and a deny sends your reason back so Cy revises. The social layer gives every user a public profile with a read-only week view, governed by per-event visibility: public shows details, busy shows only the time block, private never leaves the server.
+On top of that sits Cy, the AI assistant. It reads your habits and your week, and proposes calendar changes as approval cards — a dashed preview of the event on that day's schedule, with a confirm and a deny. Nothing writes to your calendar without your click, and a deny sends your reason back so Cy revises. The social layer gives every user a profile with a read-only week view, governed by per-event visibility: public shows the event to anyone on Cybond, friends shows it to the people you've accepted and a plain busy block to everyone else, busy shows only the time block, and private never leaves the server.
 
-Google Calendar is opt-in through incremental OAuth — sign-in asks for identity only, and connecting your calendar is a separate consent for exactly two scopes. Stored tokens are encrypted at rest with AES-256-GCM.
+Google Calendar is opt-in through incremental OAuth — sign-in asks for identity only, and connecting your calendar is a separate consent for exactly one scope, used to add an event when you accept a time Cy suggests. Importing the events you already have is a further step with its own two read-only scopes. Stored tokens are encrypted at rest with AES-256-GCM.
 
 ## What I'd do differently
 
-Start with the boring data model. The first version had one polymorphic table for everything — tasks, goals, habits — with recurrence groups and tombstone rows to keep deleted occurrences deleted. Every feature paid a tax to that flexibility. The rebuild went the opposite way: plain independent event rows, recurrence as a generator with a high-water mark instead of tombstones, and templates that carry no schedule at all. Fewer concepts, and each one does one thing.
+Start with the boring data model. The first version had one polymorphic table for everything — tasks, goals, habits — with recurrence groups and tombstone rows to keep deleted occurrences deleted. Every feature paid a tax to that flexibility. The rebuild went the opposite way: plain independent event rows, recurrence as a generator with a high-water mark instead of tombstones, and no separate habit table at all, since a habit is just a series you track. Fewer concepts, and each one does one thing.
 
 ## What broke
 

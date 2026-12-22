@@ -4,7 +4,7 @@ import { workExperience, education } from '@/data/experience'
 import { hobbies } from '@/data/hobbies'
 
 describe('projects', () => {
-  it('has 8 projects', () => expect(projects).toHaveLength(8))
+  it('has 17 projects', () => expect(projects).toHaveLength(17))
   it('each project has slug, title, description, tech[]', () => {
     for (const p of projects) {
       expect(p.slug).toBeTruthy()
@@ -88,7 +88,9 @@ describe('hobbies', () => {
     expect(detail('instruments', 'trumpet')).toBe('Played through high school — symphonic band.')
     expect(detail('chess', 'elo')).toBe('Around 1400 rapid on chess.com.')
     expect(detail('gaming', 'rl')).toBe('Grand Champion — got there on game sense, not mechanics.')
-    expect(detail('gaming', 'val')).toBe('Ascendant. Fill player, mostly sentinel.')
+    expect(detail('gaming', 'val')).toBe(
+      'Ascendant, which is both my goal and my peak. Fill player, mostly sentinel.'
+    )
     expect(detail('gaming', 'ow')).toBe('Diamond. I play everything, but Cass is my favorite.')
     expect(detail('writing', 'stories')).toBe(
       'Short fiction and poetry, whatever fits the feeling.'

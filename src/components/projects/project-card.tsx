@@ -25,9 +25,9 @@ export function ProjectCard({
       <Card className="h-full transition-colors motion-reduce:transition-none group">
         <CardContent className="p-6 flex flex-col gap-4 h-full">
           <div className="flex items-start justify-between">
-            <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+            <h3 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
               {project.title}
-            </h2>
+            </h3>
             <TooltipProvider>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -47,6 +47,11 @@ export function ProjectCard({
             {featured && project.pitch ? project.pitch : project.description}
           </p>
           <div className="flex flex-wrap gap-1.5">
+            {project.inProgress && (
+              <Badge variant="outline" className="text-xs">
+                In progress
+              </Badge>
+            )}
             {project.tech.map((t) => (
               <Badge key={t} variant="secondary" className="text-xs">
                 {t}

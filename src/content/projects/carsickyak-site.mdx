@@ -1,0 +1,29 @@
+## What it is
+
+This is the home page for CarsickYak, my streaming channel. The site gives my title there as chief vibe officer and describes the whole thing as philosophy and games with friends.
+
+The front page says whether I'm live and shows the latest videos. Behind it are a page of song covers, an about page, and yak2peak, a challenge where I try to get back to my peak rank in games I used to be good at.
+
+## How it works
+
+It's a Next.js site with no database and no accounts. The two things that change on their own come from Twitch and YouTube, and the server asks for both.
+
+The live check is answered before the page arrives, so there's no moment where it guesses. After that, the badge asks again every minute. The server keeps Twitch's answer for a minute too, so a crowd of open tabs doesn't turn into a crowd of requests. When I'm offline, that spot links to my newest upload instead.
+
+YouTube's list is kept for an hour. Covers come from a playlist if one is set, and otherwise from any upload with the word "cover" in its title.
+
+If Twitch doesn't answer, the site says I'm offline. If YouTube doesn't, the video list is empty and the rest of the page carries on. The covers page tells you whether the videos failed to load or there aren't any, because those used to look the same.
+
+The yak2peak ranks live in a small file in the repo. It's checked against a schema when it loads, so a typo in a rank entry's structure fails the tests before it reaches the ladder.
+
+The colours are the CarsickYak theme from my own component library, dark by default, with a light version.
+
+## What broke
+
+Every deployed page used to tell search engines and link previews that its address was localhost. The site read its own address from a setting, and in production that setting still held the example value. Nothing caught it, because on a development machine localhost is the right answer.
+
+The address is now written into the code, since a site's own address isn't something that should vary. A browser test checks what the page advertises.
+
+## Where it stands
+
+Live, at carsickyak.crawfordyoung.dev. The site itself works. The streams it points to are quieter: the contact page says both yak2peak and the folk streams are on pause, and the ladder currently has finished climbs and queued ones, with none in progress.

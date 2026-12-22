@@ -5,6 +5,7 @@ import type { Project } from '@/types'
 
 const project: Project = {
   slug: 'cybond',
+  category: 'web',
   title: 'Cybond',
   description: 'desc',
   tech: ['Next.js', 'AI SDK'],

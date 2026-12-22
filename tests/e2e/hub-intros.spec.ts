@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
 const HUB_INTRO_PHRASES: ReadonlyArray<readonly [string, string]> = [
-  ['/projects', 'Every write-up has the same four parts'],
+  ['/projects', 'Most of the write-ups have a section on what broke'],
   ['/writing', 'in the opposite order from how they read'],
   ['/hobbies', 'finds its way back to it sooner or later'],
 ]

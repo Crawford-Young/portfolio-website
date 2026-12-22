@@ -1,0 +1,25 @@
+## What it is
+
+Creator Coach is a dashboard for someone who streams on Twitch and posts to YouTube. It collects the numbers from both once a day and puts them on one page. The name promises a coach as well, and that half isn't built yet: today it is a dashboard plus a long questionnaire.
+
+You sign in with Twitch, then answer eight steps about yourself as a creator: identity, content pillars, voice, philosophy, audience, constraints, sustainability and platforms. The sustainability step asks about burnout triggers and how much rest you need. There is also a wildcard dial that goes from zero to ten.
+
+## How it works
+
+It's a Next.js app with MongoDB behind it. A daily job, set for 06:00 UTC, goes through the linked accounts. For each one it records the channel's numbers, then its content, then readings for the fifty newest items. If one account fails, the others still get their turn.
+
+The overview draws a card per platform and trend charts over seven, thirty or ninety days, or everything. A day with no reading shows up as a gap in the line, because a missing number and a zero are different facts. Each video or stream has its own page with its views over time.
+
+Linking a YouTube channel pulls in its whole history, in chunks of a year. That import stops three days short of today, since YouTube keeps revising the most recent days and the collection these readings live in doesn't take updates.
+
+YouTube's API also has no flag for Shorts, so the app goes by length: an upload of three minutes or less counts as one.
+
+## What broke
+
+Two parts of the YouTube code both stored a number called views. One meant the channel's lifetime total, the other meant views on that single day, and both landed in the same daily bucket. Growth is the last reading minus the first, so mixing the two would have made it nonsense.
+
+The stored rows couldn't be cleaned up either, because the database won't remove a measurement from a time-series collection. The history import always stamped its rows at exactly midnight UTC, though, so the query now recognises them by that and ignores their views. The import no longer asks for views at all.
+
+## Where it stands
+
+In progress. The Twitch and YouTube collection, the charts and the content library are written. Nothing reads the questionnaire's answers yet, apart from the questionnaire itself, and there is no AI in the code. There's no button yet for linking YouTube the first time. The badge that should show when a stream is live is there too, but the check that feeds it isn't scheduled. TikTok and Instagram exist as names in the code and nothing more.

@@ -47,6 +47,7 @@ export default async function ProjectDetailPage({ params }: Params) {
       <h1 className="text-3xl md:text-4xl font-bold tracking-[-0.03em]">{project.title}</h1>
       <p className="mt-4 text-muted-foreground leading-relaxed">{project.description}</p>
       <div className="flex flex-wrap gap-2 mt-6">
+        {project.inProgress && <Badge variant="outline">In progress</Badge>}
         {project.tech.map((t) => (
           <Badge key={t} variant="secondary">
             {t}

@@ -1,0 +1,26 @@
+## What it is
+
+claude-config is my setup for working with Claude Code, kept in a public repo. It holds the instructions the agent reads, the workflows it follows, and the scripts that check its work. Most of it is text files, treated like code: versioned, tested and checked on every push.
+
+## How it works
+
+There are four main kinds of part.
+
+- **Standards** are layered `CLAUDE.md` files: one for everything, then one each for web, games, Roblox and apps. Claude Code reads them from the working folder upward, so a web project gets the general rules plus the web ones.
+- **Skills** are written workflows for a type of task, such as planning a feature, running a project's checks or publishing a package. A short index loads with each session, and the agent opens the full text only when a task matches.
+- **Agents** are definitions for narrower roles. One writes failing tests, one implements, one reviews and only reports back, and one just looks things up.
+- **Hooks** are small Node scripts that Claude Code runs at set moments, such as just before a shell command. They hold the rules that have to apply every time.
+
+A setup script links it all into place, on Windows with PowerShell and on macOS or Linux with Bash. The files stay in the repo, so an edit there takes effect without copying anything.
+
+Around that sit some tools: a status line showing the model, context use and spend, an audit that works out cost and time from Claude Code's own transcripts, and a runner that replays past tickets with and without the setup.
+
+## What broke
+
+A colon. Each skill starts with a short header that includes its description, and a colon followed by a space inside that description stopped the header from parsing. The skill was then listed with no description at all, so nothing would point the agent to it, and no check failed. It was caught by luck.
+
+Now a script checks every header in CI. An early version of that script had its own blind spot: it decided whether a file was an agent definition by looking for a header, so a definition that lost its header was skipped, and the run passed with one fewer file. The exceptions are now listed by name, and finding no files at all counts as a failure.
+
+## Where it stands
+
+It works, and it's the setup I use. It's also a personal one: the scripts expect my folder layout, and the standards describe my stack and my preferences. Anyone can clone it and run the setup script, which does the linking, but hooks still have to be added by hand to Claude Code's settings.

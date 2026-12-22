@@ -1,11 +1,16 @@
+// 'web' also holds apps and tools; the section headings live in src/data/projects.ts
+export type ProjectCategory = 'web' | 'games'
+
 export type Project = {
   slug: string
+  category: ProjectCategory
   title: string
   description: string
   tech: string[]
   url?: string
   repo?: string
   npm?: string
+  inProgress?: boolean // unfinished: shows an "In progress" badge
   flagship?: boolean
   pitch?: string // marketing pitch shown in flagship/featured contexts
   ctaLabel?: string // primary CTA text, e.g. 'Try it live'

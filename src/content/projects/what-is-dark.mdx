@@ -1,0 +1,27 @@
+## What it is
+
+What Is Dark is a first-person parkour game about facing your own darkness. You run, jump, surf and ride walls through places floating in a void, and the dark follows you. It looks like a plain black sheet, moving along the course behind you.
+
+It moves fastest when you look away, slower when you glance back, and it nearly stops when you turn and face it. Facing it buys time, but it's a poor way to get anywhere.
+
+## How it works
+
+The movement follows the Source engine: bunny hopping, air strafing, and ramps you can surf. Holding jump hops for you, so the skill is in the steering. Wall rides keep the speed you bring in, and so does kicking off.
+
+If the dark catches you, the screen fades, holds, and puts you back at an earlier marker.
+
+You never get weaker. Your movement is the same on every lap, and the world gets worse instead. The dark speeds up, the fog closes in, floors shrink and open holes, and chasms tear across some of them. That builds for five laps and then holds.
+
+A course that falls apart on purpose is hard to check by eye, so a tool does it. It loads the real course, walks it at every stage of decay with two separate survey methods, and compares what it finds with a list of findings already accepted. Anything new fails.
+
+## What broke
+
+Turning was costing speed. The mouse reports at the rate the screen draws, and the physics runs at 120 steps a second. Applied directly, a mouse movement landed on one physics step and left the next one strafing on a stale direction, then the following step turned twice as far. In a game where air speed comes from turning smoothly, that's expensive. Now each movement goes into a small buffer and is spread evenly over two steps. The tests check that no part of a turn gets lost on the way.
+
+## Where it stands
+
+It's in progress. The current course is 1,800 meters in three zones, set in a school, a hospital and a bedroom, and it plays from start to finish.
+
+I'm redesigning it as seven places modeled in Blender. The kitchen runs as a scene of its own and is due to be rebuilt at a much larger scale. The school has been exported, but it can't be run as a course yet.
+
+There's no sound, and there's no build to download. For now it only runs from source, in the Godot editor or from the command line.

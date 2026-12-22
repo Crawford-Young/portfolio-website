@@ -16,47 +16,48 @@ const NAV_LINKS = [
   { href: '/about', label: 'About' },
 ]
 
+// Tailwind's `md`, where the desktop header replaces the mobile one.
+const DESKTOP_QUERY = '(min-width: 48rem)'
+
 export function PillNav() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
-  const mobileNavRef = useRef<HTMLElement>(null)
 
+  // While the menu is open the page behind it is inert, so Tab moves through the top bar (close
+  // button included) and the menu links only, and screen readers skip the covered content.
   useEffect(() => {
     if (!open) return
 
     const previousOverflow = document.body.style.overflow
+    const covered = document.querySelectorAll<HTMLElement>('main, footer')
+    const desktop = window.matchMedia(DESKTOP_QUERY)
     document.body.style.overflow = 'hidden'
+    covered.forEach((element) => {
+      element.inert = true
+    })
     firstLinkRef.current?.focus()
 
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        menuButtonRef.current?.focus()
-        return
-      }
-      if (e.key !== 'Tab') return
-      const links = mobileNavRef.current?.querySelectorAll<HTMLAnchorElement>('a')
-      if (!links || links.length === 0) return
-      const first = links[0]
-      const last = links[links.length - 1]
-      const active = document.activeElement
-      if (e.shiftKey) {
-        if (active === first || !mobileNavRef.current?.contains(active)) {
-          e.preventDefault()
-          last.focus()
-        }
-      } else if (active === last || !mobileNavRef.current?.contains(active)) {
-        e.preventDefault()
-        first.focus()
-      }
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      menuButtonRef.current?.focus()
+    }
+    // The menu and its button are hidden from `md` up, so a rotated phone couldn't close it.
+    const onBreakpoint = (e: MediaQueryListEvent) => {
+      if (e.matches) setOpen(false)
     }
 
-    document.addEventListener('keydown', handler)
+    document.addEventListener('keydown', onKeyDown)
+    desktop.addEventListener('change', onBreakpoint)
     return () => {
       document.body.style.overflow = previousOverflow
-      document.removeEventListener('keydown', handler)
+      covered.forEach((element) => {
+        element.inert = false
+      })
+      document.removeEventListener('keydown', onKeyDown)
+      desktop.removeEventListener('change', onBreakpoint)
     }
   }, [open])
 
@@ -101,6 +102,7 @@ export function PillNav() {
         <Link
           href="/"
           aria-label="CY — Crawford Young home"
+          onClick={() => setOpen(false)}
           className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-sm font-bold tracking-tight text-foreground hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           CY
@@ -124,7 +126,6 @@ export function PillNav() {
       {/* Mobile overlay */}
       {open && (
         <nav
-          ref={mobileNavRef}
           id="mobile-nav"
           aria-label="Mobile"
           className="fixed inset-0 z-40 md:hidden bg-background/95 backdrop-blur-md flex flex-col items-center justify-center gap-6"

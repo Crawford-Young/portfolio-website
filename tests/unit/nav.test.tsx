@@ -38,7 +38,7 @@ describe('PillNav', () => {
 
   it('renders CY home links and theme toggles outside the Main nav', () => {
     render(<PillNav />)
-    const cyLinks = screen.getAllByRole('link', { name: 'Crawford Young — home' })
+    const cyLinks = screen.getAllByRole('link', { name: 'CY — Crawford Young home' })
     expect(cyLinks).toHaveLength(2)
     for (const link of cyLinks) {
       expect(link).toHaveAttribute('href', '/')

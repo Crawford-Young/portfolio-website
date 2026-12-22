@@ -3,15 +3,6 @@ import { render, screen } from '@testing-library/react'
 import HobbiesPage from '@/app/hobbies/page'
 
 vi.mock('@/components/effects/aurora', () => ({ Aurora: () => null }))
-vi.mock('motion/react', () => ({
-  AnimatePresence: ({ children }: { children: React.ReactNode }) => <>{children}</>,
-  motion: {
-    div: ({ children, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
-      <div {...props}>{children}</div>
-    ),
-  },
-}))
-
 vi.mock('@/content/hubs/hobbies.mdx', () => ({
   default: () => <p>hobbies hub intro</p>,
 }))

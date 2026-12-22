@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { imageConfigDefault } from 'next/dist/shared/lib/image-config'
+import { projects } from '@/data/projects'
 import { siteRoutes } from '@/lib/site-routes'
 import nextConfig from '../../next.config'
 
@@ -21,11 +22,17 @@ const VIEWPORT_WIDTHS = [390, 800, 1280] as const
 const DEVICE_PIXEL_RATIOS = [1, 2] as const
 const VIEWPORT_HEIGHT = 900
 // Routes that render an img[sizes]. The guard test at the bottom fails if another route does.
-const SIZED_ROUTES = ['/', '/hobbies'] as const
+const SIZED_ROUTES: readonly string[] = [
+  '/',
+  '/hobbies',
+  ...projects.filter((p) => p.screenshot).map((p) => `/projects/${p.slug}`),
+]
 // Every sized image sits in a box with borders the class list doesn't name, and the `sizes`
 // values subtract them, so slot and rendered width agree to the pixel. The 1px allows only
 // layout rounding; a real layout change (a padding edit is 8-48px) is far outside it.
 const SLOT_TOLERANCE_PX = 1
+// Browsers report whole-pixel natural sizes, so a small resized copy is off by up to about 1%.
+const SHAPE_TOLERANCE = 0.02
 // Float noise on rendered width * DPR, in device pixels. Separate from the CSS-px slot
 // tolerance: the sufficiency check is about candidate widths, not layout.
 const DEVICE_PX_EPSILON = 0.01
@@ -46,6 +53,8 @@ interface ImageProbe {
   readonly currentSrc: string
   readonly srcsetWidths: readonly number[]
   readonly dpr: number
+  readonly declaredRatio: number
+  readonly naturalRatio: number
 }
 
 async function probeImages(page: Page): Promise<readonly ImageProbe[]> {
@@ -102,6 +111,8 @@ async function probeImages(page: Page): Promise<readonly ImageProbe[]> {
         .map((candidate) => Number(/\s(\d+)w\s*$/.exec(candidate.trim())?.[1]))
         .filter((w) => Number.isFinite(w) && w > 0),
       dpr: window.devicePixelRatio,
+      declaredRatio: Number(img.getAttribute('width')) / Number(img.getAttribute('height')),
+      naturalRatio: img.naturalWidth / img.naturalHeight,
     }))
   })
 }
@@ -134,6 +145,15 @@ for (const dpr of DEVICE_PIXEL_RATIOS) {
               `${label}: slot ${image.slotWidth}px vs rendered ${image.renderedWidth}px`
             ).toBeLessThanOrEqual(SLOT_TOLERANCE_PX)
 
+            // Screenshot sizes are typed by hand in src/data/projects.ts; a wrong one makes the page
+            // jump when the picture loads.
+            if (image.src.includes('screenshots')) {
+              expect(
+                Math.abs(image.declaredRatio / image.naturalRatio - 1),
+                `${label}: declared shape ${image.declaredRatio} vs real ${image.naturalRatio}`
+              ).toBeLessThanOrEqual(SHAPE_TOLERANCE)
+            }
+
             // The smallest candidate Next could ever offer that is sharp enough must be in the
             // emitted srcset AND be the one the browser picked. Checked against Next's full
             // list, not the emitted srcset, so a quirk that drops small candidates can't hide.
@@ -159,7 +179,7 @@ test('every page that renders a sized image is covered above', async ({ page }) 
     const response = await page.goto(route)
     expect(response?.ok(), `${route} must load before its images are counted`).toBe(true)
     const count = await page.locator('img[sizes]').count()
-    if (count > 0 && !(SIZED_ROUTES as readonly string[]).includes(route)) uncovered.push(route)
+    if (count > 0 && !SIZED_ROUTES.includes(route)) uncovered.push(route)
   }
   expect(uncovered, 'routes with img[sizes] missing from SIZED_ROUTES').toEqual([])
   for (const route of SIZED_ROUTES) expect(siteRoutes()).toContain(route)

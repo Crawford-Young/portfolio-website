@@ -4,6 +4,9 @@ import { securityHeaders } from './src/lib/security-headers'
 
 const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'mdx'],
+  // Experimental Go route handlers (route.go). Builds need Go on PATH; the
+  // version comes from go.mod. Pilot route: src/app/api/go-health/route.go.
+  experimental: { goRoutes: true },
   async headers() {
     return [{ source: '/(.*)', headers: [...securityHeaders] }]
   },

@@ -45,8 +45,8 @@ async function violationSummary(page: Page): Promise<string[]> {
   )
 }
 
-// Reduced motion makes every scan deterministic: the site honours the preference (SplitText
-// renders static text, the library's accordion animates only under motion-safe), so axe never samples
+// Reduced motion makes every scan deterministic: the site honours the preference (globals.css
+// turns off the headline and accordion animations), so axe never samples
 // colour contrast off a letter that is still fading in. Waiting out the entrance animations
 // instead is covered once, for the home page, by the motion-on scan at the bottom of this file.
 test.use({ reducedMotion: 'reduce' })
@@ -86,22 +86,35 @@ test.describe('axe: home with motion enabled', () => {
       page,
     }) => {
       await page.addInitScript((value) => window.localStorage.setItem('theme', value), theme)
+      await page.addInitScript(() => {
+        document.addEventListener('animationstart', (event) => {
+          if (event.animationName === 'split-letter') {
+            document.documentElement.setAttribute('data-test-headline-animated', '')
+          }
+        })
+      })
 
       const response = await page.goto('/')
       expect(response?.status()).toBe(HTTP_OK)
       await expect(page.getByRole('main')).toBeVisible()
       await expectTheme(page, theme)
 
-      // Per-letter spans exist only when motion is on; confirm this really is the animated path.
-      await expect(page.locator('h1 [aria-hidden="true"]')).toBeVisible()
+      // Confirm this really is the animated path. The computed animation-name would survive the
+      // @keyframes being deleted; the browser only fires animationstart when they exist.
+      await expect(page.locator('html')).toHaveAttribute('data-test-headline-animated', '')
       // The last letter enters last; once it is opaque the whole stagger has played out. (A
       // document.getAnimations() wait would be vacuous right after load, and the aurora backdrop
       // loops forever by design.)
-      await expect(
-        page.locator('h1 [aria-hidden="true"] > span:last-child > span:last-child')
-      ).toHaveCSS('opacity', '1')
+      await expect(page.locator('h1 .split-letter').last()).toHaveCSS('opacity', '1')
 
       expect(await violationSummary(page)).toEqual([])
     })
   }
+})
+
+test('the headline stands still for visitors who prefer reduced motion', async ({ page }) => {
+  await page.goto('/')
+  const letters = page.locator('h1 .split-letter')
+  await expect(letters.first()).toHaveCSS('animation-name', 'none')
+  await expect(letters.last()).toHaveCSS('opacity', '1')
 })

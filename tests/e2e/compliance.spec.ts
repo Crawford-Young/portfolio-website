@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test'
 
+import { STORY, writingPath, writingSlugs } from '@/data/writing'
+import { projects } from '@/data/projects'
 import { SITE_URL, siteRoutes } from '@/lib/site-routes'
 
 const PUBLISHER_LINE = 'google.com, pub-4628379278051632, DIRECT, f08c47fec0942fa0'
@@ -65,6 +67,14 @@ test('contact page is reachable', async ({ page }) => {
 
 test('debug routes are gone', async ({ request }) => {
   expect((await request.get('/sentry-example-page')).status()).toBe(404)
+})
+
+test('the Go health route answers from the Go runtime, uncached', async ({ request }) => {
+  const response = await request.get('/api/go-health')
+
+  expect(response.status()).toBe(200)
+  expect(response.headers()['cache-control']).toBe('no-store')
+  expect(await response.json()).toEqual({ ok: true, runtime: 'go' })
 })
 
 test('unknown paths return a real 404 status', async ({ request }) => {
@@ -144,14 +154,45 @@ test('the apple touch icon is linked and is a 180x180 png', async ({ request }) 
   })
 })
 
-test('the home page serves one json-ld block with the site and the person', async ({ request }) => {
-  const html = await (await request.get('/')).text()
+interface JsonLdNode {
+  readonly '@type': string
+  readonly url: string
+}
+
+interface JsonLdData extends JsonLdNode {
+  readonly '@context': string
+  readonly '@graph': readonly JsonLdNode[]
+}
+
+// The page's one json-ld block, read from the raw served html.
+function jsonLd(html: string): JsonLdData {
   const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
   expect(blocks).toHaveLength(1)
-  const data = JSON.parse(blocks[0][1]) as {
-    readonly '@context': string
-    readonly '@graph': readonly { readonly '@type': string; readonly url: string }[]
-  }
+  return JSON.parse(blocks[0][1]) as JsonLdData
+}
+
+const PIECES: readonly (readonly [route: string, type: string])[] = [
+  ...projects.map((project) => [`/projects/${project.slug}`, 'Article'] as const),
+  ...writingSlugs().map(
+    (slug) => [writingPath(slug), slug === STORY.slug ? 'ShortStory' : 'Collection'] as const
+  ),
+]
+
+for (const [route, type] of PIECES) {
+  test(`${route} serves its own json-ld and breadcrumb`, async ({ request }) => {
+    const [piece, breadcrumb] = jsonLd(await (await request.get(route)).text())['@graph']
+    expect(piece['@type']).toBe(type)
+    expect(piece.url).toBe(`${SITE_URL}${route}`)
+    expect(breadcrumb['@type']).toBe('BreadcrumbList')
+  })
+}
+
+test('the about page serves json-ld for the person', async ({ request }) => {
+  expect(jsonLd(await (await request.get('/about')).text())['@type']).toBe('ProfilePage')
+})
+
+test('the home page serves one json-ld block with the site and the person', async ({ request }) => {
+  const data = jsonLd(await (await request.get('/')).text())
   expect(data['@context']).toBe('https://schema.org')
   expect(data['@graph'].map((node) => node['@type'])).toEqual(['WebSite', 'Person'])
   for (const node of data['@graph']) expect(node.url).toBe(SITE_URL)

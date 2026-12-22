@@ -69,9 +69,9 @@ jobs:
 
   e2e:
     name: E2E Accessibility
-    # Pinned: ubuntu-latest moved to 26.04, where the locked Playwright (1.60.0)
-    # has no Chromium build ("does not support chromium on ubuntu26.04-x64").
-    # Go back to ubuntu-latest once @playwright/test is bumped past that.
+    # Pinned when ubuntu-latest moved to 26.04 and Playwright 1.60.0 had no
+    # Chromium build for it ("does not support chromium on ubuntu26.04-x64").
+    # @playwright/test is past 1.60 now; ubuntu-latest is untried since.
     runs-on: ubuntu-24.04
     needs: [lint-and-typecheck, test]
     steps:
@@ -86,6 +86,11 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
 
       - name: Install just
         uses: extractions/setup-just@v4
@@ -125,6 +130,11 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
+
+      - name: Setup Go
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
 
       - name: Install just
         uses: extractions/setup-just@v4

@@ -18,4 +18,5 @@ export const projectContent: Readonly<Record<string, () => Promise<{ default: Co
   'what-is-dark': () => import('@/content/projects/what-is-dark.mdx'),
   'dog-eat-dog': () => import('@/content/projects/dog-eat-dog.mdx'),
   'camp-director': () => import('@/content/projects/camp-director.mdx'),
+  flatline: () => import('@/content/projects/flatline.mdx'),
 }

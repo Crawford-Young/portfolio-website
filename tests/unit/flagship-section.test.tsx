@@ -13,7 +13,12 @@ const project: Project = {
   flagship: true,
   pitch: 'An AI scheduling advisor.',
   ctaLabel: 'Try it live',
-  screenshot: '/screenshots/cybond.png',
+  screenshot: {
+    src: '/screenshots/cybond.png',
+    width: 1440,
+    height: 900,
+    alt: 'Cybond week calendar',
+  },
 }
 
 describe('FlagshipSection', () => {
@@ -21,12 +26,12 @@ describe('FlagshipSection', () => {
     render(<FlagshipSection project={project} />)
     expect(screen.getByRole('heading', { name: 'Cybond' })).toBeInTheDocument()
     expect(screen.getByText('An AI scheduling advisor.')).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: /cybond screenshot/i })).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Cybond week calendar' })).toBeInTheDocument()
   })
 
   it('tells the browser how wide the screenshot renders, so phones get a small file', () => {
     render(<FlagshipSection project={project} />)
-    expect(screen.getByRole('img', { name: /cybond screenshot/i })).toHaveAttribute(
+    expect(screen.getByRole('img', { name: 'Cybond week calendar' })).toHaveAttribute(
       'sizes',
       '(min-width: 1024px) 474px, (min-width: 768px) calc(50vw - 38px), calc(100vw - 62px)'
     )

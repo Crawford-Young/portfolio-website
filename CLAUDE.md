@@ -6,7 +6,7 @@ Inherits all rules from `~/code/CLAUDE.md`. Project-specific overrides and conte
 
 ## Project Context
 
-Personal portfolio site deployed on Vercel. No backend, no database, no auth. Static content with live GitHub API data fetched at build time via ISR.
+Personal portfolio site deployed on Vercel. No database, no auth, and no backend beyond one pilot health route. Static content with live GitHub API data fetched at build time via ISR.
 
 **Live URL:** https://crawfordyoung.dev (or Vercel deployment URL)
 **Deployment:** Vercel (migrated from GitHub Pages)
@@ -36,6 +36,7 @@ Personal portfolio site deployed on Vercel. No backend, no database, no auth. St
 - **GitHub API data** fetched via RSC with ISR. Keep revalidation intervals in `src/server/queries/github.ts`. Do not fetch client-side.
 - **Effects are intentional, their JavaScript is not.** Portfolio is a showcase, so the headline, aurora, glow and count-up stay, but they ship as CSS or a few lines in `src/components/effects/`, not as an animation library: dropping `motion` cut 36 KB of client JS from the home page. Wrap every animation in a `prefers-reduced-motion` guard.
 - **Lighthouse 100 in all categories** except Performance, which relaxes to 90+ on phones (95+ is the working target; take the median of five runs, a single run swings by several points).
+- **`/api/go-health` is the only API route, and the only Go.** It pilots Next's experimental Go route handlers (`experimental.goRoutes`, `go.mod`, `src/app/api/go-health/route.go`) and returns no app data. `next dev` and `next build` need Go 1.24+ on `PATH`; CI installs it from `go.mod`. `compliance.spec.ts` checks the answer. Don't add more Go here.
 - **No Storybook.** Components come from `@crawfordyoung/ui` which has its own Storybook. This repo has no stories.
 
 ---
@@ -120,4 +121,4 @@ All other workspace DoD items remain required.
 
 ## Hosting (GCP move)
 
-Production is still Vercel. `apphosting.yaml` prepares Firebase App Hosting (Cloud Run underneath): scale-to-zero, `GITHUB_TOKEN` from Secret Manager (runtime only, ISR fetches), `NEXT_PUBLIC_ADSENSE_CLIENT` at build time. `@vercel/analytics` and `@vercel/speed-insights` do nothing off Vercel; drop or replace them at cutover. `engines.node` is `>=22` (App Hosting's floor). The dev toolchain needs more: Node 22.22.1+ (lint-staged 17; @commitlint/cli 21 needs 22.12), or 24 / 26+ (vitest 5 skips 23 and 25). That floor is documented in the README, not encoded in `engines`, so don't raise `engines.node` to match it.
+Production is still Vercel. `apphosting.yaml` prepares Firebase App Hosting (Cloud Run underneath): scale-to-zero, `GITHUB_TOKEN` from Secret Manager (runtime only, ISR fetches), `NEXT_PUBLIC_ADSENSE_CLIENT` at build time. `@vercel/analytics` and `@vercel/speed-insights` do nothing off Vercel; drop or replace them at cutover. `engines.node` is `>=22` (App Hosting's floor). The dev toolchain needs more: Node 22.22.1+ (lint-staged 17; @commitlint/cli 21 needs 22.12), or 24 / 26+ (vitest 5 skips 23 and 25). That floor is documented in the README, not encoded in `engines`, so don't raise `engines.node` to match it. Whether App Hosting can build the Go route is unconfirmed: check that, or remove the route, before the cutover.

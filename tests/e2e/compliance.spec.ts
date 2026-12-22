@@ -69,6 +69,14 @@ test('debug routes are gone', async ({ request }) => {
   expect((await request.get('/sentry-example-page')).status()).toBe(404)
 })
 
+test('the Go health route answers from the Go runtime, uncached', async ({ request }) => {
+  const response = await request.get('/api/go-health')
+
+  expect(response.status()).toBe(200)
+  expect(response.headers()['cache-control']).toBe('no-store')
+  expect(await response.json()).toEqual({ ok: true, runtime: 'go' })
+})
+
 test('unknown paths return a real 404 status', async ({ request }) => {
   expect((await request.get('/definitely-not-a-real-page')).status()).toBe(404)
 })

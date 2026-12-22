@@ -14,14 +14,14 @@ export const projects: Project[] = [
     category: 'web',
     title: '@crawfordyoung/ui Component Library',
     description:
-      'Production-quality React component library built on Radix UI primitives, styled with Tailwind CSS and CVA. Every component is fully tested and accessible.',
+      'Production-quality React component library built on Radix UI primitives, styled with Tailwind CSS and CVA. Components ship with tests, Storybook stories and automated accessibility checks.',
     tech: ['React', 'TypeScript', 'Radix UI', 'Storybook', 'CVA'],
     url: 'https://ui.crawfordyoung.dev',
     repo: 'https://github.com/Crawford-Young/component-library',
     npm: 'https://www.npmjs.com/package/@crawfordyoung/ui',
     flagship: true,
     pitch:
-      'A production React component library built on Radix primitives — accessible, fully tested, and documented in Storybook.',
+      'A production React component library built on Radix primitives — tested, checked for accessibility, and documented in Storybook.',
     ctaLabel: 'Open Storybook',
     screenshot: {
       src: '/screenshots/ui.png',
@@ -223,9 +223,9 @@ export const projects: Project[] = [
     inProgress: true,
     screenshot: {
       src: '/screenshots/flatline.png',
-      width: 1152,
-      height: 648,
-      alt: 'A greybox fight in Flatline: a plain grey figure shoots a red ball-shaped enemy inside a red, grid-lined chamber, with health, oxygen, dash and ammo shown in the corner.',
+      width: 1440,
+      height: 900,
+      alt: 'A greybox fight in Flatline: four green bacteria close in on a plain grey figure and a red dome of lung tissue inside a grid-lined chamber, with health, oxygen, dash and ammo shown in the corner.',
       caption: 'An early greybox build, before any art pass.',
     },
   },

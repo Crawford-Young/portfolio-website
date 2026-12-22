@@ -31,6 +31,8 @@ const SIZED_ROUTES: readonly string[] = [
 // values subtract them, so slot and rendered width agree to the pixel. The 1px allows only
 // layout rounding; a real layout change (a padding edit is 8-48px) is far outside it.
 const SLOT_TOLERANCE_PX = 1
+// Browsers report whole-pixel natural sizes, so a small resized copy is off by up to about 1%.
+const SHAPE_TOLERANCE = 0.02
 // Float noise on rendered width * DPR, in device pixels. Separate from the CSS-px slot
 // tolerance: the sufficiency check is about candidate widths, not layout.
 const DEVICE_PX_EPSILON = 0.01
@@ -146,10 +148,10 @@ for (const dpr of DEVICE_PIXEL_RATIOS) {
             // Screenshot sizes are typed by hand in src/data/projects.ts; a wrong one makes the page
             // jump when the picture loads.
             if (image.src.includes('screenshots')) {
-              expect(image.declaredRatio, `${label}: declared vs real shape`).toBeCloseTo(
-                image.naturalRatio,
-                1
-              )
+              expect(
+                Math.abs(image.declaredRatio / image.naturalRatio - 1),
+                `${label}: declared shape ${image.declaredRatio} vs real ${image.naturalRatio}`
+              ).toBeLessThanOrEqual(SHAPE_TOLERANCE)
             }
 
             // The smallest candidate Next could ever offer that is sharp enough must be in the

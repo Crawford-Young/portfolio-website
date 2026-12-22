@@ -86,17 +86,22 @@ test.describe('axe: home with motion enabled', () => {
       page,
     }) => {
       await page.addInitScript((value) => window.localStorage.setItem('theme', value), theme)
+      await page.addInitScript(() => {
+        document.addEventListener('animationstart', (event) => {
+          if (event.animationName === 'split-letter') {
+            document.documentElement.setAttribute('data-test-headline-animated', '')
+          }
+        })
+      })
 
       const response = await page.goto('/')
       expect(response?.status()).toBe(HTTP_OK)
       await expect(page.getByRole('main')).toBeVisible()
       await expectTheme(page, theme)
 
-      // Confirm this really is the animated path.
-      await expect(page.locator('h1 .split-letter').first()).toHaveCSS(
-        'animation-name',
-        'split-letter'
-      )
+      // Confirm this really is the animated path. The computed animation-name would survive the
+      // @keyframes being deleted; the browser only fires animationstart when they exist.
+      await expect(page.locator('html')).toHaveAttribute('data-test-headline-animated', '')
       // The last letter enters last; once it is opaque the whole stagger has played out. (A
       // document.getAnimations() wait would be vacuous right after load, and the aurora backdrop
       // loops forever by design.)

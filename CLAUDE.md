@@ -60,7 +60,7 @@ Workspace DoD applies with these exceptions:
 
 - Storybook: **skip** — not applicable for a consumer app
 - Error monitoring: **none for now** — Sentry was dropped ahead of the GCP move; monitoring is chosen with that migration
-- Rate limiting: **skip** — no user-facing endpoints
+- Rate limiting: **skip** — the only endpoint, `/api/go-health`, returns a constant
 - Lighthouse Performance: **90+** (not 100) on phones, where hydrating the shared shell costs most of the score
 
 All other workspace DoD items remain required.

@@ -42,9 +42,8 @@ describe('site-routes', () => {
   })
 
   it('builds absolute sitemap urls without a trailing slash on the root', () => {
-    const now = new Date('2026-07-28T00:00:00.000Z')
-    const entries = buildSitemap(now)
-    expect(entries[0]).toEqual({ url: 'https://crawfordyoung.dev', lastModified: now })
+    const entries = buildSitemap()
+    expect(entries[0]).toEqual({ url: 'https://crawfordyoung.dev' })
     expect(entries).toHaveLength(siteRoutes().length)
     for (const entry of entries) {
       expect(entry.url.startsWith('https://crawfordyoung.dev')).toBe(true)
@@ -53,8 +52,7 @@ describe('site-routes', () => {
   })
 
   it('builds absolute sitemap urls for every writing route', () => {
-    const now = new Date('2026-07-28T00:00:00.000Z')
-    const entries = buildSitemap(now)
+    const entries = buildSitemap()
     const urls = entries.map((e) => e.url)
     for (const slug of writingSlugs()) {
       expect(urls).toContain(`https://crawfordyoung.dev${writingPath(slug)}`)

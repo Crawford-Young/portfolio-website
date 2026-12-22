@@ -4,9 +4,12 @@ import { notFound } from 'next/navigation'
 import { Badge, Button } from '@/lib/ui'
 import { ArrowLeft, ExternalLink, Package } from 'lucide-react'
 import { GithubIcon } from '@/components/icons/brand-icons'
+import { JsonLd } from '@/components/json-ld'
+import { ProjectScreenshot } from '@/components/projects/project-screenshot'
 import { Prose } from '@/components/writing/prose'
 import { projects } from '@/data/projects'
 import { pageMetadata } from '@/lib/page-metadata'
+import { pieceStructuredData } from '@/lib/structured-data'
 import { projectContent } from './content-map'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -38,6 +41,15 @@ export default async function ProjectDetailPage({ params }: Params) {
 
   return (
     <div className="mx-auto max-w-3xl px-6 py-16">
+      <JsonLd
+        data={pieceStructuredData({
+          type: 'Article',
+          title: project.title,
+          description: project.description,
+          path: `/projects/${project.slug}`,
+          hub: { title: 'Projects', path: '/projects' },
+        })}
+      />
       <Link
         href="/projects"
         className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -77,6 +89,7 @@ export default async function ProjectDetailPage({ params }: Params) {
           </Button>
         )}
       </div>
+      {project.screenshot && <ProjectScreenshot screenshot={project.screenshot} />}
       <div className="mt-12 border-t border-border pt-10">
         <Prose>
           <Writeup />

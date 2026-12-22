@@ -53,16 +53,15 @@ describe('letterDelays', () => {
     letterIndices.map((n) => delay + n * STEP)
 
   it('staggers letters across the whole line, counting letters but not spaces', () => {
-    // "I build AI": letters are numbered 0..7 across the line. Each word's last entry is the
-    // space after it, which shares the index of the next word's first letter.
+    // "I build AI": letters are numbered 0..7 across the line.
     expect(letterDelays(['I', 'build', 'AI'], 0.5)).toEqual([
-      at(0.5, [0, 1]),
-      at(0.5, [1, 2, 3, 4, 5, 6]),
-      at(0.5, [6, 7, 8]),
+      at(0.5, [0]),
+      at(0.5, [1, 2, 3, 4, 5]),
+      at(0.5, [6, 7]),
     ])
   })
 
   it('starts the first letter at the base delay', () => {
-    expect(letterDelays(['Hi'], 0)).toEqual([at(0, [0, 1, 2])])
+    expect(letterDelays(['Hi'], 0)).toEqual([at(0, [0, 1])])
   })
 })

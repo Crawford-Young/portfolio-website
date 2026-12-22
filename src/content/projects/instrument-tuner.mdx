@@ -4,9 +4,9 @@ This started as me wanting a tuner that wasn't on my phone. I play five instrume
 
 ## The approach
 
-The app is a single page with four tabs, all built on the Web Audio API. The tuner does chromatic pitch detection against guitar and ukulele string targets, with a live needle gauge and automatic detection of which string you're playing. The note detector strips that down to a raw readout — closest note and frequency straight from the mic. The metronome covers 40 to 240 BPM with tap tempo, selectable time signatures, and a visual beat indicator.
+The app is a single page with four tabs, all built on the Web Audio API. The tuner does chromatic pitch detection against guitar, ukulele and B-flat trumpet targets, with a live needle gauge and automatic detection of which string or note you're playing. The note detector strips that down to a raw readout — closest note and frequency straight from the mic. The metronome covers 40 to 240 BPM with tap tempo, selectable time signatures, and a visual beat indicator.
 
-Then there's Metronome Duel, the part that exists purely because it was fun to build: a local hot-seat game where two players take turns matching or guessing a target tempo. A scoring engine converts tempo accuracy into damage, streaks multiply it, and a health-bar match runs until somebody wins.
+Then there's Metronome Duel, the part that exists purely because it was fun to build: a local hot-seat game where two players take turns matching or guessing a target tempo. A scoring engine converts tempo accuracy into damage, every round you've already won multiplies it, and a health-bar match runs until somebody wins.
 
 The architecture keeps all the signal and game logic — tempo math, duel scoring, click synthesis — in pure, framework-free modules with isolated unit tests, while React hooks own the stateful parts like mic analysis and playback. Alongside the tools, the site now hosts eight written guides on tuning technique, alternate tunings, and rhythm practice — you can read them at [music.crawfordyoung.dev/guides](https://music.crawfordyoung.dev/guides).
 

@@ -113,6 +113,13 @@ for (const route of siteRoutes()) {
     expect(html).toContain(`<meta property="og:url" content="${expected}"/>`)
   })
 
+  // React streams a large Suspense boundary as hidden html that an inline script reveals, even
+  // when nothing suspends. Without javascript that part of the page never appears.
+  test(`${route} serves no html that needs javascript to show`, async ({ request }) => {
+    const html = await (await request.get(route)).text()
+    expect(html).not.toMatch(/<div hidden(="")? id="S:/)
+  })
+
   // A page's own openGraph block replaces the root layout's, image included, so a share
   // image that works on the home page proves nothing about the others.
   test(`${route} serves a large link preview`, async ({ request }) => {

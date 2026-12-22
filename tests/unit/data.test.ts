@@ -50,7 +50,7 @@ describe('hobbies', () => {
       expect(h.id).toBeTruthy()
       expect(h.title).toBeTruthy()
       expect(h.description).toBeTruthy()
-      expect(h.accentColor).toBeTruthy()
+      expect(h.accentColor).toBe('rgb(var(--accent) / 0.15)')
       expect(h.photo).toMatch(/^\//)
     }
   })

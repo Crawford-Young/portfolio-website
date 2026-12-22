@@ -16,8 +16,8 @@ export function Hero() {
         className="absolute inset-0 pointer-events-none opacity-[0.025]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px)
+            linear-gradient(rgb(var(--foreground) / 0.5) 1px, transparent 1px),
+            linear-gradient(90deg, rgb(var(--foreground) / 0.5) 1px, transparent 1px)
           `,
           backgroundSize: '64px 64px',
         }}
@@ -29,7 +29,7 @@ export function Hero() {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 gap-7 py-12">
         {/* Eyebrow: avatar + name + role */}
         <div className="flex items-center gap-3">
-          <div className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-border shadow-xl shadow-black/40">
+          <div className="relative w-12 h-12 rounded-full overflow-hidden ring-1 ring-border shadow-xl">
             <Image
               src="/profilePic.jpg"
               alt="Crawford Young"
@@ -48,7 +48,7 @@ export function Hero() {
         </div>
 
         {/* Pitch */}
-        <h1 className="max-w-3xl text-4xl md:text-6xl lg:text-7xl font-bold tracking-[-0.04em] text-foreground leading-none">
+        <h1 className="max-w-4xl text-balance text-4xl md:text-6xl lg:text-7xl font-bold tracking-[-0.04em] text-foreground leading-none">
           <SplitText text="I build AI products and developer tools." />
         </h1>
 
@@ -66,7 +66,7 @@ export function Hero() {
           </Button>
           <Button asChild variant="ghost" size="lg">
             <a href="https://github.com/Crawford-Young" target="_blank" rel="noreferrer">
-              <GithubIcon className="h-4 w-4" /> GitHub
+              <GithubIcon className="h-4 w-4" /> View on GitHub
             </a>
           </Button>
         </div>

@@ -45,7 +45,7 @@ export default async function ProjectDetailPage({ params }: Params) {
     <div className="mx-auto max-w-3xl px-6 py-16">
       <Link
         href="/projects"
-        className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
+        className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none mb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <ArrowLeft className="h-4 w-4" /> Back to projects
       </Link>
@@ -58,25 +58,25 @@ export default async function ProjectDetailPage({ params }: Params) {
           </Badge>
         ))}
       </div>
-      <div className="flex gap-3 mt-8">
+      <div className="flex flex-wrap gap-3 mt-8">
         {project.repo && (
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" className="min-h-11">
             <a href={project.repo} target="_blank" rel="noreferrer">
-              <GithubIcon className="h-4 w-4 mr-2" /> Source code
+              <GithubIcon className="h-4 w-4" /> View source
             </a>
           </Button>
         )}
         {project.url && (
-          <Button asChild variant="default" size="sm">
+          <Button asChild variant="default" className="min-h-11">
             <a href={project.url} target="_blank" rel="noreferrer">
-              <ExternalLink className="h-4 w-4 mr-2" /> Live site
+              <ExternalLink className="h-4 w-4" /> Open live site
             </a>
           </Button>
         )}
         {project.npm && (
-          <Button asChild variant="outline" size="sm">
+          <Button asChild variant="outline" className="min-h-11">
             <a href={project.npm} target="_blank" rel="noreferrer">
-              <Package className="h-4 w-4 mr-2" /> npm
+              <Package className="h-4 w-4" /> Open npm
             </a>
           </Button>
         )}

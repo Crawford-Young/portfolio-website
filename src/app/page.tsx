@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
+import { EmptyState } from '@/lib/ui'
 import { Hero } from '@/components/home/hero'
 import { FlagshipSection } from '@/components/home/flagship-section'
 import { ProjectCard } from '@/components/projects/project-card'
@@ -27,25 +28,33 @@ export default function HomePage() {
       <Hero />
       <div className="mx-auto max-w-5xl px-6 pb-16 flex flex-col gap-20">
         {/* Flagship showcases */}
-        <div className="flex flex-col gap-16 md:gap-24">
-          {flagships.map((p, i) => (
-            <FlagshipSection key={p.slug} project={p} reverse={i % 2 === 1} />
-          ))}
-        </div>
+        {flagships.length > 0 ? (
+          <div className="flex flex-col gap-16 md:gap-24">
+            {flagships.map((p, i) => (
+              <FlagshipSection key={p.slug} project={p} reverse={i % 2 === 1} />
+            ))}
+          </div>
+        ) : (
+          <EmptyState message="No featured projects yet." />
+        )}
 
         {/* Other projects */}
         <section>
           <h2 className="text-xl font-semibold tracking-tight mb-6">More projects</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {rest.map((p) => (
-              <ProjectCard key={p.slug} project={p} />
-            ))}
-          </div>
+          {rest.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {rest.map((p) => (
+                <ProjectCard key={p.slug} project={p} />
+              ))}
+            </div>
+          ) : (
+            <EmptyState message="No additional projects yet." />
+          )}
           <Link
             href="/projects"
-            className="mt-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="mt-6 inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            All projects <ArrowRight className="h-3.5 w-3.5" />
+            All projects <ArrowRight className="h-4 w-4" />
           </Link>
         </section>
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'motion/react'
-import { usePrefersReducedMotion } from '@/lib/motion'
+import { useIsHydrated, usePrefersReducedMotion } from '@/lib/motion'
 
 interface SplitTextProps {
   readonly text: string
@@ -28,8 +28,17 @@ export function letterDelays(words: readonly string[], delay: number): number[][
 
 export function SplitText({ text, className, delay = 0 }: SplitTextProps): React.JSX.Element {
   const reduced = usePrefersReducedMotion()
+  const hydrated = useIsHydrated()
 
   if (reduced) return <span className={className}>{text}</span>
+
+  if (!hydrated) {
+    return (
+      <span data-split-text="" className={className ? `relative ${className}` : 'relative'}>
+        {text}
+      </span>
+    )
+  }
 
   const words = text.split(' ')
   const delays = letterDelays(words, delay)
@@ -39,7 +48,7 @@ export function SplitText({ text, className, delay = 0 }: SplitTextProps): React
     // copy for assistive tech, with the animated letters hidden from it. `relative` anchors the
     // absolutely positioned sr-only copy so it cannot escape into a scroller's static position;
     // select-none keeps that copy out of a selection, which would otherwise copy the text twice.
-    <span className={className ? `relative ${className}` : 'relative'}>
+    <span data-split-text="" className={className ? `relative ${className}` : 'relative'}>
       <span className="sr-only select-none">{text}</span>
       <span aria-hidden="true">
         {words.map((word, wi) => (

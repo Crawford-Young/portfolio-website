@@ -7,35 +7,43 @@ import { getGitHubProfile, getGitHubStars } from '@/server/queries/github'
 const BADGES = ['Quickdraw', 'Pull Shark', 'YOLO']
 
 export async function GitHubStatsCard() {
-  const [{ repos, followers }, { stars }] = await Promise.all([
-    getGitHubProfile(),
-    getGitHubStars(),
-  ])
+  const [profile, starsResult] = await Promise.all([getGitHubProfile(), getGitHubStars()])
+  const unavailable = profile.unavailable || starsResult.unavailable
 
-  const stats = [
-    { label: 'Stars', value: String(stars) },
-    { label: 'Repos', value: String(repos) },
-    { label: 'Followers', value: String(followers) },
-  ]
+  const stats = unavailable
+    ? []
+    : [
+        { label: 'Stars', value: String(starsResult.stars) },
+        { label: 'Repos', value: String(profile.repos) },
+        { label: 'Followers', value: String(profile.followers) },
+      ]
 
   return (
     <GlowCard className="h-full">
       <Card className="h-full bg-surface border-border">
-        <CardContent className="p-6 flex flex-col gap-4">
+        <CardContent className="p-6 flex flex-col gap-4 h-full">
           <div className="flex items-center gap-2">
-            <GithubIcon className="h-3.5 w-3.5 text-accent" />
+            <GithubIcon className="h-4 w-4 text-accent" />
             <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em]">
               GitHub
             </p>
           </div>
-          <div className="flex gap-6">
-            {stats.map(({ label, value }) => (
-              <div key={label}>
-                <p className="text-2xl font-bold text-foreground">{value}</p>
-                <p className="text-xs text-muted-foreground">{label}</p>
-              </div>
-            ))}
-          </div>
+          {unavailable ? (
+            <p className="text-sm text-muted-foreground leading-relaxed">
+              GitHub stats are temporarily unavailable.
+            </p>
+          ) : (
+            <div className="flex gap-6">
+              {stats.map(({ label, value }) => (
+                <div key={label}>
+                  <p className="text-2xl font-bold font-mono tabular-nums text-foreground">
+                    {value}
+                  </p>
+                  <p className="text-xs text-muted-foreground">{label}</p>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="flex flex-wrap gap-1.5">
             {BADGES.map((b) => (
               <span
@@ -50,7 +58,7 @@ export async function GitHubStatsCard() {
             href="https://github.com/Crawford-Young"
             target="_blank"
             rel="noreferrer"
-            className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            className="mt-auto inline-flex min-h-11 items-center self-start rounded-md text-xs text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             @Crawford-Young
           </Link>

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons'
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/lib/ui'
 
 export function Footer() {
   return (
@@ -9,47 +10,64 @@ export function Footer() {
         <span className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Crawford Young
         </span>
-        <nav aria-label="Legal" className="flex items-center gap-4">
+        <nav aria-label="Legal" className="flex items-center gap-2">
           <Link
             href="/contact"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center px-2 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Contact
           </Link>
           <Link
             href="/privacy"
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex min-h-11 items-center px-2 rounded-md text-sm text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Privacy
           </Link>
         </nav>
-        <div className="flex items-center gap-4">
-          <Link
-            href="mailto:hello@crawfordyoung.dev"
-            aria-label="Email"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <Mail className="h-4 w-4" />
-          </Link>
-          <Link
-            href="https://github.com/Crawford-Young"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <GithubIcon className="h-4 w-4" />
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/crawford-young/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="LinkedIn"
-            className="text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <LinkedinIcon className="h-4 w-4" />
-          </Link>
-        </div>
+        <TooltipProvider>
+          <div className="flex items-center gap-1">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link
+                  href="mailto:hello@crawfordyoung.dev"
+                  aria-label="Email"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <Mail className="h-4 w-4" />
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>Email</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link
+                  href="https://github.com/Crawford-Young"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <GithubIcon className="h-4 w-4" />
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>GitHub</TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Link
+                  href="https://www.linkedin.com/in/crawford-young/"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="LinkedIn"
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <LinkedinIcon className="h-4 w-4" />
+                </Link>
+              </TooltipTrigger>
+              <TooltipContent>LinkedIn</TooltipContent>
+            </Tooltip>
+          </div>
+        </TooltipProvider>
       </div>
     </footer>
   )

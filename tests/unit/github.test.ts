@@ -35,13 +35,19 @@ describe('getGitHubProfile', () => {
       json: async () => ({ public_repos: 15, followers: 42 }),
     })
     const result = await getGitHubProfile()
-    expect(result).toEqual({ repos: 15, followers: 42 })
+    expect(result).toEqual({ unavailable: false, repos: 15, followers: 42 })
   })
 
-  it('returns zeros when the response is not ok', async () => {
+  it('returns unavailable when the response is not ok', async () => {
     mockFetch.mockResolvedValueOnce({ ok: false })
     const result = await getGitHubProfile()
-    expect(result).toEqual({ repos: 0, followers: 0 })
+    expect(result).toEqual({ unavailable: true })
+  })
+
+  it('returns unavailable when fetch throws', async () => {
+    mockFetch.mockRejectedValueOnce(new Error('network down'))
+    const result = await getGitHubProfile()
+    expect(result).toEqual({ unavailable: true })
   })
 
   it('omits the Authorization header when no token is configured', async () => {
@@ -91,7 +97,7 @@ describe('getGitHubStars', () => {
       ],
     })
     const result = await getGitHubStars()
-    expect(result).toEqual({ stars: 33 })
+    expect(result).toEqual({ unavailable: false, stars: 33 })
   })
 
   it('returns zero stars when the repo list is empty', async () => {
@@ -100,22 +106,28 @@ describe('getGitHubStars', () => {
       json: async () => [],
     })
     const result = await getGitHubStars()
-    expect(result).toEqual({ stars: 0 })
+    expect(result).toEqual({ unavailable: false, stars: 0 })
   })
 
-  it('returns zero stars when the response is not ok', async () => {
+  it('returns unavailable when the response is not ok', async () => {
     mockFetch.mockResolvedValueOnce({ ok: false })
     const result = await getGitHubStars()
-    expect(result).toEqual({ stars: 0 })
+    expect(result).toEqual({ unavailable: true })
   })
 
-  it('returns zero stars when the response is not an array', async () => {
+  it('returns unavailable when the response is not an array', async () => {
     mockFetch.mockResolvedValueOnce({
       ok: true,
       json: async () => ({ message: 'API rate limit exceeded' }),
     })
     const result = await getGitHubStars()
-    expect(result).toEqual({ stars: 0 })
+    expect(result).toEqual({ unavailable: true })
+  })
+
+  it('returns unavailable when fetch throws', async () => {
+    mockFetch.mockRejectedValueOnce(new Error('network down'))
+    const result = await getGitHubStars()
+    expect(result).toEqual({ unavailable: true })
   })
 
   it('omits the Authorization header when no token is configured', async () => {

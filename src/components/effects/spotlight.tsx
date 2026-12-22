@@ -36,7 +36,7 @@ export function Spotlight({ children, className }: SpotlightProps) {
           className="pointer-events-none absolute inset-0 z-10"
           style={{
             background:
-              'radial-gradient(700px circle at var(--sx) var(--sy), rgba(16,185,129,0.07), transparent 50%)',
+              'radial-gradient(700px circle at var(--sx) var(--sy), rgb(var(--accent) / 0.07), transparent 50%)',
           }}
         />
       )}

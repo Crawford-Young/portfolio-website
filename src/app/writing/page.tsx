@@ -1,7 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
-import { Card, CardContent } from '@/lib/ui'
+import {
+  Card,
+  CardContent,
+  EmptyState,
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/lib/ui'
 import { Spotlight } from '@/components/effects/spotlight'
 import { GlowCard } from '@/components/effects/glow-card'
 import { Prose } from '@/components/writing/prose'
@@ -31,8 +39,8 @@ function poemCountLabel(count: number): string {
 export default function WritingPage(): React.JSX.Element {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16">
-      <Spotlight className="rounded-2xl mb-12">
-        <div className="py-12 px-2">
+      <Spotlight className="rounded-2xl mb-6">
+        <div className="py-8 px-2">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Words</p>
           <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em]">Writing</h1>
           <p className="mt-3 text-muted-foreground max-w-md">
@@ -40,93 +48,114 @@ export default function WritingPage(): React.JSX.Element {
           </p>
         </div>
       </Spotlight>
-      <div className="mb-12 max-w-2xl px-2">
+      <div className="mb-8 max-w-2xl px-2">
         <Prose as="div">
           <WritingIntro />
         </Prose>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {collections.map((collection) => (
-          <GlowCard key={collection.slug} className="h-full">
-            <Card className="h-full bg-surface/40 backdrop-blur-md border-border/60 hover:border-border transition-colors group">
+      <TooltipProvider>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {collections.length > 0 ? (
+            collections.map((collection) => (
+              <GlowCard key={collection.slug} className="h-full">
+                <Card className="h-full transition-colors motion-reduce:transition-none group">
+                  <CardContent className="p-6 flex flex-col gap-4 h-full">
+                    <div className="flex items-start justify-between">
+                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+                        {collection.title}
+                      </h2>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Link
+                            href={writingPath(collection.slug)}
+                            aria-label={`Read ${collection.title}`}
+                            className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <ArrowUpRight className="h-4 w-4" />
+                          </Link>
+                        </TooltipTrigger>
+                        <TooltipContent>Read {collection.title}</TooltipContent>
+                      </Tooltip>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                      {collection.description}
+                    </p>
+                    <span className="text-xs text-muted-foreground">
+                      {poemCountLabel(collection.poems.length)}
+                    </span>
+                  </CardContent>
+                </Card>
+              </GlowCard>
+            ))
+          ) : (
+            <EmptyState message="No collections published yet." className="md:col-span-2" />
+          )}
+          <GlowCard className="h-full">
+            <Card className="h-full transition-colors motion-reduce:transition-none group">
               <CardContent className="p-6 flex flex-col gap-4 h-full">
                 <div className="flex items-start justify-between">
                   <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
-                    {collection.title}
+                    {STORY.title}
                   </h2>
-                  <Link
-                    href={writingPath(collection.slug)}
-                    aria-label={`Read ${collection.title}`}
-                    className="shrink-0"
-                  >
-                    <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors" />
-                  </Link>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Link
+                        href={writingPath(STORY.slug)}
+                        aria-label={`Read ${STORY.title}`}
+                        className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <ArrowUpRight className="h-4 w-4" />
+                      </Link>
+                    </TooltipTrigger>
+                    <TooltipContent>Read {STORY.title}</TooltipContent>
+                  </Tooltip>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                  {collection.description}
+                  {STORY.description}
                 </p>
-                <span className="text-xs text-muted-foreground">
-                  {poemCountLabel(collection.poems.length)}
-                </span>
+                <span className="text-xs text-muted-foreground">Short story</span>
               </CardContent>
             </Card>
           </GlowCard>
-        ))}
-        <GlowCard className="h-full">
-          <Card className="h-full bg-surface/40 backdrop-blur-md border-border/60 hover:border-border transition-colors group">
-            <CardContent className="p-6 flex flex-col gap-4 h-full">
-              <div className="flex items-start justify-between">
-                <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
-                  {STORY.title}
-                </h2>
-                <Link
-                  href={writingPath(STORY.slug)}
-                  aria-label={`Read ${STORY.title}`}
-                  className="shrink-0"
-                >
-                  <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors" />
-                </Link>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                {STORY.description}
-              </p>
-              <span className="text-xs text-muted-foreground">Short story</span>
-            </CardContent>
-          </Card>
-        </GlowCard>
-        <GlowCard className="h-full">
-          <Card className="h-full bg-surface/40 backdrop-blur-md border-border/60 hover:border-border transition-colors group">
-            <CardContent className="p-6 flex flex-col gap-4 h-full">
-              <div className="flex items-start justify-between">
-                <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
-                  Read these on Substack
-                </h2>
+          <GlowCard className="h-full">
+            <Card className="h-full transition-colors motion-reduce:transition-none group">
+              <CardContent className="p-6 flex flex-col gap-4 h-full">
+                <div className="flex items-start justify-between">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+                    Read these on Substack
+                  </h2>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <a
+                        href={SUBSTACK_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label="Open Substack"
+                        className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                      </a>
+                    </TooltipTrigger>
+                    <TooltipContent>Open Substack</TooltipContent>
+                  </Tooltip>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1">
+                  New poems and stories land on Substack as they&apos;re written — read everything
+                  there.
+                </p>
                 <a
                   href={SUBSTACK_URL}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Open Substack"
-                  className="shrink-0"
+                  className="inline-flex min-h-11 items-center self-start rounded-md text-xs text-muted-foreground hover:text-foreground transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-accent transition-colors" />
+                  Read on Substack
                 </a>
-              </div>
-              <p className="text-sm text-muted-foreground leading-relaxed flex-1">
-                New poems and stories land on Substack as they&apos;re written — read everything
-                there.
-              </p>
-              <a
-                href={SUBSTACK_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs text-muted-foreground hover:text-foreground transition-colors"
-              >
-                Read on Substack
-              </a>
-            </CardContent>
-          </Card>
-        </GlowCard>
-      </div>
+              </CardContent>
+            </Card>
+          </GlowCard>
+        </div>
+      </TooltipProvider>
     </div>
   )
 }

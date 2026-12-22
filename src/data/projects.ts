@@ -13,7 +13,7 @@ export const projects: Project[] = [
     flagship: true,
     pitch:
       'A production React component library built on Radix primitives — accessible, fully tested, and documented in Storybook.',
-    ctaLabel: 'Storybook',
+    ctaLabel: 'Open Storybook',
     screenshot: '/screenshots/ui.png',
   },
   {

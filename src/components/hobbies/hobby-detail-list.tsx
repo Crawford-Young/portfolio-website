@@ -20,6 +20,7 @@ import {
   ExternalLink,
   ChevronDown,
 } from 'lucide-react'
+import { DisclosureKeys } from './disclosure-keys'
 import type { HobbyDetail } from '@/types'
 
 const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -56,22 +57,28 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
   return (
     <div>
       {/* Native disclosures, not the library Accordion: they work without javascript, their text is
-          in the served html, and the page's sixteen items add no hydration work on a phone. */}
-      {expandable.map((d) => {
-        const Icon = ICONS[d.icon] ?? Music
-        return (
-          <details key={d.id} name={group} className="disclosure group border-b border-border/50">
-            <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-              <h3 className="flex items-center gap-2">
-                <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
-                {d.label}
-              </h3>
-              <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
-            </summary>
-            <p className="pb-4 text-sm leading-relaxed text-muted-foreground">{d.detail}</p>
-          </details>
-        )
-      })}
+          in the served html, and they leave a phone less to hydrate. */}
+      <DisclosureKeys>
+        {expandable.map((d) => {
+          const Icon = ICONS[d.icon] ?? Music
+          return (
+            <details key={d.id} name={group} className="disclosure group border-b border-border/50">
+              <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+                <h3 className="flex items-center gap-2">
+                  <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  {d.label}
+                </h3>
+                <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+              </summary>
+              <div className="disclosure-panel">
+                <div>
+                  <p className="pb-4 text-sm leading-relaxed text-muted-foreground">{d.detail}</p>
+                </div>
+              </div>
+            </details>
+          )
+        })}
+      </DisclosureKeys>
       {links.length > 0 && (
         <div className="mt-4 flex flex-wrap gap-2">
           {links.map((d) => {

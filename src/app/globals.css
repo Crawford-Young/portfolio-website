@@ -66,21 +66,29 @@
   --font-mono: var(--font-mono);
 }
 
-/* Native <details> that slide open. A browser without ::details-content or interpolate-size opens
-   them at once, as does reduced motion. */
+/* Native <details> that slide open and closed. The panel's grid row animates because Safari and
+   Firefox can't animate to `height: auto`, and `visibility` hides the closed text because Safari
+   doesn't animate content-visibility, which would cut the closing slide. A browser without
+   ::details-content opens and closes at once, as reduced motion always does. */
 @media (prefers-reduced-motion: no-preference) {
-  .disclosure {
-    interpolate-size: allow-keywords;
-  }
   .disclosure::details-content {
-    height: 0;
-    overflow: clip;
-    transition:
-      height 200ms ease-out,
-      content-visibility 200ms allow-discrete;
+    content-visibility: visible;
   }
-  .disclosure[open]::details-content {
-    height: auto;
+  .disclosure-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 200ms ease-out,
+      visibility 200ms;
+  }
+  .disclosure-panel > * {
+    min-height: 0;
+    overflow: clip;
+  }
+  .disclosure[open] > .disclosure-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
   }
 }
 

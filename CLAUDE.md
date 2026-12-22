@@ -51,7 +51,7 @@ The same file also carries one consumer-side patch for a gap in the library, an 
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `:root:not(.dark) .text-accent { color: rgb(var(--accent-text)) }` | Library light theme keeps `--accent` at emerald-500 (~2.5:1 on white) — fails WCAG AA as text. Buttons are unaffected: light theme pairs `bg-accent` with black `--accent-foreground` |
 
-The hobbies page uses native `<details name>` rather than the library's Accordion (`src/components/hobbies/hobby-detail-list.tsx`): sixteen Radix items were the page's hydration cost on a phone. Judge a change to hydration with Lighthouse's `--throttling-method=devtools`; the default simulated throttling has pointed the wrong way here.
+The hobbies page uses native `<details name>` rather than the library's Accordion (`src/components/hobbies/hobby-detail-list.tsx`): sixteen Radix items were a large part of the page's hydration cost on a phone. `disclosure-keys.tsx` adds the Accordion's arrow, Home and End keys. Judge a change to hydration with Lighthouse's `--throttling-method=devtools`; the default simulated throttling has pointed the wrong way here.
 
 ---
 
@@ -102,7 +102,7 @@ All other workspace DoD items remain required.
 ## Deployment
 
 - Deployed automatically on push to `main` via Vercel
-- Preview deployments on every PR
+- `vercel.json` turns previews off, because all projects share one daily deploy cap: only `main` and `preview/<topic>` branches deploy. Push a commit to `preview/<topic>` when someone needs to open it
 - No manual deploy steps needed
 - Environment variables managed in Vercel dashboard (see `~/code/docs/Crawford-Young.github.io/` for context)
 

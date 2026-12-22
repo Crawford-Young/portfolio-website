@@ -45,6 +45,39 @@ describe('HobbyDetailList', () => {
     for (const item of screen.getAllByRole('group')) expect(item).toHaveAttribute('name', 'sports')
   })
 
+  it('moves focus with the arrow keys, Home and End, wrapping at the ends', async () => {
+    const three = [...details, { id: 'd', icon: 'Waves', label: 'Kayaking', detail: 'On lakes.' }]
+    render(<HobbyDetailList group="sports" details={three} />)
+    const [first, second, third] = ['Lacrosse', 'Club Volleyball', 'Kayaking'].map((label) =>
+      screen.getByText(label).closest('summary')
+    )
+    first?.focus()
+    for (const [key, target] of [
+      ['ArrowDown', second],
+      ['ArrowUp', first],
+      ['ArrowUp', third],
+      ['ArrowDown', first],
+      ['End', third],
+      ['Home', first],
+      ['a', first],
+    ] as const) {
+      await userEvent.keyboard(`{${key}}`)
+      expect(target).toHaveFocus()
+    }
+  })
+
+  it('leaves key combinations and links alone', async () => {
+    render(<HobbyDetailList group="sports" details={details} />)
+    const first = screen.getByText('Lacrosse').closest('summary')
+    first?.focus()
+    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}')
+    expect(first).toHaveFocus()
+    const link = screen.getByRole('link', { name: /challenge me/i })
+    link.focus()
+    await userEvent.keyboard('{Home}')
+    expect(link).toHaveFocus()
+  })
+
   it('renders link details as external anchors, not triggers', () => {
     render(<HobbyDetailList group="sports" details={details} />)
     const link = screen.getByRole('link', { name: /challenge me/i })

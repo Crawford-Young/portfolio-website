@@ -115,7 +115,7 @@ for (const route of siteRoutes()) {
 
   // React streams a large Suspense boundary as hidden html that an inline script reveals, even
   // when nothing suspends. Without javascript that part of the page never appears.
-  test(`${route} serves no html that needs javascript to show`, async ({ request }) => {
+  test(`${route} serves no streamed html that needs javascript to show`, async ({ request }) => {
     const html = await (await request.get(route)).text()
     expect(html).not.toMatch(/ id="S:/)
   })

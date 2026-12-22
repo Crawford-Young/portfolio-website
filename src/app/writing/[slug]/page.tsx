@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { collections, STORY, writingPath, writingSlugs } from '@/data/writing'
 import { Prose } from '@/components/writing/prose'
+import { pageMetadata } from '@/lib/page-metadata'
 import { writingContent } from '../content-map'
 
 type Params = { params: Promise<{ slug: string }> }
@@ -19,18 +20,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const collection = collections.find((c) => c.slug === slug)
   const title = collection ? collection.title : STORY.title
   const description = collection ? collection.description : STORY.description
-  return {
-    title,
-    description,
-    alternates: { canonical: writingPath(slug) },
-    openGraph: {
-      title,
-      description,
-      url: writingPath(slug),
-      siteName: 'Crawford Young',
-      type: 'article',
-    },
-  }
+  return pageMetadata({ title, description, path: writingPath(slug), type: 'article' })
 }
 
 export default async function WritingPiecePage({ params }: Params) {

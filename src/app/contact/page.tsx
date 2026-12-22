@@ -2,19 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Mail } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact',
-  description: 'Get in touch with Crawford Young.',
-  alternates: { canonical: '/contact' },
-  openGraph: {
-    title: 'Contact',
-    description: 'Get in touch with Crawford Young.',
-    url: '/contact',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
-}
+  description:
+    'Get in touch with Crawford Young, an associate software engineer at Aderant in Atlanta, about his projects, his writing, or anything on the about page.',
+  path: '/contact',
+  type: 'website',
+})
 
 const CONTACT_EMAIL = 'hello@crawfordyoung.dev'
 

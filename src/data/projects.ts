@@ -5,10 +5,10 @@ export const projects: Project[] = [
     slug: 'component-library',
     title: '@crawfordyoung/ui Component Library',
     description:
-      'Production-quality React component library built on Radix UI primitives, styled with Tailwind CSS and CVA. Wave 1 ships 10 fully-tested, accessible components.',
+      'Production-quality React component library built on Radix UI primitives, styled with Tailwind CSS and CVA. Every component is fully tested and accessible.',
     tech: ['React', 'TypeScript', 'Radix UI', 'Storybook', 'CVA'],
     url: 'https://ui.crawfordyoung.dev',
-    repo: 'https://github.com/Crawford-Young/cy-ui',
+    repo: 'https://github.com/Crawford-Young/component-library',
     npm: 'https://www.npmjs.com/package/@crawfordyoung/ui',
     flagship: true,
     pitch:
@@ -20,10 +20,10 @@ export const projects: Project[] = [
     slug: 'portfolio-website',
     title: 'Portfolio Website',
     description:
-      'Personal website built with Next.js 15, @crawfordyoung/ui, and Framer Motion effects. Deployed on Vercel.',
+      'Personal website built with Next.js, @crawfordyoung/ui, and Framer Motion effects. Deployed on Vercel.',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     url: 'https://crawfordyoung.dev',
-    repo: 'https://github.com/Crawford-Young/Crawford-Young.github.io',
+    repo: 'https://github.com/Crawford-Young/portfolio-website',
   },
   {
     slug: 'cybond',

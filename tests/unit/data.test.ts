@@ -15,6 +15,24 @@ describe('projects', () => {
   })
 })
 
+describe('project copy', () => {
+  const bySlug = (slug: string) => projects.find((p) => p.slug === slug)
+
+  it('names no framework version or component count that goes stale', () => {
+    expect(bySlug('portfolio-website')?.description).toContain('Next.js,')
+    expect(bySlug('component-library')?.description).not.toMatch(/\bwave\b|\d/i)
+  })
+
+  it('links the repos under their current names', () => {
+    expect(bySlug('component-library')?.repo).toBe(
+      'https://github.com/Crawford-Young/component-library'
+    )
+    expect(bySlug('portfolio-website')?.repo).toBe(
+      'https://github.com/Crawford-Young/portfolio-website'
+    )
+  })
+})
+
 describe('flagship projects', () => {
   const flagships = projects.filter((p) => p.flagship)
 

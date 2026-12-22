@@ -5,6 +5,35 @@ import { SITE_URL, siteRoutes } from '@/lib/site-routes'
 const PUBLISHER_LINE = 'google.com, pub-4628379278051632, DIRECT, f08c47fec0942fa0'
 const PUBLISHER_ID = 'ca-pub-4628379278051632'
 
+const SHARE_IMAGE_WIDTH = 1200
+const SHARE_IMAGE_HEIGHT = 630
+const APPLE_ICON_SIZE = 180
+const DESCRIPTION_MIN_LENGTH = 70
+
+// The content of a <meta> tag in raw served html, which is what a link-preview bot reads.
+function metaContent(html: string, name: string): string | undefined {
+  return new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`).exec(html)?.[1]
+}
+
+interface PngSize {
+  readonly width: number
+  readonly height: number
+}
+
+// A PNG opens with an 8-byte signature, then the IHDR chunk: width and height are the
+// big-endian 32-bit integers at bytes 16 and 20.
+const PNG_SIGNATURE = '89504e470d0a1a0a'
+const PNG_WIDTH_OFFSET = 16
+const PNG_HEIGHT_OFFSET = 20
+
+function pngSize(body: Buffer): PngSize {
+  expect(body.toString('hex', 0, PNG_SIGNATURE.length / 2)).toBe(PNG_SIGNATURE)
+  return {
+    width: body.readUInt32BE(PNG_WIDTH_OFFSET),
+    height: body.readUInt32BE(PNG_HEIGHT_OFFSET),
+  }
+}
+
 test('ads.txt serves the publisher line as plain text', async ({ request }) => {
   const response = await request.get('/ads.txt')
   expect(response.status()).toBe(200)
@@ -73,7 +102,64 @@ for (const route of siteRoutes()) {
     expect(html).toContain(`<link rel="canonical" href="${expected}"/>`)
     expect(html).toContain(`<meta property="og:url" content="${expected}"/>`)
   })
+
+  // A page's own openGraph block replaces the root layout's, image included, so a share
+  // image that works on the home page proves nothing about the others.
+  test(`${route} serves a large link preview`, async ({ request }) => {
+    const html = await (await request.get(route)).text()
+    const image = `${SITE_URL}/opengraph-image`
+    expect(metaContent(html, 'og:image')).toBe(image)
+    expect(metaContent(html, 'og:image:width')).toBe(String(SHARE_IMAGE_WIDTH))
+    expect(metaContent(html, 'og:image:height')).toBe(String(SHARE_IMAGE_HEIGHT))
+    expect(metaContent(html, 'og:image:alt')).toContain('Crawford Young')
+    expect(metaContent(html, 'twitter:card')).toBe('summary_large_image')
+    expect(metaContent(html, 'twitter:image')).toBe(image)
+    expect(metaContent(html, 'twitter:title')).toBe(metaContent(html, 'og:title'))
+    expect(metaContent(html, 'description')?.length).toBeGreaterThanOrEqual(DESCRIPTION_MIN_LENGTH)
+  })
 }
+
+test('the share image is a 1200x630 png', async ({ request }) => {
+  const response = await request.get('/opengraph-image')
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toBe('image/png')
+  expect(pngSize(await response.body())).toEqual({
+    width: SHARE_IMAGE_WIDTH,
+    height: SHARE_IMAGE_HEIGHT,
+  })
+})
+
+test('the apple touch icon is linked and is a 180x180 png', async ({ request }) => {
+  const html = await (await request.get('/')).text()
+  const link = /<link rel="apple-touch-icon" href="([^"]+)"[^>]*>/.exec(html)
+  expect(link?.[0]).toContain(`sizes="${APPLE_ICON_SIZE}x${APPLE_ICON_SIZE}"`)
+  expect(link?.[1]).toMatch(/^\/apple-icon(\?|$)/)
+  const response = await request.get(link?.[1] ?? '')
+  expect(response.status()).toBe(200)
+  expect(response.headers()['content-type']).toBe('image/png')
+  expect(pngSize(await response.body())).toEqual({
+    width: APPLE_ICON_SIZE,
+    height: APPLE_ICON_SIZE,
+  })
+})
+
+test('the home page serves one json-ld block with the site and the person', async ({ request }) => {
+  const html = await (await request.get('/')).text()
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)]
+  expect(blocks).toHaveLength(1)
+  const data = JSON.parse(blocks[0][1]) as {
+    readonly '@context': string
+    readonly '@graph': readonly { readonly '@type': string; readonly url: string }[]
+  }
+  expect(data['@context']).toBe('https://schema.org')
+  expect(data['@graph'].map((node) => node['@type'])).toEqual(['WebSite', 'Person'])
+  for (const node of data['@graph']) expect(node.url).toBe(SITE_URL)
+})
+
+test('the home page title says what the site is', async ({ request }) => {
+  const html = await (await request.get('/')).text()
+  expect(/<title>([^<]*)<\/title>/.exec(html)?.[1]).toMatch(/^Crawford Young \| .*portfolio/)
+})
 
 // The served CSP must let the AdSense loader, its ad iframes and its requests through.
 // Before this, script-src was 'self' only: the verification meta tag still worked, but

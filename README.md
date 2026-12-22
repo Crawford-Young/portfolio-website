@@ -13,6 +13,7 @@ Live at **https://crawfordyoung.dev**.
 - **About page** (`src/app/about/`): ~400-word first-person bio rendered from `src/content/about.mdx`, linked last in the nav.
 - **Project detail pages** (`src/app/projects/[slug]/`): each project carries a 300–600-word MDX write-up (problem → approach → what I'd do differently → what broke) rendered below the CTA row.
 - **Privacy page** (`src/app/privacy/page.tsx`) and **Contact page** (`src/app/contact/page.tsx`): the two AdSense-required legal/contact surfaces, linked from the footer. Contact publishes `hello@crawfordyoung.dev`.
+- **Link previews and search metadata**: `src/lib/page-metadata.ts` builds each page's title, description, canonical and `openGraph` block; `src/app/opengraph-image.tsx` and `src/app/apple-icon.tsx` render the shared 1200x630 share image and the touch icon; `src/lib/structured-data.ts` holds the home page's JSON-LD.
 - **Crawlability surfaces**: `src/app/robots.ts` and `src/app/sitemap.ts` are thin wrappers over `src/lib/site-routes.ts` (which owns `SITE_URL` and the route list — logic lives in `src/lib/` because `src/app/**` is outside the vitest coverage allowlist). `public/ads.txt` carries the AdSense publisher line. `tests/e2e/compliance.spec.ts` asserts the whole contract — `ads.txt`, `robots.txt`, `sitemap.xml`, the legal page, a real 404 on an unknown path — against a configurable base URL (`PORT` / `E2E_BASE_URL`), so the same spec runs against dev in the gate and against production after deploy. The Sentry debug routes were removed: they were crawlable, contentless, and deliberately error-throwing.
 
 ### Writing & content pipeline
@@ -49,7 +50,7 @@ Open [http://localhost:3000](http://localhost:3000) to see the result.
 
 Run `just check` for the full local gate (lint, types, tests, build, e2e). The e2e suite includes an axe sweep (`tests/e2e/a11y.spec.ts`) that requires zero WCAG 2.1 AA violations on every sitemap route, in both themes, at desktop and phone width.
 
-> **Local dev note:** the GitHub stats card renders zeros locally without a `GITHUB_TOKEN` in `.env.local` — it falls back gracefully on the GitHub API's 401. Vercel has the token set, so production/preview deployments show real stats.
+> **Local dev note:** without a `GITHUB_TOKEN` in `.env.local` the GitHub stats card uses unauthenticated API calls, and says the stats are temporarily unavailable when GitHub refuses them. Stars are left out while the total is 0. Vercel has the token set, so production/preview deployments show real stats.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font).
 

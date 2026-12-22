@@ -1,19 +1,15 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Separator } from '@/lib/ui'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy policy',
-  description: 'What crawfordyoung.dev collects, why, and what you can do about it.',
-  alternates: { canonical: '/privacy' },
-  openGraph: {
-    title: 'Privacy policy',
-    description: 'What crawfordyoung.dev collects, why, and what you can do about it.',
-    url: '/privacy',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
-}
+  description:
+    'The privacy policy for crawfordyoung.dev: what information the site collects, why, how cookies and ads work here, and what you can do about it.',
+  path: '/privacy',
+  type: 'website',
+})
 
 const EFFECTIVE_DATE = 'July 28, 2026'
 const CONTACT_EMAIL = 'hello@crawfordyoung.dev'

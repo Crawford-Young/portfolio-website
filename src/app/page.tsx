@@ -11,12 +11,16 @@ import { HobbiesTeaserCard } from '@/components/home/hobbies-teaser-card'
 import { ContactCard } from '@/components/home/contact-card'
 import { GitHubStatsCard } from '@/components/home/github-stats-card'
 import { projects } from '@/data/projects'
+import { SITE_OPEN_GRAPH } from '@/lib/page-metadata'
+import { homeStructuredData, serializeJsonLd } from '@/lib/structured-data'
 
 // Canonical lives here, not in the root layout: a layout-level canonical would be
 // inherited by any future page that forgets its own and point it at the home page.
-// og:url for '/' comes from the root layout's openGraph block.
+// The title and description for '/' come from the root layout; the openGraph block is
+// repeated here so the share image is served from SITE_URL (see SITE_OPEN_GRAPH).
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
+  openGraph: SITE_OPEN_GRAPH,
 }
 
 export default function HomePage() {
@@ -25,6 +29,10 @@ export default function HomePage() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeStructuredData) }}
+      />
       <Hero />
       <div className="mx-auto max-w-5xl px-6 pb-16 flex flex-col gap-20">
         {/* Flagship showcases */}

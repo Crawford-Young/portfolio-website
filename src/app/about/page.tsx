@@ -1,19 +1,15 @@
 import type { Metadata } from 'next'
 import AboutContent from '@/content/about.mdx'
 import { Prose } from '@/components/writing/prose'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About',
-  description: 'Who Crawford Young is, and what he builds.',
-  alternates: { canonical: '/about' },
-  openGraph: {
-    title: 'About',
-    description: 'Who Crawford Young is, and what he builds.',
-    url: '/about',
-    siteName: 'Crawford Young',
-    type: 'profile',
-  },
-}
+  description:
+    'Crawford Young is an associate software engineer at Aderant in Atlanta. How he got into computer science, his years at Auburn, and his life outside work.',
+  path: '/about',
+  type: 'profile',
+})
 
 export default function AboutPage(): React.JSX.Element {
   return (

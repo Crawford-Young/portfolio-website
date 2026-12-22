@@ -5,19 +5,14 @@ import { ProjectCard } from '@/components/projects/project-card'
 import { Prose } from '@/components/writing/prose'
 import ProjectsIntro from '@/content/hubs/projects.mdx'
 import { projects } from '@/data/projects'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Projects',
   description: 'Selected personal projects — component libraries, AI tools, and web experiments.',
-  alternates: { canonical: '/projects' },
-  openGraph: {
-    title: 'Projects',
-    description: 'Selected personal projects — component libraries, AI tools, and web experiments.',
-    url: '/projects',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
-}
+  path: '/projects',
+  type: 'website',
+})
 
 export default function ProjectsPage() {
   const flagships = projects.filter((p) => p.flagship)

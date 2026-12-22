@@ -22,7 +22,7 @@ export function WorkTimelineItem({
             <h2 className="font-bold text-foreground tracking-tight">{item.company}</h2>
             <p className="text-sm text-muted-foreground">{item.role}</p>
           </div>
-          <div className="flex flex-col items-end gap-1 shrink-0">
+          <div className="flex w-full shrink-0 items-center gap-2 sm:w-auto sm:flex-col sm:items-end sm:gap-1">
             <Badge variant="secondary" className="text-xs">
               {item.type}
             </Badge>

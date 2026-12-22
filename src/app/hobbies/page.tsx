@@ -4,19 +4,15 @@ import { HobbySection } from '@/components/hobbies/hobby-section'
 import { Prose } from '@/components/writing/prose'
 import HobbiesIntro from '@/content/hubs/hobbies.mdx'
 import { hobbies } from '@/data/hobbies'
+import { pageMetadata } from '@/lib/page-metadata'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Hobbies',
-  description: 'The other side — outdoors, instruments, chess, and gaming.',
-  alternates: { canonical: '/hobbies' },
-  openGraph: {
-    title: 'Hobbies',
-    description: 'The other side — outdoors, instruments, chess, and gaming.',
-    url: '/hobbies',
-    siteName: 'Crawford Young',
-    type: 'website',
-  },
-}
+  description:
+    'What Crawford Young does outside of work: hiking and camping, five instruments, chess, video games, and writing poems and short stories.',
+  path: '/hobbies',
+  type: 'website',
+})
 
 export default function HobbiesPage() {
   return (

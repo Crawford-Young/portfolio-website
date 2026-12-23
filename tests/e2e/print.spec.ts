@@ -1,7 +1,9 @@
 import { test, expect, type Page } from '@playwright/test'
 
-// Wide enough for the desktop menu bar, so hiding it for print is what the test sees.
+// Each width shows one of the two menu bars, so hiding it for print is what the test sees.
+// Portrait paper is narrower than `md`, so it gets the phone bar.
 const DESKTOP = { width: 1280, height: 900 }
+const PORTRAIT_PAPER = { width: 740, height: 900 }
 const WCAG_AA_CONTRAST = 4.5
 
 /** Lowest contrast against white paper of any text shown inside `main`. */
@@ -41,8 +43,11 @@ for (const theme of ['dark', 'light'] as const) {
 
     expect(await lowestContrastOnPaper(page)).toBeGreaterThanOrEqual(WCAG_AA_CONTRAST)
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    for (const chrome of await page.locator('header, footer').all())
-      await expect(chrome).toBeHidden()
+    for (const viewport of [DESKTOP, PORTRAIT_PAPER]) {
+      await page.setViewportSize(viewport)
+      for (const chrome of await page.locator('header, footer').all())
+        await expect(chrome).toBeHidden()
+    }
   })
 }
 

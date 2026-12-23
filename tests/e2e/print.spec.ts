@@ -43,6 +43,7 @@ for (const theme of ['dark', 'light'] as const) {
 
     expect(await lowestContrastOnPaper(page)).toBeGreaterThanOrEqual(WCAG_AA_CONTRAST)
     await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(255, 255, 255)')
+    await expect(page.locator('header, footer')).toHaveCount(3)
     for (const viewport of [DESKTOP, PORTRAIT_PAPER]) {
       await page.setViewportSize(viewport)
       for (const chrome of await page.locator('header, footer').all())

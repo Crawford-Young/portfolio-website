@@ -18,7 +18,7 @@ export function HobbiesTeaserCard() {
             <Gamepad2 className="h-4 w-4" />
           </div>
           <div>
-            <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-3">
+            <p className="text-[0.625rem] font-semibold text-accent uppercase tracking-[0.15em] mb-3">
               Outside work
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">

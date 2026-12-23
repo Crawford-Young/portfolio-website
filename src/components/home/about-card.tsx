@@ -7,7 +7,7 @@ export function AboutCard() {
       <Card className="h-full bg-surface border-border">
         <CardContent className="p-6 h-full flex flex-col justify-between gap-4">
           <div>
-            <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-4">
+            <p className="text-[0.625rem] font-semibold text-accent uppercase tracking-[0.15em] mb-4">
               About
             </p>
             <p className="text-sm text-muted-foreground leading-[1.7]">

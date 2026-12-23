@@ -8,7 +8,7 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
     <section
       className={cn(
         'relative rounded-xl border border-border bg-card shadow overflow-hidden',
-        'flex flex-col md:flex-row items-start gap-8 p-8 md:p-10',
+        'flex flex-col md:flex-row items-start gap-8 p-[min(2rem,10vw)] md:p-10',
         'motion-safe:transition-shadow motion-safe:duration-300',
         'hover:shadow-lg',
         reverse && 'md:flex-row-reverse'
@@ -34,7 +34,7 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
         {hobby.photo && <HobbyPhoto src={hobby.photo} alt={hobby.title} />}
       </div>
 
-      <div className="flex-1 min-w-0">
+      <div className="w-full md:w-auto flex-1 min-w-0">
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">{hobby.title}</h2>
         <p className="text-muted-foreground leading-relaxed text-sm md:text-base mb-5">
           {hobby.description}

@@ -41,33 +41,37 @@ export function FlagshipSection({
         </div>
       )}
 
-      <div className="flex-1 min-w-0">
+      <div className="w-full md:w-auto flex-1 min-w-0">
         <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">{project.title}</h2>
         <p className="text-muted-foreground leading-relaxed mb-4">{project.pitch}</p>
         <div className="flex flex-wrap gap-1.5 mb-6">
           {project.tech.map((t) => (
-            <Badge key={t} variant="secondary" className="text-xs">
+            <Badge
+              key={t}
+              variant="secondary"
+              className="max-w-full whitespace-normal text-xs wrap-anywhere"
+            >
               {t}
             </Badge>
           ))}
         </div>
         <div className="flex flex-wrap gap-3">
           {project.url && (
-            <Button asChild className="min-h-11">
+            <Button asChild className="h-auto min-h-11 whitespace-normal">
               <a href={project.url} target="_blank" rel="noreferrer">
                 {project.ctaLabel ?? 'Try it live'} <ExternalLink className="h-4 w-4" />
               </a>
             </Button>
           )}
           {project.repo && (
-            <Button asChild variant="ghost" className="min-h-11">
+            <Button asChild variant="ghost" className="h-auto min-h-11 whitespace-normal">
               <a href={project.repo} target="_blank" rel="noreferrer">
                 <GithubIcon className="h-4 w-4" /> View on GitHub
               </a>
             </Button>
           )}
           {project.npm && (
-            <Button asChild variant="ghost" className="min-h-11">
+            <Button asChild variant="ghost" className="h-auto min-h-11 whitespace-normal">
               <a href={project.npm} target="_blank" rel="noreferrer">
                 <Package className="h-4 w-4" /> Open npm
               </a>

@@ -24,8 +24,8 @@ export function ProjectCard({
     <GlowCard className="h-full">
       <Card className="h-full transition-colors motion-reduce:transition-none group">
         <CardContent className="p-6 flex flex-col gap-4 h-full">
-          <div className="flex items-start justify-between">
-            <h3 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+          <div className="flex flex-wrap items-start justify-between">
+            <h3 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
               {project.title}
             </h3>
             <TooltipProvider>
@@ -34,7 +34,7 @@ export function ProjectCard({
                   <Link
                     href={`/projects/${project.slug}`}
                     aria-label={`View ${project.title}`}
-                    className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
@@ -53,7 +53,11 @@ export function ProjectCard({
               </Badge>
             )}
             {project.tech.map((t) => (
-              <Badge key={t} variant="secondary" className="text-xs">
+              <Badge
+                key={t}
+                variant="secondary"
+                className="max-w-full whitespace-normal text-xs wrap-anywhere"
+              >
                 {t}
               </Badge>
             ))}

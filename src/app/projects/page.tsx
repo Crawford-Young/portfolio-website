@@ -45,7 +45,12 @@ export default function ProjectsPage() {
         <>
           <nav aria-label="Project sections" className="mb-8 flex flex-wrap gap-2 px-2">
             {sections.map(({ category, title }) => (
-              <Button key={category} asChild variant="outline" className="min-h-11">
+              <Button
+                key={category}
+                asChild
+                variant="outline"
+                className="h-auto min-h-11 whitespace-normal"
+              >
                 <a href={`#${category}`}>{title}</a>
               </Button>
             ))}

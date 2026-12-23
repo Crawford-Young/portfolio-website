@@ -19,6 +19,13 @@ beforeEach(() => {
 })
 
 describe('ThemeToggle', () => {
+  it('does not fade its colours under reduced motion', () => {
+    render(<ThemeToggle />)
+    expect(screen.getByRole('button', { name: 'Toggle theme' })).toHaveClass(
+      'motion-reduce:transition-none'
+    )
+  })
+
   it('renders a 44px accessible button with aria-label', () => {
     render(<ThemeToggle />)
     const button = screen.getByRole('button', { name: 'Toggle theme' })

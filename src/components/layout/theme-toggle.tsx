@@ -10,7 +10,7 @@ export function ThemeToggle(): React.JSX.Element {
     <LibraryThemeToggle
       theme={resolvedTheme}
       onThemeChange={setTheme}
-      className="min-h-11 min-w-11 rounded-full text-muted-foreground"
+      className="min-h-11 min-w-11 rounded-full text-muted-foreground motion-reduce:transition-none"
     />
   )
 }

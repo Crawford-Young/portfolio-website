@@ -183,18 +183,18 @@ test.describe('phone menu', () => {
 
   test('opening the menu moves nothing in the top row', async ({ page }) => {
     await page.goto('/projects')
-    const row = async (scope: Page | Locator, button: string): Promise<number[]> => {
+    const row = async (scope: Page | Locator, button: string): Promise<readonly number[]> => {
       const items = [
         scope.getByRole('link', { name: 'CY — Crawford Young home' }),
         scope.getByRole('button', { name: 'Toggle theme' }),
         scope.getByRole('button', { name: button }),
       ]
       const boxes = await Promise.all(items.map((item) => item.boundingBox()))
-      return boxes.map((box) => box!.x + box!.width / 2)
+      return boxes.flatMap((box) => [box!.x + box!.width / 2, box!.y + box!.height / 2])
     }
     const closed = await row(page, 'Open menu')
     const open = await row(await openMenu(page), 'Close menu')
-    open.forEach((x, index) => expect(Math.abs(x - closed[index]!)).toBeLessThanOrEqual(1))
+    open.forEach((at, index) => expect(Math.abs(at - closed[index]!)).toBeLessThanOrEqual(1))
   })
 
   test('Escape closes the menu and returns focus to the menu button', async ({ page }) => {

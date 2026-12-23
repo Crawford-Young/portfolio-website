@@ -28,6 +28,30 @@ test('text is set in Geist, not a system font', async ({ page }) => {
   }
 })
 
+test('text stays in place when Geist arrives after the first paint', async ({ page }) => {
+  const FONT_DELAY_MS = 1_500
+  const MAX_SHIFT = 0.05
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, FONT_DELAY_MS))
+    await route.continue()
+  })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  // The page whose intro pushes every card down when it wraps to one line more or less.
+  await page.goto('/hobbies')
+  const shift = await page.evaluate(async () => {
+    await document.fonts.ready
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    return new Promise<number>((resolve) => {
+      new PerformanceObserver((list) => {
+        const entries = list.getEntries() as (PerformanceEntry & { value: number })[]
+        resolve(entries.reduce((sum, entry) => sum + entry.value, 0))
+      }).observe({ type: 'layout-shift', buffered: true })
+      setTimeout(() => resolve(0), 500)
+    })
+  })
+  expect(shift).toBeLessThan(MAX_SHIFT)
+})
+
 test('the theme button switches the theme and keeps it after a reload', async ({ page }) => {
   await page.goto('/')
   const html = page.locator('html')

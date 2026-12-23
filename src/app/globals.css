@@ -7,10 +7,75 @@
 /* Scan @crawfordyoung/ui source for Tailwind class names */
 @source "../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}";
 
+/* Stand-ins shown until Geist arrives: Arial (Windows, macOS, iOS; Liberation Sans is its Linux
+   twin) and Roboto (Android), scaled per weight so this site's text is as wide as in Geist. Lines
+   then break in the same places and the page doesn't move when the font swaps in. The one next/font
+   generates is a single regular face scaled about 3% too wide for this text. */
+@font-face {
+  font-family: 'Geist Arial';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 102.72%;
+  ascent-override: 97.84%;
+  descent-override: 28.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600;
+  size-adjust: 99.7%;
+  ascent-override: 100.8%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700 900;
+  size-adjust: 101.82%;
+  ascent-override: 98.7%;
+  descent-override: 28.97%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 500;
+  size-adjust: 103.15%;
+  ascent-override: 97.43%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600;
+  size-adjust: 106.17%;
+  ascent-override: 94.66%;
+  descent-override: 27.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 700 900;
+  size-adjust: 108.44%;
+  ascent-override: 92.68%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+
 /* Geist, loaded by next/font in the root layout, for the library's font variables. Not `inline`:
-   the library's own body styles read --font-sans, so the variable has to exist on :root. */
+   the library's own body styles read --font-sans, so the variable has to exist on :root.
+   `GeistSans` is named directly because --font-geist-sans carries next/font's own stand-in. */
 @theme static {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: GeistSans, 'Geist Arial', 'Geist Roboto', system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 

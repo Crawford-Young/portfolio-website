@@ -193,6 +193,19 @@ test.describe('phone menu', () => {
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
   })
 
+  test('the browser Back button leaves focus on a button that stays', async ({ page }) => {
+    await page.goto('/projects')
+    await page.getByRole('link', { name: 'View Cybond' }).click()
+    await expect(page).toHaveURL('/projects/cybond')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const theme = page.locator('header:visible').getByRole('button', { name: /theme|mode/i })
+    await theme.focus()
+
+    await page.goBack()
+    await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
+    await expect(theme).toBeFocused()
+  })
+
   test('the Games link lands on its section, clear of the header', async ({ page }) => {
     // Reduced motion makes the jump instant, so the position below is the final one.
     await page.emulateMedia({ reducedMotion: 'reduce' })

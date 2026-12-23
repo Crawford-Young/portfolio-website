@@ -20,7 +20,7 @@ export function ProjectScreenshot({ screenshot }: { screenshot: Screenshot }): J
         className={cn(
           'overflow-hidden rounded-xl border border-border bg-surface p-1.5 shadow-lg',
           strip &&
-            'max-md:overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
+            'overscroll-x-contain max-md:overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
         )}
         // A keyboard can only scroll what it can focus.
         {...(strip && { role: 'group', 'aria-label': 'Screenshot', tabIndex: 0 })}
@@ -34,7 +34,7 @@ export function ProjectScreenshot({ screenshot }: { screenshot: Screenshot }): J
           loading="eager"
           fetchPriority="high"
           // The slot inside the border (2px) and p-1.5 (12px): max-w-72 is 288px, max-w-3xl minus
-          // px-6 is 720px, and below that the viewport minus px-6. calc() for the reason given in
+          // px-6 is 720px, and below that the viewport minus px-6, or a strip's own width. calc() for the reason given in
           // flagship-section.tsx; tests/e2e/image-sizes.spec.ts checks these against the layout.
           sizes={portrait ? '274px' : `(min-width: 768px) 706px, ${phoneSlot}`}
           className={cn(
@@ -48,7 +48,7 @@ export function ProjectScreenshot({ screenshot }: { screenshot: Screenshot }): J
       {screenshot.caption && (
         <figcaption className="mt-3 text-sm text-muted-foreground">
           {screenshot.caption}
-          {strip && <span className="md:hidden"> Swipe to see the rest.</span>}
+          {strip && <span className="md:hidden"> Scroll sideways to see the rest.</span>}
         </figcaption>
       )}
     </figure>

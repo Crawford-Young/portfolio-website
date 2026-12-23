@@ -141,11 +141,7 @@ test('a photo that fails to load leaves its glow, not a broken-image icon', asyn
   await expect
     .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 0))
     .toBe(true)
-  const cover = await photo.evaluate((img) => {
-    const { content, position, backgroundImage, backgroundColor } = getComputedStyle(img, '::after')
-    return { content, position, backgroundImage, backgroundColor }
-  })
-  expect(cover).toMatchObject({ content: '""', position: 'absolute' })
-  expect(cover.backgroundImage).toContain('radial-gradient')
-  expect(cover.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+  await expect(photo).toHaveCSS('opacity', '0')
+  await expect(photo).toHaveAccessibleName(hobbies[0].title)
+  await expect(photo.locator('..')).toHaveCSS('background-image', /radial-gradient/)
 })

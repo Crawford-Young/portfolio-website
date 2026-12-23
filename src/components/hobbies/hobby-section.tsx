@@ -1,10 +1,9 @@
-import Image from 'next/image'
 import { cn } from '@/lib/utils'
 import { HobbyDetailList } from './hobby-detail-list'
+import { HobbyPhoto } from './hobby-photo'
 import type { Hobby } from '@/types'
 
 export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse?: boolean }) {
-  const glow = `radial-gradient(ellipse at center, ${hobby.accentColor}, transparent 70%)`
   return (
     <section
       className={cn(
@@ -28,28 +27,11 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
       {/* Photo, over a glow in the hobby's colour that shows while it loads or if it can't */}
       <div
         className="relative w-full md:w-56 h-44 md:h-56 rounded-xl border border-border/50 overflow-hidden shrink-0"
-        style={{ background: glow }}
+        style={{
+          background: `radial-gradient(ellipse at center, ${hobby.accentColor}, transparent 70%)`,
+        }}
       >
-        {hobby.photo && (
-          <Image
-            src={hobby.photo}
-            alt={hobby.title}
-            width={224}
-            height={224}
-            // md:w-56 column on desktop, 222px inside its 1px border. On phones the photo spans
-            // the card: the viewport minus the page's px-6, the card's p-8 and border (116px).
-            // calc() rather than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a bare
-            // 100vw drops every candidate under 640w, and doesn't match vw after `(` (a Next
-            // quirk an upgrade could change). tests/e2e/image-sizes.spec.ts checks the chosen
-            // candidate against Next's full candidate list, so a changed quirk or a stale slot
-            // fails there.
-            sizes="(min-width: 768px) 222px, calc(100vw - 116px)"
-            // A pseudo-element renders on an img only when the picture failed, so this one hides
-            // the browser's broken-image icon without any javascript.
-            className="w-full h-full object-cover after:absolute after:inset-0 after:bg-card after:bg-(image:--glow)"
-            style={{ '--glow': glow } as React.CSSProperties}
-          />
-        )}
+        {hobby.photo && <HobbyPhoto src={hobby.photo} alt={hobby.title} />}
       </div>
 
       <div className="flex-1 min-w-0">

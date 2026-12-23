@@ -80,7 +80,7 @@ for (const width of [SM_WIDTH, DESKTOP_WIDTH]) {
 }
 
 test.describe('on a phone', () => {
-  test.use({ viewport: { width: 390, height: 844 } })
+  test.use({ viewport: { width: PHONE_WIDTH, height: 844 } })
 
   test('school dates sit under the degree, as work dates sit under the role', async ({ page }) => {
     await page.goto('/experience')

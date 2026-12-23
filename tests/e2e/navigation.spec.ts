@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test'
+import { test, expect, type Locator, type Page } from '@playwright/test'
 
 test('home page loads with hero', async ({ page }) => {
   await page.goto('/')
@@ -146,65 +146,141 @@ test('project detail back link returns to projects', async ({ page }) => {
 test.describe('phone menu', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
+  const LABELS = ['Home', 'Projects', 'Writing', 'Hobbies', 'Experience', 'About']
+
+  async function openMenu(page: Page): Promise<Locator> {
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const menu = page.getByRole('dialog')
+    // Focus lands once the menu is ready for keys.
+    await expect(menu.getByRole('link', { name: 'Home', exact: true })).toBeFocused()
+    return menu
+  }
+
+  test('lists the same links in order and marks the current section', async ({ page }) => {
+    await page.goto('/projects/cybond')
+    const menu = await openMenu(page)
+    const links = menu.getByRole('navigation', { name: 'Mobile' }).getByRole('link')
+    await expect(links).toHaveText(LABELS)
+    await expect(menu.locator('[aria-current="page"]')).toHaveText('Projects')
+  })
+
+  test('following a link closes the menu and opens the page', async ({ page }) => {
+    await page.goto('/projects')
+    const menu = await openMenu(page)
+    await menu.getByRole('link', { name: 'Writing' }).click()
+    await expect(page).toHaveURL('/writing')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+  })
+
+  test('the brand link closes the menu on the page it points at', async ({ page }) => {
+    await page.goto('/')
+    const menu = await openMenu(page)
+    await menu.getByRole('link', { name: 'CY — Crawford Young home' }).click()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+  })
+
+  test('opening the menu moves nothing in the top row', async ({ page }) => {
+    await page.goto('/projects')
+    const row = async (scope: Page | Locator, button: string): Promise<number[]> => {
+      const items = [
+        scope.getByRole('link', { name: 'CY — Crawford Young home' }),
+        scope.getByRole('button', { name: 'Toggle theme' }),
+        scope.getByRole('button', { name: button }),
+      ]
+      const boxes = await Promise.all(items.map((item) => item.boundingBox()))
+      return boxes.map((box) => box!.x + box!.width / 2)
+    }
+    const closed = await row(page, 'Open menu')
+    const open = await row(await openMenu(page), 'Close menu')
+    open.forEach((x, index) => expect(Math.abs(x - closed[index]!)).toBeLessThanOrEqual(1))
+  })
+
+  test('Escape closes the menu and returns focus to the menu button', async ({ page }) => {
+    await page.goto('/projects')
+    await openMenu(page)
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+  })
+
+  test('the theme button works inside the menu', async ({ page }) => {
+    await page.goto('/projects')
+    const menu = await openMenu(page)
+    await menu.getByRole('button', { name: 'Toggle theme' }).click()
+    await expect(page.locator('html')).toHaveClass(/light/)
+    await expect(menu).toBeVisible()
+  })
+
+  test('nothing animates in the menu for visitors who prefer reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/projects')
+    const menu = await openMenu(page)
+    const moving = await menu.evaluate((element) => element.getAnimations({ subtree: true }).length)
+    expect(moving).toBe(0)
+    for (const button of await menu.getByRole('button').all()) {
+      await expect(button).toHaveCSS('transition-property', 'none')
+    }
+  })
+
   test('Tab reaches the close button and never the page behind the menu', async ({ page }) => {
     await page.goto('/projects')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    const links = page.getByRole('navigation', { name: 'Mobile' }).getByRole('link')
-    await expect(links.first()).toBeFocused()
-
-    const closeButton = page.getByRole('button', { name: 'Close menu' })
+    const menu = await openMenu(page)
+    const closeButton = menu.getByRole('button', { name: 'Close menu' })
     await page.keyboard.press('Shift+Tab')
     await expect(closeButton).toBeFocused()
 
-    for (let i = 0; i < (await links.count()); i++) await page.keyboard.press('Tab')
-    await expect(links.last()).toBeFocused()
-    await page.keyboard.press('Tab')
-    await expect(page.locator('main :focus, footer :focus')).toHaveCount(0)
+    // Brand, theme, close and the six links: more presses than that wraps around.
+    const PRESSES = LABELS.length + 4
+    const reached = new Set<string>()
+    for (let i = 0; i < PRESSES; i++) {
+      await page.keyboard.press('Tab')
+      await expect(menu.locator(':focus')).toHaveCount(1)
+      reached.add((await page.locator(':focus').getAttribute('aria-label')) ?? '')
+    }
+    expect(reached).toContain('Close menu')
+    await expect(page.getByRole('main')).toHaveCount(0)
 
     await closeButton.focus()
     await page.keyboard.press('Enter')
-    await expect(links).toHaveCount(0)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
   })
 
   test('widening past the phone layout closes the menu and unlocks scrolling', async ({ page }) => {
     await page.goto('/about')
-    await page.getByRole('button', { name: 'Open menu' }).click()
+    await openMenu(page)
     await expect(page.locator('body')).toHaveCSS('overflow', 'hidden')
 
     await page.setViewportSize({ width: 844, height: 390 })
+    await expect(page.getByRole('dialog')).toHaveCount(0)
     await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
-    await expect(page.locator('main')).not.toHaveAttribute('inert')
+    await expect(page.getByRole('main')).toBeVisible()
 
     await page.setViewportSize({ width: 390, height: 844 })
     await expect(page.getByRole('button', { name: 'Open menu' })).toBeVisible()
   })
 
-  test('the browser Back button closes the menu', async ({ page }) => {
-    await page.goto('/projects')
-    await page.getByRole('link', { name: 'View Cybond' }).click()
-    await expect(page).toHaveURL('/projects/cybond')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    await expect(page.locator('main')).toHaveAttribute('inert')
+  for (const from of ['a link', 'the theme button'] as const) {
+    test(`the browser Back button closes the menu with focus on ${from}`, async ({ page }) => {
+      await page.goto('/projects')
+      await page.getByRole('link', { name: 'View Cybond' }).click()
+      await expect(page).toHaveURL('/projects/cybond')
+      const menu = await openMenu(page)
+      if (from === 'the theme button') {
+        await menu.getByRole('button', { name: 'Toggle theme' }).focus()
+      }
 
-    await page.goBack()
-    await expect(page).toHaveURL('/projects')
-    await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
-    await expect(page.locator('main')).not.toHaveAttribute('inert')
-    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
-  })
-
-  test('the browser Back button leaves focus on a button that stays', async ({ page }) => {
-    await page.goto('/projects')
-    await page.getByRole('link', { name: 'View Cybond' }).click()
-    await expect(page).toHaveURL('/projects/cybond')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    const theme = page.locator('header:visible').getByRole('button', { name: /theme|mode/i })
-    await theme.focus()
-
-    await page.goBack()
-    await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
-    await expect(theme).toBeFocused()
-  })
+      await page.goBack()
+      await expect(page).toHaveURL('/projects')
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden')
+      await expect(page.getByRole('main')).toBeVisible()
+      await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+    })
+  }
 
   test('the Games link lands on its section, clear of the header', async ({ page }) => {
     // Reduced motion makes the jump instant, so the position below is the final one.
@@ -222,15 +298,15 @@ test.describe('phone menu', () => {
   test('every link can be reached on a phone held sideways', async ({ page }) => {
     await page.setViewportSize({ width: 667, height: 375 })
     await page.goto('/about')
-    await page.getByRole('button', { name: 'Open menu' }).click()
-    const menu = page.getByRole('navigation', { name: 'Mobile' })
-    const header = await page.locator('header:visible').boundingBox()
-    const home = await menu.getByRole('link', { name: 'Home' }).boundingBox()
-    expect(home!.y).toBeGreaterThanOrEqual(header!.y + header!.height)
+    const menu = await openMenu(page)
+    const close = await menu.getByRole('button', { name: 'Close menu' }).boundingBox()
+    const nav = menu.getByRole('navigation', { name: 'Mobile' })
+    const home = await nav.getByRole('link', { name: 'Home', exact: true }).boundingBox()
+    expect(home!.y).toBeGreaterThanOrEqual(close!.y + close!.height)
 
-    await menu.getByRole('link', { name: 'About' }).scrollIntoViewIfNeeded()
-    await expect(menu.getByRole('link', { name: 'About' })).toBeInViewport({ ratio: 1 })
-    await menu.getByRole('link', { name: 'Home' }).click()
+    await nav.getByRole('link', { name: 'About' }).scrollIntoViewIfNeeded()
+    await expect(nav.getByRole('link', { name: 'About' })).toBeInViewport({ ratio: 1 })
+    await nav.getByRole('link', { name: 'Home', exact: true }).click()
     await expect(page).toHaveURL('/')
   })
 })

@@ -1,19 +1,36 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { PillNav } from '@/components/layout/nav'
 
 let mockPathname = '/'
+const setTheme = vi.fn()
+
+// The library's menu only opens below Tailwind's `md`; happy-dom starts at 1024px.
+const PHONE_VIEWPORT = { width: 390, height: 844 }
+const LABELS = ['Home', 'Projects', 'Writing', 'Hobbies', 'Experience', 'About']
 
 vi.mock('next/navigation', () => ({ usePathname: () => mockPathname }))
 vi.mock('next-themes', () => ({
-  useTheme: () => ({ resolvedTheme: 'dark', setTheme: vi.fn() }),
+  useTheme: () => ({ resolvedTheme: 'dark', setTheme }),
 }))
 
 beforeEach(() => {
   mockPathname = '/'
-  document.body.style.overflow = ''
+  setTheme.mockClear()
+  ;(
+    window as unknown as { happyDOM: { setViewport(size: typeof PHONE_VIEWPORT): void } }
+  ).happyDOM.setViewport(PHONE_VIEWPORT)
 })
+
+async function openMenu(): Promise<ReturnType<typeof userEvent.setup>> {
+  const user = userEvent.setup()
+  await user.click(screen.getByRole('button', { name: 'Open menu' }))
+  return user
+}
+
+const menuLinks = (): HTMLElement[] =>
+  within(screen.getByRole('navigation', { name: 'Mobile' })).getAllByRole('link')
 
 describe('PillNav', () => {
   it('renders the 6 nav links with correct hrefs, About last', () => {
@@ -46,74 +63,86 @@ describe('PillNav', () => {
     expect(screen.getAllByRole('button', { name: 'Toggle theme' })).toHaveLength(2)
   })
 
-  it('hamburger button opens and closes the mobile overlay with ARIA state and scroll lock', async () => {
-    const user = userEvent.setup()
+  it('opens a dialog with the same links in the same order and a locked page', async () => {
     render(<PillNav />)
-    const openBtn = screen.getByRole('button', { name: 'Open menu' })
-    expect(openBtn).toHaveAttribute('aria-expanded', 'false')
-    expect(openBtn).toHaveAttribute('aria-controls', 'mobile-nav')
+    const trigger = screen.getByRole('button', { name: 'Open menu' })
+    expect(trigger).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 
-    await user.click(openBtn)
-    const closeBtn = screen.getByRole('button', { name: 'Close menu' })
-    expect(closeBtn).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('navigation', { name: 'Mobile' })).toHaveAttribute('id', 'mobile-nav')
-    expect(document.body.style.overflow).toBe('hidden')
-
-    await user.click(closeBtn)
-    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveAttribute(
-      'aria-expanded',
-      'false'
-    )
-    expect(document.body.style.overflow).toBe('')
+    await openMenu()
+    expect(trigger).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(menuLinks().map((a) => a.textContent)).toEqual(LABELS)
+    expect(menuLinks().map((a) => a.getAttribute('href'))).toEqual([
+      '/',
+      '/projects',
+      '/writing',
+      '/hobbies',
+      '/experience',
+      '/about',
+    ])
+    expect(document.body).toHaveAttribute('data-scroll-locked')
   })
 
-  it('marks the active mobile route and focuses the first link on open', async () => {
-    mockPathname = '/projects'
-    const user = userEvent.setup()
+  it('marks the current section and focuses the first link on open', async () => {
+    mockPathname = '/projects/cybond'
     render(<PillNav />)
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
+    await openMenu()
 
-    const mobileNav = screen.getByRole('navigation', { name: 'Mobile' })
-    const links = Array.from(mobileNav.querySelectorAll('a'))
+    const links = menuLinks()
     expect(links[0]).toHaveFocus()
-    expect(links[1]).toHaveAttribute('aria-current', 'page')
-    expect(links[1]).toHaveClass('text-accent')
+    expect(links.map((a) => a.getAttribute('aria-current'))).toEqual([
+      null,
+      'page',
+      null,
+      null,
+      null,
+      null,
+    ])
   })
 
-  it('makes the covered page inert only while the menu is open', async () => {
-    const user = userEvent.setup()
+  it('hides the covered page from assistive technology only while open', async () => {
     render(
       <>
         <PillNav />
         <main />
-        <footer />
       </>
     )
-    const covered = [document.querySelector('main'), document.querySelector('footer')]
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    covered.forEach((element) => expect(element).toHaveProperty('inert', true))
+    const main = document.querySelector('main')
+    const user = await openMenu()
+    expect(main?.closest('[aria-hidden="true"]')).not.toBeNull()
 
     await user.click(screen.getByRole('button', { name: 'Close menu' }))
-    covered.forEach((element) => expect(element).toHaveProperty('inert', false))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(main?.closest('[aria-hidden="true"]')).toBeNull()
+    expect(document.body).not.toHaveAttribute('data-scroll-locked')
   })
 
-  it('closes the menu when its CY home link is followed', async () => {
-    const user = userEvent.setup()
+  it('keeps the theme button in reach inside the menu', async () => {
     render(<PillNav />)
-    await user.click(screen.getByRole('button', { name: 'Open menu' }))
-    const homeLinks = screen.getAllByRole('link', { name: 'CY — Crawford Young home' })
-    await user.click(homeLinks[1])
-    expect(screen.queryByRole('navigation', { name: 'Mobile' })).not.toBeInTheDocument()
+    const user = await openMenu()
+    await user.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Toggle theme' })
+    )
+    expect(setTheme).toHaveBeenCalledWith('light')
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
   })
 
-  it('Escape key closes the mobile overlay and returns focus to menu button', async () => {
-    const user = userEvent.setup()
+  it.each(['Writing', 'CY — Crawford Young home'])(
+    'closes the menu when its %s link is followed',
+    async (name) => {
+      render(<PillNav />)
+      const user = await openMenu()
+      await user.click(within(screen.getByRole('dialog')).getByRole('link', { name }))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    }
+  )
+
+  it('Escape closes the menu and returns focus to the menu button', async () => {
     render(<PillNav />)
-    const menuBtn = screen.getByRole('button', { name: 'Open menu' })
-    await user.click(menuBtn)
-    expect(screen.getByRole('button', { name: 'Close menu' })).toBeInTheDocument()
+    const user = await openMenu()
     await user.keyboard('{Escape}')
-    expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus()
-    expect(document.body.style.overflow).toBe('')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Open menu' })).toHaveFocus())
   })
 })

@@ -10,7 +10,7 @@ export function WorkTimelineItem({
   isLast?: boolean
 }) {
   return (
-    <div className="relative flex gap-6">
+    <div className="relative flex gap-6 print:break-inside-avoid">
       <div className="flex flex-col items-center">
         <div className="w-2.5 h-2.5 rounded-full bg-accent shrink-0 mt-1.5 ring-4 ring-background" />
         {!isLast && <div className="w-px flex-1 bg-border mt-2 min-h-[2rem]" />}
@@ -66,7 +66,7 @@ export function EducationTimelineItem({
   isLast?: boolean
 }) {
   return (
-    <div className="relative flex gap-6">
+    <div className="relative flex gap-6 print:break-inside-avoid">
       <div className="flex flex-col items-center">
         <div className="w-2.5 h-2.5 rounded-full bg-border shrink-0 mt-1.5 ring-4 ring-background" />
         {!isLast && <div className="w-px flex-1 bg-border mt-2 min-h-[2rem]" />}

@@ -159,6 +159,9 @@
    doesn't animate content-visibility, which would cut the closing slide. A browser without
    ::details-content opens and closes at once, as reduced motion always does. */
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
   .disclosure::details-content {
     content-visibility: visible;
   }
@@ -193,9 +196,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .split-letter {
     animation: none;
   }
@@ -210,7 +210,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
 
@@ -218,4 +217,27 @@ body {
   background-color: rgb(var(--background));
   color: rgb(var(--foreground));
   -webkit-font-smoothing: antialiased;
+}
+
+/* Browsers print without backgrounds, so the dark theme's pale text would land on white paper.
+   Both themes print in the library's light colours. */
+@media print {
+  .dark {
+    --background: 255 255 255;
+    --surface: 250 250 250;
+    --surface-raised: 244 244 245;
+    --border: 228 228 231;
+    --border-subtle: 244 244 245;
+    --foreground: 9 9 11;
+    --muted: 244 244 245;
+    --muted-foreground: 109 109 118;
+    --accent-text: 4 120 87;
+  }
+  .dark .text-accent {
+    color: rgb(var(--accent-text));
+  }
+  /* A colour that fades to its print value can be captured halfway. */
+  * {
+    transition: none !important;
+  }
 }

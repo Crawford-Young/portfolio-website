@@ -310,3 +310,16 @@ test.describe('phone menu', () => {
     await expect(page).toHaveURL('/')
   })
 })
+
+for (const [reducedMotion, behavior] of [
+  ['reduce', 'auto'],
+  ['no-preference', 'smooth'],
+] as const) {
+  test(`links within a page scroll ${behavior} with reduced motion set to ${reducedMotion}`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion })
+    await page.goto('/projects')
+    await expect(page.locator('html')).toHaveCSS('scroll-behavior', behavior)
+  })
+}

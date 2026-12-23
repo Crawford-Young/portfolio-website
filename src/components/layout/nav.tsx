@@ -37,7 +37,7 @@ export function PillNav() {
   return (
     <>
       {/* Desktop */}
-      <header className="fixed top-0 inset-x-0 z-50 hidden md:flex h-16 items-center justify-between px-6 bg-background/80 backdrop-blur-md border-b border-border/60">
+      <header className="print:hidden fixed top-0 inset-x-0 z-50 hidden md:flex h-16 items-center justify-between px-6 bg-background/80 backdrop-blur-md border-b border-border/60">
         <Link
           href="/"
           aria-label="CY — Crawford Young home"
@@ -69,7 +69,7 @@ export function PillNav() {
       </header>
 
       {/* Mobile top bar. `px-4` and the brand's centring match the menu's own top row. */}
-      <header className="fixed top-0 inset-x-0 z-50 flex md:hidden h-16 items-center justify-between px-4 bg-background/80 backdrop-blur-md border-b border-border/60">
+      <header className="print:hidden fixed top-0 inset-x-0 z-50 flex md:hidden h-16 items-center justify-between px-4 bg-background/80 backdrop-blur-md border-b border-border/60">
         <Link
           href="/"
           aria-label="CY — Crawford Young home"

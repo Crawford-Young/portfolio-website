@@ -5,7 +5,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/lib/
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border py-8">
+    <footer className="print:hidden mt-24 border-t border-border py-8">
       <div className="mx-auto max-w-5xl px-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <span className="text-sm text-muted-foreground">
           © {new Date().getFullYear()} Crawford Young

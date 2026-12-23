@@ -1,5 +1,8 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button, ErrorPage } from '@/lib/ui'
+
+export const metadata: Metadata = { title: 'Not found' }
 
 export default function NotFound() {
   return (

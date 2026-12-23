@@ -57,6 +57,8 @@ The same file also carries one consumer-side patch for a gap in the library, an 
 
 The hobbies page uses native `<details name>` rather than the library's Accordion (`src/components/hobbies/hobby-detail-list.tsx`): sixteen Radix items were a large part of the page's hydration cost on a phone. `disclosure-keys.tsx` adds the Accordion's arrow, Home and End keys. Judge a change to hydration with Lighthouse's `--throttling-method=devtools`; the default simulated throttling has pointed the wrong way here.
 
+The `@media print` block there gives `.dark` the library's light colours, because browsers print without backgrounds: a dark token newly used for text needs its light value added to it (`tests/e2e/print.spec.ts` checks `/experience`).
+
 ---
 
 ## Adjusted Definition of Done

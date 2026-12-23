@@ -190,6 +190,7 @@ test.describe('phone menu', () => {
     await expect(page).toHaveURL('/projects')
     await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
     await expect(page.locator('main')).not.toHaveAttribute('inert')
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
   })
 
   test('the Games link lands on its section, clear of the header', async ({ page }) => {

@@ -131,7 +131,7 @@ for (const route of siteRoutes()) {
     expect(metaContent(html, 'og:image:alt')).toContain('Crawford Young')
     expect(metaContent(html, 'twitter:card')).toBe('summary_large_image')
     expect(metaContent(html, 'twitter:image')).toBe(image)
-    expect(metaContent(html, 'og:title')).toBeTruthy()
+    expect(metaContent(html, 'og:title')).toContain('Crawford Young')
     expect(metaContent(html, 'twitter:title')).toBe(metaContent(html, 'og:title'))
     expect(metaContent(html, 'description')?.length).toBeGreaterThanOrEqual(DESCRIPTION_MIN_LENGTH)
   })

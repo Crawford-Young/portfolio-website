@@ -77,7 +77,7 @@ export function EducationTimelineItem({
             <h2 className="font-semibold text-foreground tracking-tight">{item.institution}</h2>
             <p className="text-sm text-muted-foreground">{item.degree}</p>
           </div>
-          <span className="text-xs font-mono tabular-nums text-muted-foreground shrink-0">
+          <span className="w-full shrink-0 text-xs font-mono tabular-nums text-muted-foreground sm:w-auto">
             {item.period}
           </span>
         </div>

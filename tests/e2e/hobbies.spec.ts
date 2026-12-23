@@ -133,3 +133,19 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     }
   })
 }
+
+test('a photo that fails to load leaves its glow, not a broken-image icon', async ({ page }) => {
+  await page.route(/_next\/image/, (route) => route.abort())
+  await page.goto('/hobbies')
+  const photo = page.getByRole('main').locator('img').first()
+  await expect
+    .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth === 0))
+    .toBe(true)
+  const cover = await photo.evaluate((img) => {
+    const { content, position, backgroundImage, backgroundColor } = getComputedStyle(img, '::after')
+    return { content, position, backgroundImage, backgroundColor }
+  })
+  expect(cover).toMatchObject({ content: '""', position: 'absolute' })
+  expect(cover.backgroundImage).toContain('radial-gradient')
+  expect(cover.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+})

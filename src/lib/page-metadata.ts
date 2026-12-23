@@ -47,11 +47,13 @@ export const SITE_OPEN_GRAPH: Metadata['openGraph'] = openGraph({
   type: 'website',
 })
 
+// The preview's title carries the name, as the browser tab's does through the layout's
+// template: many apps show a shared link's title and leave out the site name.
 export function pageMetadata(page: PageInfo): Metadata {
   return {
     title: page.title,
     description: page.description,
     alternates: { canonical: page.path },
-    openGraph: openGraph(page),
+    openGraph: openGraph({ ...page, title: `${page.title} | ${SITE_NAME}` }),
   }
 }

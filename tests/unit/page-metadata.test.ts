@@ -34,7 +34,7 @@ describe('pageMetadata', () => {
     expect(metadata.title).toBe('A page')
     expect(metadata.description).toBe('What the page is about.')
     expect(metadata.alternates).toEqual({ canonical: '/a-page' })
-    expect(metadata.openGraph).toEqual(openGraph(PAGE))
+    expect(metadata.openGraph).toEqual(openGraph({ ...PAGE, title: 'A page | Crawford Young' }))
   })
 })
 

@@ -1,6 +1,6 @@
 import { test, expect, type Locator, type Page } from '@playwright/test'
 
-import { workExperience } from '@/data/experience'
+import { education, workExperience } from '@/data/experience'
 
 const VIEWPORT_HEIGHT = 900
 const PHONE_WIDTH = 390
@@ -78,3 +78,16 @@ for (const width of [SM_WIDTH, DESKTOP_WIDTH]) {
     })
   })
 }
+
+test.describe('on a phone', () => {
+  test.use({ viewport: { width: 390, height: 844 } })
+
+  test('school dates sit under the degree, as work dates sit under the role', async ({ page }) => {
+    await page.goto('/experience')
+    const { period, degree } = education[0]
+    const date = await page.getByText(period, { exact: true }).boundingBox()
+    const above = await page.getByText(degree, { exact: true }).boundingBox()
+    expect(date!.y).toBeGreaterThanOrEqual(above!.y + above!.height)
+    expect(date!.x).toBe(above!.x)
+  })
+})

@@ -49,7 +49,11 @@ export function PillNav() {
       if (e.matches) setOpen(false)
     }
     // Back and Forward (Android's back gesture too) change the page without a click in here.
-    const onHistory = () => setOpen(false)
+    // Focus was on a menu link that is about to go, so it moves to the button as with Escape.
+    const onHistory = () => {
+      setOpen(false)
+      menuButtonRef.current?.focus()
+    }
 
     document.addEventListener('keydown', onKeyDown)
     desktop.addEventListener('change', onBreakpoint)

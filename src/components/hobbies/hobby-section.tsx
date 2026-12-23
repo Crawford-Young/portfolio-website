@@ -4,6 +4,7 @@ import { HobbyDetailList } from './hobby-detail-list'
 import type { Hobby } from '@/types'
 
 export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse?: boolean }) {
+  const glow = `radial-gradient(ellipse at center, ${hobby.accentColor}, transparent 70%)`
   return (
     <section
       className={cn(
@@ -24,9 +25,12 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
         }}
       />
 
-      {/* Photo */}
-      <div className="w-full md:w-56 h-44 md:h-56 rounded-xl border border-border/50 overflow-hidden shrink-0">
-        {hobby.photo ? (
+      {/* Photo, over a glow in the hobby's colour that shows while it loads or if it can't */}
+      <div
+        className="relative w-full md:w-56 h-44 md:h-56 rounded-xl border border-border/50 overflow-hidden shrink-0"
+        style={{ background: glow }}
+      >
+        {hobby.photo && (
           <Image
             src={hobby.photo}
             alt={hobby.title}
@@ -40,14 +44,10 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
             // candidate against Next's full candidate list, so a changed quirk or a stale slot
             // fails there.
             sizes="(min-width: 768px) 222px, calc(100vw - 116px)"
-            className="w-full h-full object-cover"
-          />
-        ) : (
-          <div
-            className="w-full h-full"
-            style={{
-              background: `radial-gradient(ellipse at center, ${hobby.accentColor}, transparent 70%)`,
-            }}
+            // A pseudo-element renders on an img only when the picture failed, so this one hides
+            // the browser's broken-image icon without any javascript.
+            className="w-full h-full object-cover after:absolute after:inset-0 after:bg-card after:bg-(image:--glow)"
+            style={{ '--glow': glow } as React.CSSProperties}
           />
         )}
       </div>

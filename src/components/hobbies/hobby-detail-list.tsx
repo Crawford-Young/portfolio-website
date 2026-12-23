@@ -55,7 +55,9 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
   const links = details.filter((d) => d.href)
 
   return (
-    <div>
+    // Under 8rem of width (a phone with the text size doubled) the leading icons go, so that the
+    // labels keep room for whole words.
+    <div className="@container">
       {/* Native disclosures, not the library Accordion: they work without javascript, their text is
           in the served html, and they leave a phone less to hydrate. */}
       <DisclosureKeys>
@@ -65,10 +67,10 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
             <details key={d.id} name={group} className="disclosure group border-b border-border/50">
               <summary className="flex cursor-pointer select-none list-none items-center justify-between py-3 text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                 <h3 className="flex min-w-0 items-center gap-2">
-                  <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+                  <Icon className="h-4 w-4 shrink-0 text-muted-foreground @max-[8rem]:hidden" />
                   <span className="min-w-0">{d.label}</span>
                 </h3>
-                <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
+                <ChevronDown className="size-4 @max-[8rem]:size-3 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
               </summary>
               <div className="disclosure-panel">
                 <div>
@@ -89,9 +91,9 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
                 href={d.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex max-w-full min-h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors motion-reduce:transition-none hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex max-w-full min-h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 @max-[8rem]:gap-1 @max-[8rem]:px-1 text-sm transition-colors motion-reduce:transition-none hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
+                <Icon className="h-4 w-4 shrink-0 text-muted-foreground @max-[8rem]:hidden" />
                 <span className="min-w-0">{d.label}</span>
                 <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground/60" />
               </a>

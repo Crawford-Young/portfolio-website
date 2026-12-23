@@ -9,8 +9,8 @@ const PHONE_HEIGHT = 844
 // Sub-pixel rounding.
 const TOLERANCE_PX = 1
 
-// Text, links, buttons and icons that end outside the screen or outside a parent that clips them.
-// Clipped content adds nothing to the page's scroll width, so each piece is measured itself.
+// Text, links, buttons and icons that end outside the screen, outside a parent that clips them or
+// across a parent's border. Clipped content adds nothing to the page's scroll width, so each piece is measured itself.
 async function cutOff(page: Page): Promise<string[]> {
   return page.evaluate((tolerance) => {
     const found: string[] = []
@@ -19,10 +19,10 @@ async function cutOff(page: Page): Promise<string[]> {
       let left = 0
       let right = window.innerWidth
       for (let up = parent; up && up !== document.body; up = up.parentElement) {
-        const overflow = getComputedStyle(up).overflowX
-        // A scrolling box can be scrolled to its end; one that hides or clips can't.
-        if (overflow === 'auto' || overflow === 'scroll') return
-        if (overflow === 'visible') continue
+        const { overflowX, borderRightWidth } = getComputedStyle(up)
+        // What is inside a sideways scroller can be scrolled to.
+        if (/auto|scroll/.test(overflowX) && up.scrollWidth > up.clientWidth) return
+        if (overflowX === 'visible' && parseFloat(borderRightWidth) === 0) continue
         const edge = up.getBoundingClientRect()
         left = Math.max(left, edge.left)
         right = Math.min(right, edge.right)
@@ -48,6 +48,29 @@ async function cutOff(page: Page): Promise<string[]> {
   }, TOLERANCE_PX)
 }
 
+// Words in headings, links, buttons and disclosure rows that are split over two lines.
+// Web and mail addresses may split.
+async function splitWords(page: Page): Promise<string[]> {
+  return page.evaluate((tolerance) => {
+    const found: string[] = []
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const parent = node.parentElement
+      if (!parent?.closest('h1, h2, h3, a, button, summary')) continue
+      if (parent.closest('.sr-only') || !parent.checkVisibility()) continue
+      for (const word of (node.textContent ?? '').matchAll(/[^\s\-–—]+/g)) {
+        if (/[.@/]\w/.test(word[0])) continue
+        const range = document.createRange()
+        range.setStart(node, word.index)
+        range.setEnd(node, word.index + word[0].length)
+        const tops = [...range.getClientRects()].map((rect) => rect.top)
+        if (Math.max(...tops) - Math.min(...tops) > tolerance) found.push(word[0])
+      }
+    }
+    return found
+  }, TOLERANCE_PX)
+}
+
 test.use({ reducedMotion: 'reduce' })
 
 for (const width of PHONES) {
@@ -55,7 +78,7 @@ for (const width of PHONES) {
     test.use({ viewport: { width, height: PHONE_HEIGHT } })
 
     for (const route of siteRoutes()) {
-      test(`${route} keeps its text on the screen`, async ({ page }) => {
+      test(`${route} keeps its text whole and on the screen`, async ({ page }) => {
         await page.goto(route)
         await page.addStyleTag({ content: LARGE_TEXT_CSS })
         await page.evaluate(async () => {
@@ -67,7 +90,8 @@ for (const width of PHONES) {
           await document.fonts.ready
         })
 
-        expect(await cutOff(page)).toEqual([])
+        expect.soft(await cutOff(page)).toEqual([])
+        expect.soft(await splitWords(page)).toEqual([])
         const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
         expect(scrollWidth).toBeLessThanOrEqual(width + TOLERANCE_PX)
       })

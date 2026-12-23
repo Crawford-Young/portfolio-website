@@ -54,9 +54,9 @@ export default function WritingPage(): React.JSX.Element {
             collections.map((collection) => (
               <GlowCard key={collection.slug} className="h-full">
                 <Card className="h-full transition-colors motion-reduce:transition-none group">
-                  <CardContent className="p-6 flex flex-col gap-4 h-full">
-                    <div className="flex flex-wrap items-start justify-between">
-                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
+                  <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+                    <div className="flex flex-wrap items-start justify-between gap-x-4">
+                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
                         {collection.title}
                       </h2>
                       <Tooltip>
@@ -69,7 +69,7 @@ export default function WritingPage(): React.JSX.Element {
                             <ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </TooltipTrigger>
-                        <TooltipContent className="max-w-[calc(100vw-2rem)]">
+                        <TooltipContent className="max-w-[min(20rem,calc(100vw-2rem))]">
                           Read {collection.title}
                         </TooltipContent>
                       </Tooltip>
@@ -89,9 +89,9 @@ export default function WritingPage(): React.JSX.Element {
           )}
           <GlowCard className="h-full">
             <Card className="h-full transition-colors motion-reduce:transition-none group">
-              <CardContent className="p-6 flex flex-col gap-4 h-full">
-                <div className="flex flex-wrap items-start justify-between">
-                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
+              <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+                <div className="flex flex-wrap items-start justify-between gap-x-4">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
                     {STORY.title}
                   </h2>
                   <Tooltip>
@@ -104,7 +104,7 @@ export default function WritingPage(): React.JSX.Element {
                         <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     </TooltipTrigger>
-                    <TooltipContent className="max-w-[calc(100vw-2rem)]">
+                    <TooltipContent className="max-w-[min(20rem,calc(100vw-2rem))]">
                       Read {STORY.title}
                     </TooltipContent>
                   </Tooltip>
@@ -118,9 +118,9 @@ export default function WritingPage(): React.JSX.Element {
           </GlowCard>
           <GlowCard className="h-full">
             <Card className="h-full transition-colors motion-reduce:transition-none group">
-              <CardContent className="p-6 flex flex-col gap-4 h-full">
-                <div className="flex flex-wrap items-start justify-between">
-                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
+              <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+                <div className="flex flex-wrap items-start justify-between gap-x-4">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
                     Read these on Substack
                   </h2>
                   <Tooltip>

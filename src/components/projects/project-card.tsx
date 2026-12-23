@@ -23,9 +23,9 @@ export function ProjectCard({
   return (
     <GlowCard className="h-full">
       <Card className="h-full transition-colors motion-reduce:transition-none group">
-        <CardContent className="p-6 flex flex-col gap-4 h-full">
-          <div className="flex flex-wrap items-start justify-between">
-            <h3 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
+        <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+          <div className="flex flex-wrap items-start justify-between gap-x-4">
+            <h3 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
               {project.title}
             </h3>
             <TooltipProvider>
@@ -39,7 +39,7 @@ export function ProjectCard({
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </TooltipTrigger>
-                <TooltipContent className="max-w-[calc(100vw-2rem)]">
+                <TooltipContent className="max-w-[min(20rem,calc(100vw-2rem))]">
                   View {project.title}
                 </TooltipContent>
               </Tooltip>

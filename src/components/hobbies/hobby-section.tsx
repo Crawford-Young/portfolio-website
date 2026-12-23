@@ -35,7 +35,9 @@ export function HobbySection({ hobby, reverse = false }: { hobby: Hobby; reverse
       </div>
 
       <div className="w-full md:w-auto flex-1 min-w-0">
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-3">{hobby.title}</h2>
+        <h2 className="text-2xl max-md:text-[min(1.5rem,9vw)] md:text-3xl font-bold tracking-tight mb-3">
+          {hobby.title}
+        </h2>
         <p className="text-muted-foreground leading-relaxed text-sm md:text-base mb-5">
           {hobby.description}
         </p>

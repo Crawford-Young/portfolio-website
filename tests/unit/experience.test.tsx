@@ -1,15 +1,6 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import ExperiencePage from '@/app/experience/page'
-
-vi.mock('@/components/effects/count-up', () => ({
-  CountUp: ({ to, suffix }: { to: number; suffix?: string }) => (
-    <span>
-      {to}
-      {suffix}
-    </span>
-  ),
-}))
 
 describe('ExperiencePage', () => {
   it('renders heading', () => {

@@ -6,6 +6,67 @@ test('home page loads with hero', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
 })
 
+test('text is set in Geist, not a system font', async ({ page }) => {
+  await page.goto('/experience')
+  await page.evaluate(() => document.fonts.ready)
+  const cases = [
+    ['main h1', 'GeistSans'],
+    ['main .font-mono', 'GeistMono'],
+  ] as const
+  for (const [selector, family] of cases) {
+    await expect(page.locator(selector).first()).toHaveCSS(
+      'font-family',
+      new RegExp(`^"?${family}`)
+    )
+    const loaded = await page.evaluate(
+      (name) => [...document.fonts].some((f) => f.family === name && f.status === 'loaded'),
+      family
+    )
+    expect(loaded, `${family} is loaded`).toBe(true)
+  }
+})
+
+test('text stays in place when Geist arrives after the first paint', async ({ page }) => {
+  const FONT_DELAY_MS = 1_500
+  const MAX_SHIFT = 0.05
+  await page.route('**/*.woff2', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, FONT_DELAY_MS))
+    await route.continue()
+  })
+  await page.setViewportSize({ width: 1280, height: 900 })
+  // The page whose intro pushes every card down when it wraps to one line more or less.
+  await page.goto('/hobbies')
+  const shift = await page.evaluate(async () => {
+    await document.fonts.ready
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    return new Promise<number>((resolve) => {
+      new PerformanceObserver((list) => {
+        const entries = list.getEntries() as (PerformanceEntry & { value: number })[]
+        resolve(entries.reduce((sum, entry) => sum + entry.value, 0))
+      }).observe({ type: 'layout-shift', buffered: true })
+      setTimeout(() => resolve(0), 500)
+    })
+  })
+  expect(shift).toBeLessThan(MAX_SHIFT)
+})
+
+test('the theme button switches the theme and keeps it after a reload', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  const button = page.getByRole('button', { name: 'Toggle theme' })
+  // The icon is drawn only after hydration; a press before that is lost.
+  const icon = button.locator('svg')
+  await expect(html).toHaveClass(/dark/)
+  await expect(icon).toBeVisible()
+  await button.press('Enter')
+  await expect(html).toHaveClass(/light/)
+  await page.reload()
+  await expect(html).toHaveClass(/light/)
+  await expect(icon).toBeVisible()
+  await button.click()
+  await expect(html).toHaveClass(/dark/)
+})
+
 // globals.css sets `scroll-behavior: smooth` on <html>; the attribute tells Next 16 to switch it
 // off during route transitions so a new page doesn't smooth-scroll from the old scroll position.
 test('html opts into smooth-scroll handling on route transitions', async ({ page }) => {
@@ -129,6 +190,20 @@ test.describe('phone menu', () => {
     await expect(page).toHaveURL('/projects')
     await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
     await expect(page.locator('main')).not.toHaveAttribute('inert')
+    await expect(page.getByRole('button', { name: 'Open menu' })).toBeFocused()
+  })
+
+  test('the browser Back button leaves focus on a button that stays', async ({ page }) => {
+    await page.goto('/projects')
+    await page.getByRole('link', { name: 'View Cybond' }).click()
+    await expect(page).toHaveURL('/projects/cybond')
+    await page.getByRole('button', { name: 'Open menu' }).click()
+    const theme = page.locator('header:visible').getByRole('button', { name: /theme|mode/i })
+    await theme.focus()
+
+    await page.goBack()
+    await expect(page.getByRole('navigation', { name: 'Mobile' })).toHaveCount(0)
+    await expect(theme).toBeFocused()
   })
 
   test('the Games link lands on its section, clear of the header', async ({ page }) => {

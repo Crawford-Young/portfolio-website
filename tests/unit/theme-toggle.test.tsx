@@ -21,7 +21,7 @@ beforeEach(() => {
 describe('ThemeToggle', () => {
   it('renders a 44px accessible button with aria-label', () => {
     render(<ThemeToggle />)
-    const button = screen.getByRole('button', { name: 'Toggle color theme' })
+    const button = screen.getByRole('button', { name: 'Toggle theme' })
     expect(button).toBeInTheDocument()
     expect(button).toHaveClass('min-h-11', 'min-w-11')
   })
@@ -30,7 +30,7 @@ describe('ThemeToggle', () => {
     const user = userEvent.setup()
     mockResolvedTheme = 'dark'
     render(<ThemeToggle />)
-    await user.click(screen.getByRole('button', { name: 'Toggle color theme' }))
+    await user.click(screen.getByRole('button', { name: 'Toggle theme' }))
     expect(mockSetTheme).toHaveBeenCalledWith('light')
   })
 
@@ -38,14 +38,14 @@ describe('ThemeToggle', () => {
     const user = userEvent.setup()
     mockResolvedTheme = 'light'
     render(<ThemeToggle />)
-    await user.click(screen.getByRole('button', { name: 'Toggle color theme' }))
+    await user.click(screen.getByRole('button', { name: 'Toggle theme' }))
     expect(mockSetTheme).toHaveBeenCalledWith('dark')
   })
 
-  it('renders an SSR placeholder button without theme mismatch', async () => {
+  it('server-renders the same button without guessing a theme', async () => {
     const { renderToString } = await import('react-dom/server')
     const html = renderToString(<ThemeToggle />)
-    expect(html).toContain('aria-label="Toggle color theme"')
-    expect(html).toContain('disabled')
+    expect(html).toContain('aria-label="Toggle theme"')
+    expect(html).not.toContain('<svg')
   })
 })

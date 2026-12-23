@@ -34,7 +34,7 @@ Personal portfolio site deployed on Vercel. No database, no auth, and no backend
 - **No DB, no auth, no server actions.** This is a display site — keep it that way.
 - **Uses own component library** (`@crawfordyoung/ui`). Never copy-paste components in — update the library and consume the new version.
 - **GitHub API data** fetched via RSC with ISR. Keep revalidation intervals in `src/server/queries/github.ts`. Do not fetch client-side.
-- **Effects are intentional, their JavaScript is not.** Portfolio is a showcase, so the headline, aurora, glow and count-up stay, but they ship as CSS or a few lines in `src/components/effects/`, not as an animation library: dropping `motion` cut 36 KB of client JS from the home page. Wrap every animation in a `prefers-reduced-motion` guard.
+- **Effects are intentional, their JavaScript is not.** Portfolio is a showcase, so the headline, aurora and glow stay, but they ship as CSS or a few lines in `src/components/effects/` (the count-up is the library's), not as an animation library: dropping `motion` cut 36 KB of client JS from the home page. Wrap every animation in a `prefers-reduced-motion` guard.
 - **Lighthouse 100 in all categories** except Performance, which relaxes to 90+ on phones (95+ is the working target; take the median of five runs, a single run swings by several points).
 - **`/api/go-health` is the only API route, and the only Go.** It pilots Next's experimental Go route handlers (`experimental.goRoutes`, `go.mod`, `src/app/api/go-health/route.go`) and returns no app data. `next dev` and `next build` need Go 1.24+ on `PATH`; CI installs it from `go.mod`. `compliance.spec.ts` checks the answer. Don't add more Go here.
 - **No Storybook.** Components come from `@crawfordyoung/ui` which has its own Storybook. This repo has no stories.
@@ -45,12 +45,17 @@ Personal portfolio site deployed on Vercel. No database, no auth, and no backend
 
 `src/app/globals.css` maps `@crawfordyoung/ui` CSS variables → Tailwind v4 utilities via `@theme inline` — **any new library token needs a mapping line added there after a ui bump.** `tests/unit/theme-tokens.test.ts` enforces it: it reads every RGB colour token from the installed library's `styles.css` and fails on any without a `--color-<token>` line.
 
-The same file also carries two consumer-side patches for gaps in the library, each an upstream-fix candidate — remove the corresponding override once a future `@crawfordyoung/ui` release ships the fix:
+The fonts are Geist, set in the `@theme static` block of the same file from the faces `geist` loads in the root layout. `static` always writes the variables to `:root`, where the library's body styles read `--font-sans` directly. A self-reference (`--font-sans: var(--font-sans)`) fails silently to a system font, which is how the site ran for months; `navigation.spec.ts` checks the rendered font.
 
-| Patch                                                                                     | Why it lives here                                                                                                                                                                     |
-| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Accordion `@keyframes` + `--animate-accordion-*` tokens in a second `@theme inline` block | The library's Accordion keyframes ship in its Tailwind-v3 preset, which this Tailwind-v4 CSS-first setup does not consume                                                             |
-| `:root:not(.dark) .text-accent { color: rgb(var(--accent-text)) }`                        | Library light theme keeps `--accent` at emerald-500 (~2.5:1 on white) — fails WCAG AA as text. Buttons are unaffected: light theme pairs `bg-accent` with black `--accent-foreground` |
+Until Geist arrives, text shows in `Geist Arial` or `Geist Roboto`: `@font-face` rules at the top of `globals.css` that scale the device's font to Geist's width on this site's own text, so lines break in the same places. `next/font`'s own stand-in is about 3% too wide here and moved the `/hobbies` cards by 0.13 CLS. `navigation.spec.ts` holds that page under 0.05 with the font delayed.
+
+The same file also carries one consumer-side patch for a gap in the library, an upstream-fix candidate — remove it once a future `@crawfordyoung/ui` release ships the fix:
+
+| Patch                                                              | Why it lives here                                                                                                                                                                     |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `:root:not(.dark) .text-accent { color: rgb(var(--accent-text)) }` | Library light theme keeps `--accent` at emerald-500 (~2.5:1 on white) — fails WCAG AA as text. Buttons are unaffected: light theme pairs `bg-accent` with black `--accent-foreground` |
+
+The hobbies page uses native `<details name>` rather than the library's Accordion (`src/components/hobbies/hobby-detail-list.tsx`): sixteen Radix items were a large part of the page's hydration cost on a phone. `disclosure-keys.tsx` adds the Accordion's arrow, Home and End keys. Judge a change to hydration with Lighthouse's `--throttling-method=devtools`; the default simulated throttling has pointed the wrong way here.
 
 ---
 
@@ -101,7 +106,7 @@ All other workspace DoD items remain required.
 ## Deployment
 
 - Deployed automatically on push to `main` via Vercel
-- Preview deployments on every PR
+- `vercel.json` turns previews off, because all projects share one daily deploy cap: only `main` and `preview/<topic>` branches deploy. Push a commit to `preview/<topic>` when someone needs to open it
 - No manual deploy steps needed
 - Environment variables managed in Vercel dashboard (see `~/code/docs/Crawford-Young.github.io/` for context)
 

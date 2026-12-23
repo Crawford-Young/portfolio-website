@@ -7,6 +7,78 @@
 /* Scan @crawfordyoung/ui source for Tailwind class names */
 @source "../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}";
 
+/* Stand-ins shown until Geist arrives: Arial (Windows, macOS, iOS; Liberation Sans is its Linux
+   twin) and Roboto (Android), scaled per weight so this site's text is as wide as in Geist. Lines
+   then break in the same places and the page doesn't move when the font swaps in. The one next/font
+   generates is a single regular face scaled about 3% too wide for this text. */
+@font-face {
+  font-family: 'Geist Arial';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 102.72%;
+  ascent-override: 97.84%;
+  descent-override: 28.72%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600;
+  size-adjust: 99.7%;
+  ascent-override: 100.8%;
+  descent-override: 29.59%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Arial';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 700 900;
+  size-adjust: 101.82%;
+  ascent-override: 98.7%;
+  descent-override: 28.97%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Roboto';
+  src: local('Roboto'), local('Roboto-Regular');
+  font-weight: 100 500;
+  size-adjust: 103.15%;
+  ascent-override: 97.43%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 600;
+  size-adjust: 106.17%;
+  ascent-override: 94.66%;
+  descent-override: 27.79%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Roboto';
+  src: local('Roboto Bold'), local('Roboto-Bold');
+  font-weight: 700 900;
+  size-adjust: 108.44%;
+  ascent-override: 92.68%;
+  descent-override: 27.2%;
+  line-gap-override: 0%;
+}
+
+/* Geist, loaded by next/font in the root layout, for the library's font variables. `static`
+   always writes them to :root, where the library's own body styles read --font-sans.
+   `GeistSans` is named directly because --font-geist-sans carries next/font's own stand-in. */
+@theme static {
+  --font-sans: GeistSans, 'Geist Arial', 'Geist Roboto', system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 /* Map @crawfordyoung/ui CSS variables → Tailwind v4 utilities */
 @theme inline {
   --color-background: rgb(var(--background));
@@ -45,6 +117,7 @@
   --color-warning-foreground: rgb(var(--warning-foreground));
   --color-warning-text: rgb(var(--warning-text));
   --color-destructive-text: rgb(var(--destructive-text));
+  --color-destructive-hover: rgb(var(--destructive-hover));
   --color-info: rgb(var(--info));
   --color-info-foreground: rgb(var(--info-foreground));
   --color-info-text: rgb(var(--info-text));
@@ -55,39 +128,55 @@
   --color-chart-4: rgb(var(--chart-4));
   --color-chart-5: rgb(var(--chart-5));
   --color-chart-6: rgb(var(--chart-6));
+  --color-event-default: rgb(var(--event-default));
+  --color-event-blue: rgb(var(--event-blue));
+  --color-event-violet: rgb(var(--event-violet));
+  --color-event-green: rgb(var(--event-green));
+  --color-event-red: rgb(var(--event-red));
+  --color-event-amber: rgb(var(--event-amber));
+  --color-event-pink: rgb(var(--event-pink));
+  --color-event-cyan: rgb(var(--event-cyan));
+  --color-event-indigo: rgb(var(--event-indigo));
+  --color-event-teal: rgb(var(--event-teal));
+  --color-event-orange: rgb(var(--event-orange));
+  --color-event-rose: rgb(var(--event-rose));
+  --color-event-sky: rgb(var(--event-sky));
+  --color-event-fuchsia: rgb(var(--event-fuchsia));
+  --color-event-lime: rgb(var(--event-lime));
+  --color-event-foreground: rgb(var(--event-foreground));
+  --color-overlay: rgb(var(--overlay));
+  --color-switch-thumb: rgb(var(--switch-thumb));
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-full: 9999px;
-
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
 }
 
-/* Accordion height animation — keyframes live in the library's Tailwind v3 preset,
-   which this Tailwind v4 CSS-first setup does not consume */
-@theme inline {
-  --animate-accordion-down: accordion-down 200ms ease-out;
-  --animate-accordion-up: accordion-up 200ms ease-out;
-}
-
-@keyframes accordion-down {
-  from {
-    height: 0;
+/* Native <details> that slide open and closed. The panel's grid row animates because Safari and
+   Firefox can't animate to `height: auto`, and `visibility` hides the closed text because Safari
+   doesn't animate content-visibility, which would cut the closing slide. A browser without
+   ::details-content opens and closes at once, as reduced motion always does. */
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure::details-content {
+    content-visibility: visible;
   }
-  to {
-    height: var(--radix-accordion-content-height);
+  .disclosure-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 200ms ease-out,
+      visibility 200ms;
   }
-}
-
-@keyframes accordion-up {
-  from {
-    height: var(--radix-accordion-content-height);
+  .disclosure-panel > * {
+    min-height: 0;
+    overflow: clip;
   }
-  to {
-    height: 0;
+  .disclosure[open] > .disclosure-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
   }
 }
 

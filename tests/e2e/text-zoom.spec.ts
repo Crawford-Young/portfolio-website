@@ -2,18 +2,39 @@ import { expect, test, type Page } from '@playwright/test'
 import { siteRoutes } from '../../src/lib/site-routes'
 
 // WCAG 1.4.4: text enlarged to 200% must stay readable. Doubling the root font size is what a
-// browser's or phone's own text-size setting does, so every rem follows it and px does not.
+// browser's font-size setting does: every rem follows it and px does not.
 const LARGE_TEXT_CSS = 'html { font-size: 200% !important; }'
 const PHONES = [390, 360] as const
 const PHONE_HEIGHT = 844
 // Sub-pixel rounding.
 const TOLERANCE_PX = 1
 
-// Text that starts or ends outside the screen. A clipping parent hides the overflow from the page's
-// scroll width, so each run of text is measured itself.
-async function textOffScreen(page: Page): Promise<string[]> {
+// Text, links, buttons and icons that end outside the screen or outside a parent that clips them.
+// Clipped content adds nothing to the page's scroll width, so each piece is measured itself.
+async function cutOff(page: Page): Promise<string[]> {
   return page.evaluate((tolerance) => {
     const found: string[] = []
+    const check = (box: DOMRect, parent: Element | null, name: string): void => {
+      if (box.width === 0) return
+      let left = 0
+      let right = window.innerWidth
+      for (let up = parent; up && up !== document.body; up = up.parentElement) {
+        const overflow = getComputedStyle(up).overflowX
+        // A scrolling box can be scrolled to its end; one that hides or clips can't.
+        if (overflow === 'auto' || overflow === 'scroll') return
+        if (overflow === 'visible') continue
+        const edge = up.getBoundingClientRect()
+        left = Math.max(left, edge.left)
+        right = Math.min(right, edge.right)
+      }
+      if (box.left < left - tolerance || box.right > right + tolerance)
+        found.push(`${Math.round(box.left)}..${Math.round(box.right)} ${name.trim()}`)
+    }
+    for (const control of document.body.querySelectorAll('a, button, summary, svg.lucide')) {
+      if (control.closest('.sr-only') || !control.checkVisibility()) continue
+      const name = control.getAttribute('aria-label') ?? control.textContent
+      check(control.getBoundingClientRect(), control.parentElement, `<${control.tagName}> ${name}`)
+    }
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const parent = node.parentElement
@@ -21,10 +42,7 @@ async function textOffScreen(page: Page): Promise<string[]> {
       if (parent.closest('script, style, noscript, .sr-only') || !parent.checkVisibility()) continue
       const range = document.createRange()
       range.selectNodeContents(node)
-      const box = range.getBoundingClientRect()
-      if (box.width === 0) continue
-      if (box.left < -tolerance || box.right > window.innerWidth + tolerance)
-        found.push(`${Math.round(box.left)}..${Math.round(box.right)} ${node.textContent.trim()}`)
+      check(range.getBoundingClientRect(), parent, node.textContent)
     }
     return found
   }, TOLERANCE_PX)
@@ -40,9 +58,16 @@ for (const width of PHONES) {
       test(`${route} keeps its text on the screen`, async ({ page }) => {
         await page.goto(route)
         await page.addStyleTag({ content: LARGE_TEXT_CSS })
-        await page.evaluate(() => document.fonts.ready)
+        await page.evaluate(async () => {
+          // One group opens one item at a time; without the group they all open together.
+          for (const item of document.querySelectorAll('details')) {
+            item.removeAttribute('name')
+            item.open = true
+          }
+          await document.fonts.ready
+        })
 
-        expect(await textOffScreen(page)).toEqual([])
+        expect(await cutOff(page)).toEqual([])
         const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth)
         expect(scrollWidth).toBeLessThanOrEqual(width + TOLERANCE_PX)
       })

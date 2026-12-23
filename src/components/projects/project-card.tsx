@@ -39,7 +39,9 @@ export function ProjectCard({
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                 </TooltipTrigger>
-                <TooltipContent>View {project.title}</TooltipContent>
+                <TooltipContent className="max-w-[calc(100vw-2rem)]">
+                  View {project.title}
+                </TooltipContent>
               </Tooltip>
             </TooltipProvider>
           </div>

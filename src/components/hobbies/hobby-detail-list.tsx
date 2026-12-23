@@ -64,9 +64,9 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
           return (
             <details key={d.id} name={group} className="disclosure group border-b border-border/50">
               <summary className="flex cursor-pointer select-none list-none items-center justify-between py-3 text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
-                <h3 className="flex items-center gap-2">
+                <h3 className="flex min-w-0 items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
-                  {d.label}
+                  <span className="min-w-0">{d.label}</span>
                 </h3>
                 <ChevronDown className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" />
               </summary>
@@ -89,10 +89,10 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
                 href={d.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors motion-reduce:transition-none hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex max-w-full min-h-11 items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-2 text-sm transition-colors motion-reduce:transition-none hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
-                <span>{d.label}</span>
+                <span className="min-w-0">{d.label}</span>
                 <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground/60" />
               </a>
             )

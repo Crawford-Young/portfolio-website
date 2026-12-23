@@ -55,8 +55,8 @@ export default function WritingPage(): React.JSX.Element {
               <GlowCard key={collection.slug} className="h-full">
                 <Card className="h-full transition-colors motion-reduce:transition-none group">
                   <CardContent className="p-6 flex flex-col gap-4 h-full">
-                    <div className="flex items-start justify-between">
-                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+                    <div className="flex flex-wrap items-start justify-between">
+                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
                         {collection.title}
                       </h2>
                       <Tooltip>
@@ -64,12 +64,14 @@ export default function WritingPage(): React.JSX.Element {
                           <Link
                             href={writingPath(collection.slug)}
                             aria-label={`Read ${collection.title}`}
-                            className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </TooltipTrigger>
-                        <TooltipContent>Read {collection.title}</TooltipContent>
+                        <TooltipContent className="max-w-[calc(100vw-2rem)]">
+                          Read {collection.title}
+                        </TooltipContent>
                       </Tooltip>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed flex-1">
@@ -88,8 +90,8 @@ export default function WritingPage(): React.JSX.Element {
           <GlowCard className="h-full">
             <Card className="h-full transition-colors motion-reduce:transition-none group">
               <CardContent className="p-6 flex flex-col gap-4 h-full">
-                <div className="flex items-start justify-between">
-                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+                <div className="flex flex-wrap items-start justify-between">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
                     {STORY.title}
                   </h2>
                   <Tooltip>
@@ -97,12 +99,14 @@ export default function WritingPage(): React.JSX.Element {
                       <Link
                         href={writingPath(STORY.slug)}
                         aria-label={`Read ${STORY.title}`}
-                        className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     </TooltipTrigger>
-                    <TooltipContent>Read {STORY.title}</TooltipContent>
+                    <TooltipContent className="max-w-[calc(100vw-2rem)]">
+                      Read {STORY.title}
+                    </TooltipContent>
                   </Tooltip>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
@@ -115,8 +119,8 @@ export default function WritingPage(): React.JSX.Element {
           <GlowCard className="h-full">
             <Card className="h-full transition-colors motion-reduce:transition-none group">
               <CardContent className="p-6 flex flex-col gap-4 h-full">
-                <div className="flex items-start justify-between">
-                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+                <div className="flex flex-wrap items-start justify-between">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4 min-w-0 flex-1 basis-32">
                     Read these on Substack
                   </h2>
                   <Tooltip>
@@ -126,7 +130,7 @@ export default function WritingPage(): React.JSX.Element {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Open Substack"
-                        className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </a>

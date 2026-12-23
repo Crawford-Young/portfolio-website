@@ -20,16 +20,6 @@ function getServerSnapshot(): boolean {
   return false
 }
 
-const emptySubscribe = () => () => {}
-
-export function useIsHydrated(): boolean {
-  return useSyncExternalStore(
-    emptySubscribe,
-    () => true,
-    () => false
-  )
-}
-
 export function usePrefersReducedMotion(): boolean {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }

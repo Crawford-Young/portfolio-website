@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
-import { useIsHydrated, usePrefersReducedMotion } from '@/lib/motion'
+import { usePrefersReducedMotion } from '@/lib/motion'
 
 function mockMatchMedia(matches: boolean) {
   const listeners: ((e: MediaQueryListEvent) => void)[] = []
@@ -67,22 +67,5 @@ describe('usePrefersReducedMotion on the server', () => {
       return createElement('span', null, usePrefersReducedMotion() ? 'reduced' : 'full')
     }
     expect(renderToString(createElement(Probe))).toContain('full')
-  })
-})
-
-describe('useIsHydrated', () => {
-  it('returns true on the client and unmounts cleanly', () => {
-    const { result, unmount } = renderHook(() => useIsHydrated())
-    expect(result.current).toBe(true)
-    unmount()
-  })
-
-  it('returns false during server rendering', async () => {
-    const { renderToString } = await import('react-dom/server')
-    const { createElement } = await import('react')
-    function Probe() {
-      return createElement('span', null, useIsHydrated() ? 'hydrated' : 'ssr')
-    }
-    expect(renderToString(createElement(Probe))).toContain('ssr')
   })
 })

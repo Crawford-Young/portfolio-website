@@ -7,6 +7,13 @@
 /* Scan @crawfordyoung/ui source for Tailwind class names */
 @source "../../node_modules/@crawfordyoung/ui/src/**/*.{ts,tsx}";
 
+/* Geist, loaded by next/font in the root layout, for the library's font variables. Not `inline`:
+   the library's own body styles read --font-sans, so the variable has to exist on :root. */
+@theme static {
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
 /* Map @crawfordyoung/ui CSS variables → Tailwind v4 utilities */
 @theme inline {
   --color-background: rgb(var(--background));
@@ -45,6 +52,7 @@
   --color-warning-foreground: rgb(var(--warning-foreground));
   --color-warning-text: rgb(var(--warning-text));
   --color-destructive-text: rgb(var(--destructive-text));
+  --color-destructive-hover: rgb(var(--destructive-hover));
   --color-info: rgb(var(--info));
   --color-info-foreground: rgb(var(--info-foreground));
   --color-info-text: rgb(var(--info-text));
@@ -55,15 +63,30 @@
   --color-chart-4: rgb(var(--chart-4));
   --color-chart-5: rgb(var(--chart-5));
   --color-chart-6: rgb(var(--chart-6));
+  --color-event-default: rgb(var(--event-default));
+  --color-event-blue: rgb(var(--event-blue));
+  --color-event-violet: rgb(var(--event-violet));
+  --color-event-green: rgb(var(--event-green));
+  --color-event-red: rgb(var(--event-red));
+  --color-event-amber: rgb(var(--event-amber));
+  --color-event-pink: rgb(var(--event-pink));
+  --color-event-cyan: rgb(var(--event-cyan));
+  --color-event-indigo: rgb(var(--event-indigo));
+  --color-event-teal: rgb(var(--event-teal));
+  --color-event-orange: rgb(var(--event-orange));
+  --color-event-rose: rgb(var(--event-rose));
+  --color-event-sky: rgb(var(--event-sky));
+  --color-event-fuchsia: rgb(var(--event-fuchsia));
+  --color-event-lime: rgb(var(--event-lime));
+  --color-event-foreground: rgb(var(--event-foreground));
+  --color-overlay: rgb(var(--overlay));
+  --color-switch-thumb: rgb(var(--switch-thumb));
 
   --radius-sm: 0.25rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-full: 9999px;
-
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
 }
 
 /* Native <details> that slide open and closed. The panel's grid row animates because Safari and

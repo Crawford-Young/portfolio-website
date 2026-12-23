@@ -70,8 +70,10 @@ describe('HobbyDetailList', () => {
     render(<HobbyDetailList group="sports" details={details} />)
     const first = screen.getByText('Lacrosse').closest('summary')
     first?.focus()
-    await userEvent.keyboard('{Alt>}{ArrowDown}{/Alt}')
-    expect(first).toHaveFocus()
+    for (const modifier of ['Alt', 'Control', 'Meta', 'Shift']) {
+      await userEvent.keyboard(`{${modifier}>}{ArrowDown}{/${modifier}}`)
+      expect(first).toHaveFocus()
+    }
     const link = screen.getByRole('link', { name: /challenge me/i })
     link.focus()
     await userEvent.keyboard('{Home}')

@@ -43,7 +43,7 @@ describe('PillNav', () => {
     for (const link of cyLinks) {
       expect(link).toHaveAttribute('href', '/')
     }
-    expect(screen.getAllByRole('button', { name: 'Toggle color theme' })).toHaveLength(2)
+    expect(screen.getAllByRole('button', { name: 'Toggle theme' })).toHaveLength(2)
   })
 
   it('hamburger button opens and closes the mobile overlay with ARIA state and scroll lock', async () => {

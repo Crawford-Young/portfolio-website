@@ -8,6 +8,39 @@ test('home page loads with hero', async ({ page }) => {
 
 // globals.css sets `scroll-behavior: smooth` on <html>; the attribute tells Next 16 to switch it
 // off during route transitions so a new page doesn't smooth-scroll from the old scroll position.
+test('text is set in Geist, not a system font', async ({ page }) => {
+  await page.goto('/experience')
+  await page.evaluate(() => document.fonts.ready)
+  const cases = [
+    ['main h1', 'GeistSans'],
+    ['main .font-mono', 'GeistMono'],
+  ] as const
+  for (const [selector, family] of cases) {
+    await expect(page.locator(selector).first()).toHaveCSS(
+      'font-family',
+      new RegExp(`^"?${family}`)
+    )
+    const loaded = await page.evaluate(
+      (name) => [...document.fonts].some((f) => f.family === name && f.status === 'loaded'),
+      family
+    )
+    expect(loaded, `${family} is loaded`).toBe(true)
+  }
+})
+
+test('the theme button switches the theme and keeps it after a reload', async ({ page }) => {
+  await page.goto('/')
+  const html = page.locator('html')
+  const button = page.getByRole('button', { name: 'Toggle theme' })
+  await expect(html).toHaveClass(/dark/)
+  await button.press('Enter')
+  await expect(html).toHaveClass(/light/)
+  await page.reload()
+  await expect(html).toHaveClass(/light/)
+  await button.click()
+  await expect(html).toHaveClass(/dark/)
+})
+
 test('html opts into smooth-scroll handling on route transitions', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-scroll-behavior', 'smooth')

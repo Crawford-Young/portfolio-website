@@ -63,7 +63,7 @@ export function HobbyDetailList({ group, details }: HobbyDetailListProps): React
           const Icon = ICONS[d.icon] ?? Music
           return (
             <details key={d.id} name={group} className="disclosure group border-b border-border/50">
-              <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer select-none list-none items-center justify-between py-3 text-sm font-medium text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
                 <h3 className="flex items-center gap-2">
                   <Icon className="h-4 w-4 shrink-0 text-muted-foreground" />
                   {d.label}

@@ -2,7 +2,6 @@ import { describe, it, expect, vi, afterEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Aurora } from '@/components/effects/aurora'
 import { GlowCard } from '@/components/effects/glow-card'
-import { CountUp } from '@/components/effects/count-up'
 import { Spotlight } from '@/components/effects/spotlight'
 import { letterDelays } from '@/components/effects/split-text'
 
@@ -25,13 +24,6 @@ describe('GlowCard', () => {
       </GlowCard>
     )
     expect(screen.getByText('content')).toBeInTheDocument()
-  })
-})
-
-describe('CountUp', () => {
-  it('renders the target value', () => {
-    render(<CountUp to={200} suffix="%" />)
-    expect(screen.getByText(/200/)).toBeInTheDocument()
   })
 })
 

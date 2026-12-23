@@ -71,8 +71,8 @@
   line-gap-override: 0%;
 }
 
-/* Geist, loaded by next/font in the root layout, for the library's font variables. Not `inline`:
-   the library's own body styles read --font-sans, so the variable has to exist on :root.
+/* Geist, loaded by next/font in the root layout, for the library's font variables. `static`
+   always writes them to :root, where the library's own body styles read --font-sans.
    `GeistSans` is named directly because --font-geist-sans carries next/font's own stand-in. */
 @theme static {
   --font-sans: GeistSans, 'Geist Arial', 'Geist Roboto', system-ui, sans-serif;

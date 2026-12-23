@@ -6,8 +6,6 @@ test('home page loads with hero', async ({ page }) => {
   await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible()
 })
 
-// globals.css sets `scroll-behavior: smooth` on <html>; the attribute tells Next 16 to switch it
-// off during route transitions so a new page doesn't smooth-scroll from the old scroll position.
 test('text is set in Geist, not a system font', async ({ page }) => {
   await page.goto('/experience')
   await page.evaluate(() => document.fonts.ready)
@@ -56,15 +54,21 @@ test('the theme button switches the theme and keeps it after a reload', async ({
   await page.goto('/')
   const html = page.locator('html')
   const button = page.getByRole('button', { name: 'Toggle theme' })
+  // The icon is drawn only after hydration; a press before that is lost.
+  const icon = button.locator('svg')
   await expect(html).toHaveClass(/dark/)
+  await expect(icon).toBeVisible()
   await button.press('Enter')
   await expect(html).toHaveClass(/light/)
   await page.reload()
   await expect(html).toHaveClass(/light/)
+  await expect(icon).toBeVisible()
   await button.click()
   await expect(html).toHaveClass(/dark/)
 })
 
+// globals.css sets `scroll-behavior: smooth` on <html>; the attribute tells Next 16 to switch it
+// off during route transitions so a new page doesn't smooth-scroll from the old scroll position.
 test('html opts into smooth-scroll handling on route transitions', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('html')).toHaveAttribute('data-scroll-behavior', 'smooth')

@@ -45,9 +45,9 @@ Personal portfolio site deployed on Vercel. No database, no auth, and no backend
 
 `src/app/globals.css` maps `@crawfordyoung/ui` CSS variables → Tailwind v4 utilities via `@theme inline` — **any new library token needs a mapping line added there after a ui bump.** `tests/unit/theme-tokens.test.ts` enforces it: it reads every RGB colour token from the installed library's `styles.css` and fails on any without a `--color-<token>` line.
 
-The fonts are Geist, set in the `@theme static` block of the same file from the faces `geist` loads in the root layout. Keep it `static`: the library's body styles read `--font-sans` directly, and an `inline` theme value never becomes a variable. A self-reference (`--font-sans: var(--font-sans)`) fails silently to a system font, which is how the site ran for months; `navigation.spec.ts` checks the rendered font.
+The fonts are Geist, set in the `@theme static` block of the same file from the faces `geist` loads in the root layout. `static` always writes the variables to `:root`, where the library's body styles read `--font-sans` directly. A self-reference (`--font-sans: var(--font-sans)`) fails silently to a system font, which is how the site ran for months; `navigation.spec.ts` checks the rendered font.
 
-Until Geist arrives, text shows in `Geist Arial` or `Geist Roboto`: `@font-face` rules at the top of `globals.css` that scale the device's font to Geist's width on this site's own text, so lines break in the same places. `next/font`'s own stand-in is about 3% too wide here and moved the `/hobbies` cards by 0.14 CLS. `navigation.spec.ts` holds that page under 0.05 with the font delayed.
+Until Geist arrives, text shows in `Geist Arial` or `Geist Roboto`: `@font-face` rules at the top of `globals.css` that scale the device's font to Geist's width on this site's own text, so lines break in the same places. `next/font`'s own stand-in is about 3% too wide here and moved the `/hobbies` cards by 0.13 CLS. `navigation.spec.ts` holds that page under 0.05 with the font delayed.
 
 The same file also carries one consumer-side patch for a gap in the library, an upstream-fix candidate — remove it once a future `@crawfordyoung/ui` release ships the fix:
 

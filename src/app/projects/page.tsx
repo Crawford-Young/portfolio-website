@@ -24,7 +24,7 @@ export default function ProjectsPage() {
     .filter((section) => section.items.length > 0)
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="mx-auto max-w-5xl px-page py-16">
       <Spotlight className="rounded-2xl mb-6">
         <div className="py-8 px-2">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">

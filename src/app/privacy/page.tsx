@@ -16,7 +16,7 @@ const CONTACT_EMAIL = 'hello@crawfordyoung.dev'
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-page py-16">
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Legal</p>
       <h1 className="text-4xl md:text-5xl font-bold tracking-[-0.03em] mb-3">Privacy policy</h1>
       <p className="text-muted-foreground mb-14">Effective {EFFECTIVE_DATE}.</p>

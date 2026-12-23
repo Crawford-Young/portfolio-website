@@ -4,7 +4,7 @@ import { siteRoutes } from '../../src/lib/site-routes'
 // WCAG 1.4.4: text enlarged to 200% must stay readable. Doubling the root font size is what a
 // browser's font-size setting does: every rem follows it and px does not.
 const LARGE_TEXT_CSS = 'html { font-size: 200% !important; }'
-const PHONES = [390, 360] as const
+const PHONES = [390, 360, 320] as const
 const PHONE_HEIGHT = 844
 // Sub-pixel rounding.
 const TOLERANCE_PX = 1
@@ -48,7 +48,7 @@ async function cutOff(page: Page): Promise<string[]> {
   }, TOLERANCE_PX)
 }
 
-// Words in headings, links, buttons and disclosure rows that are split over two lines.
+// Words in headings, lists, links, buttons and disclosure rows that are split over two lines.
 // Web and mail addresses may split.
 async function splitWords(page: Page): Promise<string[]> {
   return page.evaluate((tolerance) => {
@@ -56,7 +56,7 @@ async function splitWords(page: Page): Promise<string[]> {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
       const parent = node.parentElement
-      if (!parent?.closest('h1, h2, h3, a, button, summary')) continue
+      if (!parent?.closest('h1, h2, h3, li, a, button, summary')) continue
       if (parent.closest('.sr-only') || !parent.checkVisibility()) continue
       for (const word of (node.textContent ?? '').matchAll(/[^\s\-–—]+/g)) {
         if (/[.@/]\w/.test(word[0])) continue

@@ -26,7 +26,7 @@ export function Hero() {
       {/* Nav clearance — pushes content below the fixed nav */}
       <div className="relative z-10 shrink-0 h-16 md:h-20" aria-hidden="true" />
 
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 gap-7 py-12">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-page gap-7 py-12">
         {/* Eyebrow: avatar + name + role */}
         <div className="flex items-center gap-3">
           <div className="relative w-12 h-12 shrink-0 rounded-full overflow-hidden ring-1 ring-border shadow-xl">

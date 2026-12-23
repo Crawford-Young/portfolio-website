@@ -40,7 +40,7 @@ export default async function ProjectDetailPage({ params }: Params) {
   const { default: Writeup } = await loader()
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-page py-16">
       <JsonLd
         data={pieceStructuredData({
           type: 'Article',

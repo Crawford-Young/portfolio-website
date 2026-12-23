@@ -10,7 +10,7 @@ export function WorkTimelineItem({
   isLast?: boolean
 }) {
   return (
-    <div className="relative flex gap-6 print:break-inside-avoid">
+    <div className="relative flex gap-page print:break-inside-avoid">
       <div className="flex flex-col items-center">
         <div className="w-2.5 h-2.5 rounded-full bg-accent shrink-0 mt-1.5 ring-4 ring-background" />
         {!isLast && <div className="w-px flex-1 bg-border mt-2 min-h-[2rem]" />}
@@ -46,7 +46,10 @@ export function WorkTimelineItem({
         {item.bullets && (
           <ul className="mt-3 space-y-2">
             {item.bullets.map((b, i) => (
-              <li key={i} className="text-sm text-muted-foreground leading-relaxed flex gap-2">
+              <li
+                key={i}
+                className="text-sm text-muted-foreground leading-relaxed flex gap-[min(0.5rem,2.5vw)]"
+              >
                 <span className="text-accent mt-1.5 shrink-0 leading-none">–</span>
                 <span className="min-w-0">{b}</span>
               </li>
@@ -66,7 +69,7 @@ export function EducationTimelineItem({
   isLast?: boolean
 }) {
   return (
-    <div className="relative flex gap-6 print:break-inside-avoid">
+    <div className="relative flex gap-page print:break-inside-avoid">
       <div className="flex flex-col items-center">
         <div className="w-2.5 h-2.5 rounded-full bg-border shrink-0 mt-1.5 ring-4 ring-background" />
         {!isLast && <div className="w-px flex-1 bg-border mt-2 min-h-[2rem]" />}

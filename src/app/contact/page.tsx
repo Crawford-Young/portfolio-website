@@ -43,7 +43,7 @@ const LINKS = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-page py-16">
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">
         Get in touch
       </p>

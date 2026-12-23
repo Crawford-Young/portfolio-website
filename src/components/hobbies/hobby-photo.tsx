@@ -5,8 +5,13 @@ import { useState } from 'react'
 import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
+interface HobbyPhotoProps {
+  readonly src: string
+  readonly alt: string
+}
+
 /** A hobby's photo. One that can't load turns transparent, so the glow behind it shows. */
-export function HobbyPhoto({ src, alt }: { src: string; alt: string }): JSX.Element {
+export function HobbyPhoto({ src, alt }: HobbyPhotoProps): JSX.Element {
   const [failed, setFailed] = useState(false)
   return (
     <Image
@@ -22,9 +27,13 @@ export function HobbyPhoto({ src, alt }: { src: string; alt: string }): JSX.Elem
       // candidate against Next's full candidate list, so a changed quirk or a stale slot
       // fails there.
       sizes="(min-width: 768px) 222px, calc(100vw - 116px)"
-      // Hides the browser's broken-image icon but keeps the alt text for screen readers.
+      // Hides the browser's broken-image icon but keeps the alt text for screen readers. Without
+      // javascript the icon stays.
       // next/image repeats an error that came before hydration, so none is missed.
       onError={() => setFailed(true)}
+      // A resize can pick another size of the photo, and that one may load. next/image can also
+      // call this for a photo that failed, hence the check.
+      onLoad={(event) => setFailed(event.currentTarget.naturalWidth === 0)}
       className={cn('w-full h-full object-cover', failed && 'opacity-0')}
     />
   )

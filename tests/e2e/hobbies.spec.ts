@@ -145,3 +145,29 @@ test('a photo that fails to load leaves its glow, not a broken-image icon', asyn
   await expect(photo).toHaveAccessibleName(hobbies[0].title)
   await expect(photo.locator('..')).toHaveCSS('background-image', /radial-gradient/)
 })
+
+test('a photo that failed shows once another size of it loads', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await page.route(/_next\/image/, (route) => route.fulfill({ status: 404 }))
+  await page.goto('/hobbies')
+  const photo = page.getByRole('main').locator('img').first()
+  await expect(photo).toHaveCSS('opacity', '0')
+
+  await page.unroute(/_next\/image/)
+  await page.setViewportSize({ width: 700, height: 800 })
+  await expect(photo).toHaveCSS('opacity', '1')
+  expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+})
+
+test('every photo that loads is visible', async ({ page }) => {
+  await page.goto('/hobbies')
+  const photos = page.getByRole('main').locator('img')
+  await expect(photos).toHaveCount(hobbies.filter((hobby) => hobby.photo).length)
+  for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded()
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
+      .toBe(true)
+    await expect(photo).toHaveCSS('opacity', '1')
+  }
+})

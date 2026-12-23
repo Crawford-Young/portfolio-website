@@ -27,3 +27,23 @@ describe('library colour tokens', () => {
     expect(globalsCss).toContain(`--color-${token}: rgb(var(--${token}));`)
   })
 })
+
+describe('print colours', () => {
+  const printCss = globalsCss.slice(globalsCss.indexOf('@media print'))
+  const lightCss = libraryCss.slice(0, libraryCss.indexOf('.dark {'))
+  const printTokens = [...printCss.matchAll(/--([a-z0-9-]+): (\d+ \d+ \d+);/g)]
+
+  it('sets the text and background colours', () => {
+    expect(printTokens.map((m) => m[1])).toEqual(
+      expect.arrayContaining(['background', 'foreground', 'muted-foreground', 'accent-text'])
+    )
+  })
+
+  it.each(printTokens.map((m) => [m[1], m[2]]))(
+    "prints --%s in the library's light colour",
+    (token, value) => {
+      const light = new RegExp(`--${token}:\\s*(\\d+)\\s+(\\d+)\\s+(\\d+)\\s*;`).exec(lightCss)
+      expect(light?.slice(1).join(' ')).toBe(value)
+    }
+  )
+})

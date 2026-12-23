@@ -159,9 +159,6 @@
    doesn't animate content-visibility, which would cut the closing slide. A browser without
    ::details-content opens and closes at once, as reduced motion always does. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
   .disclosure::details-content {
     content-visibility: visible;
   }
@@ -209,6 +206,11 @@
   color: rgb(var(--accent-text));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 html {
   scroll-padding-top: 80px;
 }
@@ -228,6 +230,7 @@ body {
     --surface-raised: 244 244 245;
     --border: 228 228 231;
     --border-subtle: 244 244 245;
+    --input: 143 143 145;
     --foreground: 9 9 11;
     --muted: 244 244 245;
     --muted-foreground: 109 109 118;

@@ -71,3 +71,10 @@ for (const [path, name] of [
     await expect(link).toHaveAttribute('rel', 'noreferrer')
   })
 }
+
+test('a link to this site in article text stays in the same tab', async ({ page }) => {
+  await page.goto('/about')
+  const link = page.locator('article a[href^="/"]').first()
+  await expect(link).toBeVisible()
+  await expect(link).not.toHaveAttribute('target')
+})

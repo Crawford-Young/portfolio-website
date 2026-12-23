@@ -41,7 +41,7 @@ export function Hero() {
           </div>
           <p className="text-sm text-muted-foreground font-medium text-left">
             Crawford Young
-            <span className="block text-xs text-muted-foreground/80">
+            <span className="block text-xs text-muted-foreground">
               AI &amp; Software Engineer <span className="text-accent">@ Aderant</span>
             </span>
           </p>
@@ -52,7 +52,7 @@ export function Hero() {
           <SplitText text="I build AI products and developer tools." />
         </h1>
 
-        <p className="max-w-md text-sm md:text-base text-muted-foreground/80 leading-relaxed">
+        <p className="max-w-md text-sm md:text-base text-muted-foreground leading-relaxed">
           Shipped, tested, and live — from an AI scheduling advisor to a published component
           library.
         </p>

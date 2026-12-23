@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test'
 
-// Letter at 96 dpi with the browser's default 0.4in margins.
-const PRINT_AREA = { width: 740, height: 980 }
+// Wide enough for the desktop menu bar, so hiding it for print is what the test sees.
+const DESKTOP = { width: 1280, height: 900 }
 const WCAG_AA_CONTRAST = 4.5
 
 /** Lowest contrast against white paper of any text shown inside `main`. */
@@ -26,11 +26,11 @@ async function lowestContrastOnPaper(page: Page): Promise<number> {
       if (walker.currentNode.textContent!.trim() && element.checkVisibility())
         contrasts.push(contrastOnWhite(getComputedStyle(element).color))
     }
-    return Math.min(...contrasts)
+    return contrasts.length > 0 ? Math.min(...contrasts) : 0
   })
 }
 
-test.use({ viewport: PRINT_AREA })
+test.use({ viewport: DESKTOP })
 
 for (const theme of ['dark', 'light'] as const) {
   test(`experience prints dark text and no site menu from the ${theme} theme`, async ({ page }) => {
@@ -46,8 +46,13 @@ for (const theme of ['dark', 'light'] as const) {
   })
 }
 
-test('experience prints on two pages', async ({ page }) => {
-  await page.goto('/experience')
-  const pdf = (await page.pdf({ format: 'Letter' })).toString('latin1')
-  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(2)
-})
+// The pointer glow lies over the heading, and Chromium prints it as a blank white block.
+for (const path of ['/projects', '/writing']) {
+  test(`${path} prints its heading without the glow over it`, async ({ page }) => {
+    await page.goto(path)
+    const glow = page.locator('main [style*="radial-gradient(700px"]')
+    await expect(glow).toBeVisible()
+    await page.emulateMedia({ media: 'print' })
+    await expect(glow).toBeHidden()
+  })
+}

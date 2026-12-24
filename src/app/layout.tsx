@@ -4,6 +4,7 @@ import { GeistMono } from 'geist/font/mono'
 import { ThemeProvider } from '@/components/layout/theme-provider'
 import { PillNav } from '@/components/layout/nav'
 import { Footer } from '@/components/layout/footer'
+import { ScrollRestore } from '@/components/layout/scroll-restore'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import Script from 'next/script'
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
+          <ScrollRestore />
           <PillNav />
           <main className="pt-16 md:pt-20 print:pt-0">{children}</main>
           <Footer />

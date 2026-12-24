@@ -21,3 +21,33 @@ test.describe('a very wide screenshot on a phone', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(PHONE.width)
   })
 })
+
+for (const width of [390, 1440]) {
+  test(`the Back button returns to the same place in the list at ${width}px`, async ({ page }) => {
+    // Firefox restores the position while the shorter project page is still showing, so it
+    // gets cut off. This browser does not, so turn its own restoring off: only the site's is left.
+    await page.addInitScript(() => {
+      history.scrollRestoration = 'manual'
+    })
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto('/projects')
+    const link = page.locator('main a[href^="/projects/"]').last()
+    await link.scrollIntoViewIfNeeded()
+    const scrollY = (): Promise<number> => page.evaluate(() => window.scrollY)
+    let before = -1
+    await expect
+      .poll(async () => {
+        const last = before
+        before = await scrollY()
+        return before > 0 && before === last
+      })
+      .toBe(true)
+
+    await link.click()
+    await expect(page).toHaveURL(/\/projects\/.+/)
+    await expect.poll(scrollY).toBe(0)
+    await page.goBack()
+    await expect(page).toHaveURL(/\/projects$/)
+    await expect.poll(scrollY).toBe(before)
+  })
+}

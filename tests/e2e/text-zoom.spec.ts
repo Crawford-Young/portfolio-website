@@ -6,6 +6,8 @@ import { siteRoutes } from '../../src/lib/site-routes'
 const LARGE_TEXT_CSS = 'html { font-size: 200% !important; }'
 const PHONES = [390, 360, 320] as const
 const PHONE_HEIGHT = 844
+// Any address the site doesn't have shows the 404 page.
+const UNKNOWN_PATH = '/no-such-page'
 // Sub-pixel rounding.
 const TOLERANCE_PX = 1
 
@@ -77,7 +79,7 @@ for (const width of PHONES) {
   test.describe(`text at 200% on a ${width}px phone`, () => {
     test.use({ viewport: { width, height: PHONE_HEIGHT } })
 
-    for (const route of siteRoutes()) {
+    for (const route of [...siteRoutes(), UNKNOWN_PATH]) {
       test(`${route} keeps its text whole and on the screen`, async ({ page }) => {
         await page.goto(route)
         await page.addStyleTag({ content: LARGE_TEXT_CSS })

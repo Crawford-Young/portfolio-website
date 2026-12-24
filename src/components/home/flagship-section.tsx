@@ -27,9 +27,9 @@ export function FlagshipSection({
             alt={project.screenshot.alt}
             width={project.screenshot.width}
             height={project.screenshot.height}
-            // The 1px-bordered + p-1.5 (12px) bezel's inner width: md:w-1/2 of the max-w-5xl px-6
-            // column is 474px once full width (1024px+), half the viewport minus px-6, border, and
-            // bezel padding below that, and the viewport minus px-6, border, and bezel padding on
+            // The 1px-bordered + p-1.5 (12px) bezel's inner width: md:w-1/2 of the max-w-5xl px-page
+            // column is 474px once full width (1024px+), half the viewport minus px-page, border, and
+            // bezel padding below that, and the viewport minus px-page, border, and bezel padding on
             // phones. calc() rather than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a
             // bare 100vw drops every candidate under 640w, and doesn't match vw after `(` (a Next
             // quirk an upgrade could change). tests/e2e/image-sizes.spec.ts checks the chosen

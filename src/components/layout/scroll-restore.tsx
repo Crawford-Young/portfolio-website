@@ -52,6 +52,9 @@ export function ScrollRestore(): null {
       frame = requestAnimationFrame(attempt)
     }
 
+    // The reader can scroll before this runs, and may not scroll again before leaving.
+    remember()
+
     const passive = { passive: true }
     window.addEventListener('scroll', remember, passive)
     navigation.addEventListener('currententrychange', restore)

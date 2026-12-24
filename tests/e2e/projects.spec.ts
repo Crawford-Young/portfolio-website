@@ -47,8 +47,8 @@ for (const width of [390, 1440]) {
     const link = page.locator('main a[href^="/projects/"]').last()
     await link.scrollIntoViewIfNeeded()
     const scrollY = (): Promise<number> => page.evaluate(() => window.scrollY)
+    await expect.poll(scrollY).toBeGreaterThan(0)
     const before = await restingPlace(page)
-    expect(before).toBeGreaterThan(0)
 
     await link.click()
     await expect(page).toHaveURL(/\/projects\/.+/)

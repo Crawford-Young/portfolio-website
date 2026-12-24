@@ -87,6 +87,14 @@ describe('ScrollRestore', () => {
     expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 3000, behavior: 'instant' })
   })
 
+  it('knows a scroll made before the page finished loading', () => {
+    scrollAt('list', 3514)
+    render(<ScrollRestore />)
+    goBackTo('list')
+    runFrame()
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 3514, behavior: 'instant' })
+  })
+
   it('leaves a page alone that was never scrolled', () => {
     render(<ScrollRestore />)
     scrollAt('list', 3000)

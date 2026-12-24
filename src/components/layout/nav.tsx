@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useRef } from 'react'
+import { useId, useRef } from 'react'
 import {
   MobileNav,
   MobileNavClose,
@@ -24,6 +24,7 @@ const NAV_LINKS = [
 
 export function PillNav() {
   const pathname = usePathname()
+  const menuNameId = useId()
   const firstLinkRef = useRef<HTMLAnchorElement>(null)
 
   const isActive = (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href))
@@ -87,16 +88,26 @@ export function PillNav() {
               className="motion-reduce:[&_button]:transition-none"
               onOpenAutoFocus={focusFirstLink}
               actions={<ThemeToggle />}
+              // The library names the menu after its title, which here is the link home.
+              aria-labelledby={menuNameId}
               title={
-                <MobileNavClose asChild>
-                  <Link
-                    href="/"
-                    aria-label="CY — Crawford Young home"
-                    className="mx-0! text-center text-sm font-bold tracking-tight text-foreground"
-                  >
-                    CY
-                  </Link>
-                </MobileNavClose>
+                <>
+                  <span id={menuNameId} hidden>
+                    Menu
+                  </span>
+                  {/* Flex, so that very large text narrows the link instead of covering the buttons. */}
+                  <span className="flex">
+                    <MobileNavClose asChild>
+                      <Link
+                        href="/"
+                        aria-label="CY — Crawford Young home"
+                        className="mx-0! w-11 min-w-0! text-center text-sm font-bold tracking-tight text-foreground"
+                      >
+                        CY
+                      </Link>
+                    </MobileNavClose>
+                  </span>
+                </>
               }
             >
               {NAV_LINKS.map(({ href, label }, index) => (

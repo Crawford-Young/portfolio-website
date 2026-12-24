@@ -71,7 +71,7 @@ describe('PillNav', () => {
 
     await openMenu()
     expect(trigger).toHaveAttribute('aria-expanded', 'true')
-    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    expect(screen.getByRole('dialog', { name: 'Menu' })).toBeInTheDocument()
     expect(menuLinks().map((a) => a.textContent)).toEqual(LABELS)
     expect(menuLinks().map((a) => a.getAttribute('href'))).toEqual([
       '/',

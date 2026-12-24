@@ -150,7 +150,7 @@ test.describe('phone menu', () => {
 
   async function openMenu(page: Page): Promise<Locator> {
     await page.getByRole('button', { name: 'Open menu' }).click()
-    const menu = page.getByRole('dialog')
+    const menu = page.getByRole('dialog', { name: 'Menu', exact: true })
     // Focus lands once the menu is ready for keys.
     await expect(menu.getByRole('link', { name: 'Home', exact: true })).toBeFocused()
     return menu

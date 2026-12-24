@@ -145,6 +145,22 @@ describe('ScrollRestore', () => {
     expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 3514, behavior: 'instant' })
   })
 
+  it.each(['finished', 'cancelled'])('goes on keeping positions after a %s wait', (end) => {
+    render(<ScrollRestore />)
+    scrollAt('list', 3514)
+    if (end === 'cancelled') pageHeight = 1734
+    goBackTo('list')
+    if (end === 'finished') runFrame()
+    else window.dispatchEvent(new Event('wheel'))
+    scrollTo.mockClear()
+
+    scrollAt('list', 500)
+    goTo('project', 'push')
+    goBackTo('list')
+    runFrame()
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 500, behavior: 'instant' })
+  })
+
   it('drops an earlier wait when the reader moves on, and when it unmounts', () => {
     const { unmount } = render(<ScrollRestore />)
     scrollAt('list', 3514)

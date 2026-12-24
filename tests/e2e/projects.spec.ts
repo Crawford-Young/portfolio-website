@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 const PHONE = { width: 390, height: 844 }
 const READABLE_HEIGHT_PX = 300
@@ -22,6 +22,19 @@ test.describe('a very wide screenshot on a phone', () => {
   })
 })
 
+/** Where the page stands once a smooth scroll has ended; one still running can undo the next. */
+async function restingPlace(page: Page): Promise<number> {
+  let place = -1
+  await expect
+    .poll(async () => {
+      const last = place
+      place = await page.evaluate(() => window.scrollY)
+      return place === last
+    })
+    .toBe(true)
+  return place
+}
+
 for (const width of [390, 1440]) {
   test(`the Back button returns to the same place in the list at ${width}px`, async ({ page }) => {
     // Firefox restores the position while the shorter project page is still showing, so it
@@ -34,14 +47,8 @@ for (const width of [390, 1440]) {
     const link = page.locator('main a[href^="/projects/"]').last()
     await link.scrollIntoViewIfNeeded()
     const scrollY = (): Promise<number> => page.evaluate(() => window.scrollY)
-    let before = -1
-    await expect
-      .poll(async () => {
-        const last = before
-        before = await scrollY()
-        return before > 0 && before === last
-      })
-      .toBe(true)
+    const before = await restingPlace(page)
+    expect(before).toBeGreaterThan(0)
 
     await link.click()
     await expect(page).toHaveURL(/\/projects\/.+/)
@@ -58,6 +65,7 @@ test('a jump link jumps again when it is clicked twice', async ({ page }) => {
   const scrollY = (): Promise<number> => page.evaluate(() => window.scrollY)
   await games.click()
   await expect(page.locator('#games')).toBeInViewport()
+  await restingPlace(page)
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   await expect.poll(scrollY).toBe(0)
   await games.click()

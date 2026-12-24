@@ -99,6 +99,20 @@ for (const width of PHONES) {
       })
     }
 
+    test('the open menu keeps its text whole and on the screen', async ({ page }) => {
+      await page.goto('/')
+      await page.addStyleTag({ content: LARGE_TEXT_CSS })
+      await page.evaluate(() => document.fonts.ready)
+      await page.getByRole('button', { name: 'Open menu' }).click()
+      const links = page.getByRole('dialog').getByRole('navigation').getByRole('link')
+      await expect(links.first()).toBeFocused()
+
+      expect.soft(await cutOff(page)).toEqual([])
+      expect.soft(await splitWords(page)).toEqual([])
+      await links.last().focus()
+      await expect(links.last()).toBeInViewport({ ratio: 1 })
+    })
+
     test('the headline never breaks inside a word', async ({ page }) => {
       await page.goto('/')
       await page.addStyleTag({ content: LARGE_TEXT_CSS })

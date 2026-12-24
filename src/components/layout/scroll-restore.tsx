@@ -3,6 +3,7 @@
 import { useEffect } from 'react'
 
 const GIVE_UP_MS = 2000
+const READER_TAKES_OVER = ['wheel', 'pointerdown', 'keydown'] as const
 
 /**
  * Puts the reader back where they were after the browser's Back or Forward button.
@@ -17,21 +18,33 @@ export function ScrollRestore(): null {
   useEffect(() => {
     if (!('navigation' in window)) return
 
+    const { navigation } = window
     const positions = new Map<string, number>()
     let frame = 0
 
-    const remember = (): void => {
-      const key = window.navigation.currentEntry?.key
-      if (key) positions.set(key, window.scrollY)
+    const stopWaiting = (): void => {
+      cancelAnimationFrame(frame)
+      frame = 0
     }
 
-    const restore = (): void => {
-      cancelAnimationFrame(frame)
-      const top = positions.get(window.navigation.currentEntry?.key ?? '')
+    // While waiting, the browser scrolls the old page under the new entry: not a position to keep.
+    const remember = (): void => {
+      const key = navigation.currentEntry?.key
+      if (key && !frame) positions.set(key, window.scrollY)
+    }
+
+    // `popstate` would not do: a click on a jump link fires it too, and must keep its jump.
+    const restore = (event: NavigationCurrentEntryChangeEvent): void => {
+      // Next replaces the entry it has just gone back to, so a replace must not end the wait.
+      if (event.navigationType === 'replace') return
+      stopWaiting()
+      if (event.navigationType !== 'traverse') return
+      const top = positions.get(navigation.currentEntry?.key ?? '')
       if (top === undefined) return
 
       const giveUpAt = performance.now() + GIVE_UP_MS
       const attempt = (): void => {
+        frame = 0
         const lowest = document.documentElement.scrollHeight - window.innerHeight
         if (lowest >= Math.floor(top)) window.scrollTo({ top, behavior: 'instant' })
         else if (performance.now() < giveUpAt) frame = requestAnimationFrame(attempt)
@@ -39,12 +52,15 @@ export function ScrollRestore(): null {
       frame = requestAnimationFrame(attempt)
     }
 
-    window.addEventListener('scroll', remember, { passive: true })
-    window.addEventListener('popstate', restore)
+    const passive = { passive: true }
+    window.addEventListener('scroll', remember, passive)
+    navigation.addEventListener('currententrychange', restore)
+    READER_TAKES_OVER.forEach((type) => window.addEventListener(type, stopWaiting, passive))
     return () => {
-      cancelAnimationFrame(frame)
+      stopWaiting()
       window.removeEventListener('scroll', remember)
-      window.removeEventListener('popstate', restore)
+      navigation.removeEventListener('currententrychange', restore)
+      READER_TAKES_OVER.forEach((type) => window.removeEventListener(type, stopWaiting))
     }
   }, [])
 

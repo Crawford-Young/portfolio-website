@@ -5,6 +5,7 @@ import { ScrollRestore } from '@/components/layout/scroll-restore'
 const VIEWPORT = 800
 
 let entryKey: string | undefined
+let navigation: EventTarget
 let pageHeight: number
 let now: number
 let frames: Map<number, FrameRequestCallback>
@@ -22,10 +23,14 @@ function scrollAt(key: string, y: number): void {
   window.dispatchEvent(new Event('scroll'))
 }
 
-function goBackTo(key: string): void {
+function goTo(key: string, navigationType: NavigationType): void {
   entryKey = key
-  window.dispatchEvent(new PopStateEvent('popstate'))
+  navigation.dispatchEvent(
+    Object.assign(new Event('currententrychange'), { navigationType, from: null })
+  )
 }
+
+const goBackTo = (key: string): void => goTo(key, 'traverse')
 
 beforeEach(() => {
   entryKey = undefined
@@ -34,11 +39,10 @@ beforeEach(() => {
   frames = new Map()
   let nextId = 0
   scrollTo.mockClear()
-  vi.stubGlobal('navigation', {
-    get currentEntry() {
-      return entryKey ? { key: entryKey } : null
-    },
+  navigation = Object.defineProperty(new EventTarget(), 'currentEntry', {
+    get: () => (entryKey ? { key: entryKey } : null),
   })
+  vi.stubGlobal('navigation', navigation)
   vi.stubGlobal('innerHeight', VIEWPORT)
   vi.stubGlobal('scrollTo', scrollTo)
   vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => {
@@ -101,6 +105,46 @@ describe('ScrollRestore', () => {
     expect(scrollTo).not.toHaveBeenCalled()
   })
 
+  it.each(['push', 'replace'] as const)('keeps a jump link jumping (%s)', (type) => {
+    render(<ScrollRestore />)
+    scrollAt('list', 0)
+    goTo('list', type)
+    expect(frames.size).toBe(0)
+  })
+
+  it('keeps waiting when Next replaces the entry it went back to, not when a link is followed', () => {
+    render(<ScrollRestore />)
+    scrollAt('list', 3514)
+    pageHeight = 1734
+    goBackTo('list')
+    goTo('list', 'replace')
+    expect(frames.size).toBe(1)
+    goTo('project', 'push')
+    expect(frames.size).toBe(0)
+  })
+
+  it.each(['wheel', 'pointerdown', 'keydown'])('stops waiting on %s', (type) => {
+    render(<ScrollRestore />)
+    scrollAt('list', 3514)
+    pageHeight = 1734
+    goBackTo('list')
+    window.dispatchEvent(new Event(type))
+    expect(frames.size).toBe(0)
+  })
+
+  it('does not take the cut-off position for the real one', () => {
+    render(<ScrollRestore />)
+    scrollAt('list', 3514)
+    pageHeight = 1734
+    goBackTo('list')
+    scrollAt('list', 934)
+    goTo('project', 'traverse')
+    pageHeight = 5000
+    goBackTo('list')
+    runFrame()
+    expect(scrollTo).toHaveBeenCalledExactlyOnceWith({ top: 3514, behavior: 'instant' })
+  })
+
   it('drops an earlier wait when the reader moves on, and when it unmounts', () => {
     const { unmount } = render(<ScrollRestore />)
     scrollAt('list', 3514)
@@ -120,7 +164,7 @@ describe('ScrollRestore', () => {
     Reflect.deleteProperty(window, 'navigation')
     render(<ScrollRestore />)
     window.dispatchEvent(new Event('scroll'))
-    window.dispatchEvent(new PopStateEvent('popstate'))
+    goBackTo('list')
     expect(frames.size).toBe(0)
   })
 })

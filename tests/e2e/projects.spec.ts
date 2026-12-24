@@ -51,3 +51,16 @@ for (const width of [390, 1440]) {
     await expect.poll(scrollY).toBe(before)
   })
 }
+
+test('a jump link jumps again when it is clicked twice', async ({ page }) => {
+  await page.goto('/projects')
+  const games = page.getByRole('link', { name: 'Games', exact: true })
+  const scrollY = (): Promise<number> => page.evaluate(() => window.scrollY)
+  await games.click()
+  await expect(page.locator('#games')).toBeInViewport()
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect.poll(scrollY).toBe(0)
+  await games.click()
+  await expect.poll(scrollY).toBeGreaterThan(500)
+  await expect(page.locator('#games')).toBeInViewport()
+})

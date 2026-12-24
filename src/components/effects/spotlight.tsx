@@ -33,7 +33,7 @@ export function Spotlight({ children, className }: SpotlightProps) {
       {!reduced && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-10"
+          className="pointer-events-none absolute inset-0 z-10 print:hidden"
           style={{
             background:
               'radial-gradient(700px circle at var(--sx) var(--sy), rgb(var(--accent) / 0.07), transparent 50%)',

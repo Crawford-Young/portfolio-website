@@ -20,7 +20,7 @@ export function HobbyPhoto({ src, alt }: HobbyPhotoProps): JSX.Element {
       width={224}
       height={224}
       // md:w-56 column on desktop, 222px inside its 1px border. On phones the photo spans
-      // the card: the viewport minus the page's px-6, the card's p-8 and border (116px).
+      // the card: the viewport minus the page's px-page, the card's p-8 and border (116px).
       // calc() rather than a bare 100vw: next/image's /(^|\s)(1?\d?\d)vw/ match on a bare
       // 100vw drops every candidate under 640w, and doesn't match vw after `(` (a Next
       // quirk an upgrade could change). tests/e2e/image-sizes.spec.ts checks the chosen

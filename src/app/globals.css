@@ -81,6 +81,15 @@
 
 /* Map @crawfordyoung/ui CSS variables → Tailwind v4 utilities */
 @theme inline {
+  /* Headings follow the reader's text size, but stop growing where their longest word would no
+     longer fit a phone. At the default text size the rem value always wins. */
+  --text-2xl: min(1.5rem, 10vw);
+  --text-3xl: min(1.875rem, 12vw);
+  --text-4xl: min(2.25rem, 14vw);
+  /* The library's 404 digits. */
+  --text-8xl: min(6rem, 35vw);
+  /* `px-page`, `gap-page`: the side margin of every page, capped for the same reason. */
+  --spacing-page: min(1.5rem, 7.5vw);
   --color-background: rgb(var(--background));
   --color-foreground: rgb(var(--foreground));
   --color-surface: rgb(var(--surface));
@@ -193,9 +202,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .split-letter {
     animation: none;
   }
@@ -209,8 +215,13 @@
   color: rgb(var(--accent-text));
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
 }
 
@@ -218,4 +229,30 @@ body {
   background-color: rgb(var(--background));
   color: rgb(var(--foreground));
   -webkit-font-smoothing: antialiased;
+  /* A word or address longer than its line wraps instead of running off the screen. */
+  overflow-wrap: break-word;
+}
+
+/* Browsers print without backgrounds, so the dark theme's pale text would land on white paper.
+   Both themes print in the library's light colours. */
+@media print {
+  .dark {
+    --background: 255 255 255;
+    --surface: 250 250 250;
+    --surface-raised: 244 244 245;
+    --border: 228 228 231;
+    --border-subtle: 244 244 245;
+    --input: 143 143 145;
+    --foreground: 9 9 11;
+    --muted: 244 244 245;
+    --muted-foreground: 109 109 118;
+    --accent-text: 4 120 87;
+  }
+  .dark .text-accent {
+    color: rgb(var(--accent-text));
+  }
+  /* A colour that fades to its print value can be captured halfway. */
+  * {
+    transition: none !important;
+  }
 }

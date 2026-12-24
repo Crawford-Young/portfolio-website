@@ -36,7 +36,7 @@ export default async function WritingPiecePage({ params }: Params) {
   const { default: Content } = await loader()
   const { title, description, isStory } = pieceFor(slug)
   return (
-    <div className="mx-auto max-w-2xl px-6 py-16">
+    <div className="mx-auto max-w-2xl px-page py-16">
       <JsonLd
         data={pieceStructuredData({
           type: isStory ? 'ShortStory' : 'Collection',

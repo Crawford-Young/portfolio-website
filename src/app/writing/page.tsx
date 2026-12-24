@@ -33,7 +33,7 @@ function poemCountLabel(count: number): string {
 
 export default function WritingPage(): React.JSX.Element {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="mx-auto max-w-5xl px-page py-16">
       <Spotlight className="rounded-2xl mb-6">
         <div className="py-8 px-2">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">Words</p>
@@ -54,9 +54,9 @@ export default function WritingPage(): React.JSX.Element {
             collections.map((collection) => (
               <GlowCard key={collection.slug} className="h-full">
                 <Card className="h-full transition-colors motion-reduce:transition-none group">
-                  <CardContent className="p-6 flex flex-col gap-4 h-full">
-                    <div className="flex items-start justify-between">
-                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+                  <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+                    <div className="flex flex-wrap items-start justify-between gap-x-4">
+                      <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
                         {collection.title}
                       </h2>
                       <Tooltip>
@@ -64,12 +64,14 @@ export default function WritingPage(): React.JSX.Element {
                           <Link
                             href={writingPath(collection.slug)}
                             aria-label={`Read ${collection.title}`}
-                            className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             <ArrowUpRight className="h-4 w-4" />
                           </Link>
                         </TooltipTrigger>
-                        <TooltipContent>Read {collection.title}</TooltipContent>
+                        <TooltipContent className="max-w-[min(20rem,calc(100vw-2rem))]">
+                          Read {collection.title}
+                        </TooltipContent>
                       </Tooltip>
                     </div>
                     <p className="text-sm text-muted-foreground leading-relaxed flex-1">
@@ -87,9 +89,9 @@ export default function WritingPage(): React.JSX.Element {
           )}
           <GlowCard className="h-full">
             <Card className="h-full transition-colors motion-reduce:transition-none group">
-              <CardContent className="p-6 flex flex-col gap-4 h-full">
-                <div className="flex items-start justify-between">
-                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+              <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+                <div className="flex flex-wrap items-start justify-between gap-x-4">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
                     {STORY.title}
                   </h2>
                   <Tooltip>
@@ -97,12 +99,14 @@ export default function WritingPage(): React.JSX.Element {
                       <Link
                         href={writingPath(STORY.slug)}
                         aria-label={`Read ${STORY.title}`}
-                        className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ArrowUpRight className="h-4 w-4" />
                       </Link>
                     </TooltipTrigger>
-                    <TooltipContent>Read {STORY.title}</TooltipContent>
+                    <TooltipContent className="max-w-[min(20rem,calc(100vw-2rem))]">
+                      Read {STORY.title}
+                    </TooltipContent>
                   </Tooltip>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">
@@ -114,9 +118,9 @@ export default function WritingPage(): React.JSX.Element {
           </GlowCard>
           <GlowCard className="h-full">
             <Card className="h-full transition-colors motion-reduce:transition-none group">
-              <CardContent className="p-6 flex flex-col gap-4 h-full">
-                <div className="flex items-start justify-between">
-                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug pr-4">
+              <CardContent className="p-[min(1.5rem,10vw)] flex flex-col gap-4 h-full">
+                <div className="flex flex-wrap items-start justify-between gap-x-4">
+                  <h2 className="font-semibold text-foreground tracking-tight text-base leading-snug min-w-0 flex-1 basis-32">
                     Read these on Substack
                   </h2>
                   <Tooltip>
@@ -126,7 +130,7 @@ export default function WritingPage(): React.JSX.Element {
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Open Substack"
-                        className="shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="ml-auto shrink-0 -mr-2 -mt-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-muted-foreground hover:text-foreground group-hover:text-accent transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </a>

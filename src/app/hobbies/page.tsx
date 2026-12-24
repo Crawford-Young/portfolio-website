@@ -16,7 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function HobbiesPage() {
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="mx-auto max-w-5xl px-page py-16">
       <div className="text-center mb-12">
         <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">
           Life outside the terminal

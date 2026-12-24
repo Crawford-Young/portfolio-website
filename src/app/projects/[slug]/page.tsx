@@ -40,7 +40,7 @@ export default async function ProjectDetailPage({ params }: Params) {
   const { default: Writeup } = await loader()
 
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-page py-16">
       <JsonLd
         data={pieceStructuredData({
           type: 'Article',
@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({ params }: Params) {
       >
         <ArrowLeft className="h-4 w-4" /> Back to projects
       </Link>
-      <h1 className="text-3xl md:text-4xl font-bold tracking-[-0.03em]">{project.title}</h1>
+      <h1 className="-mr-2 text-3xl md:text-4xl font-bold tracking-[-0.03em]">{project.title}</h1>
       <p className="mt-4 text-muted-foreground leading-relaxed">{project.description}</p>
       <div className="flex flex-wrap gap-2 mt-6">
         {project.inProgress && <Badge variant="outline">In progress</Badge>}

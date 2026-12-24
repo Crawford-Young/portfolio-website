@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ExperiencePage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-page py-16">
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">
         Career &amp; education
       </p>
@@ -24,7 +24,7 @@ export default function ExperiencePage() {
       </p>
 
       <section>
-        <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-8">
+        <p className="text-[0.625rem] font-semibold text-accent uppercase tracking-[0.15em] mb-8">
           Work
         </p>
         {workExperience.length > 0 ? (
@@ -39,7 +39,7 @@ export default function ExperiencePage() {
       <Separator className="my-12" />
 
       <section>
-        <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em] mb-8">
+        <p className="text-[0.625rem] font-semibold text-accent uppercase tracking-[0.15em] mb-8">
           Education
         </p>
         {education.length > 0 ? (

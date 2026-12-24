@@ -59,3 +59,22 @@ test('nav reaches about', async ({ page }) => {
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'About' }).click()
   await expect(page).toHaveURL('/about')
 })
+
+for (const [path, name] of [
+  ['/writing/you-cant-halfway-jump', 'Hear the CarsickYak cover of this one'],
+  ['/projects/instrument-tuner', 'music.crawfordyoung.dev/guides'],
+] as const) {
+  test(`the outside link in the text of ${path} opens a new tab`, async ({ page }) => {
+    await page.goto(path)
+    const link = page.locator('article').getByRole('link', { name })
+    await expect(link).toHaveAttribute('target', '_blank')
+    await expect(link).toHaveAttribute('rel', 'noreferrer')
+  })
+}
+
+test('a link to this site in article text stays in the same tab', async ({ page }) => {
+  await page.goto('/about')
+  const link = page.locator('article a[href^="/"]').first()
+  await expect(link).toBeVisible()
+  await expect(link).not.toHaveAttribute('target')
+})

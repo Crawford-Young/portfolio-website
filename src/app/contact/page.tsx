@@ -43,7 +43,7 @@ const LINKS = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-3xl px-6 py-16">
+    <div className="mx-auto max-w-3xl px-page py-16">
       <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">
         Get in touch
       </p>
@@ -66,7 +66,7 @@ export default function ContactPage() {
         {LINKS.map((link) => (
           <li key={link.id} className="flex items-start gap-4">
             <link.icon className="h-4 w-4 mt-1 text-accent shrink-0" aria-hidden="true" />
-            <div>
+            <div className="min-w-0">
               <Link
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}

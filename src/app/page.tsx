@@ -41,7 +41,7 @@ export default function HomePage() {
     <>
       <JsonLd data={homeStructuredData} />
       <Hero />
-      <div className="mx-auto max-w-5xl px-6 pb-16 flex flex-col gap-20">
+      <div className="mx-auto max-w-5xl px-page pb-16 flex flex-col gap-20">
         {/* Flagship showcases */}
         {flagships.length > 0 ? (
           <div className="flex flex-col gap-16 md:gap-24">

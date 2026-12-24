@@ -24,7 +24,7 @@ export async function GitHubStatsCard() {
         <CardContent className="p-6 flex flex-col gap-4 h-full">
           <div className="flex items-center gap-2">
             <GithubIcon className="h-4 w-4 text-accent" />
-            <p className="text-[10px] font-semibold text-accent uppercase tracking-[0.15em]">
+            <p className="text-[0.625rem] font-semibold text-accent uppercase tracking-[0.15em]">
               GitHub
             </p>
           </div>

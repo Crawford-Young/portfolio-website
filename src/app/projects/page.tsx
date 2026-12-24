@@ -24,7 +24,7 @@ export default function ProjectsPage() {
     .filter((section) => section.items.length > 0)
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-16">
+    <div className="mx-auto max-w-5xl px-page py-16">
       <Spotlight className="rounded-2xl mb-6">
         <div className="py-8 px-2">
           <p className="text-xs font-semibold tracking-[0.2em] uppercase text-accent mb-3">
@@ -45,7 +45,12 @@ export default function ProjectsPage() {
         <>
           <nav aria-label="Project sections" className="mb-8 flex flex-wrap gap-2 px-2">
             {sections.map(({ category, title }) => (
-              <Button key={category} asChild variant="outline" className="min-h-11">
+              <Button
+                key={category}
+                asChild
+                variant="outline"
+                className="h-auto min-h-11 whitespace-normal"
+              >
                 <a href={`#${category}`}>{title}</a>
               </Button>
             ))}

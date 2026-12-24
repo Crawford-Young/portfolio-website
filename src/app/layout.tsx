@@ -53,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
           <PillNav />
-          <main className="pt-16 md:pt-20">{children}</main>
+          <main className="pt-16 md:pt-20 print:pt-0">{children}</main>
           <Footer />
         </ThemeProvider>
         <Analytics />

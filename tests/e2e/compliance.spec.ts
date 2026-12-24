@@ -81,6 +81,13 @@ test('unknown paths return a real 404 status', async ({ request }) => {
   expect((await request.get('/definitely-not-a-real-page')).status()).toBe(404)
 })
 
+for (const path of ['/nope', '/writing/nope', '/projects/nope']) {
+  test(`${path} is titled as not found`, async ({ page }) => {
+    await page.goto(path)
+    await expect(page).toHaveTitle('Not found | Crawford Young')
+  })
+}
+
 // metadataBase alone emits NOTHING — it only resolves relative urls inside other
 // metadata fields, so without an openGraph block this page advertised no canonical
 // origin at all. That absence reads as clean to any check looking for a WRONG

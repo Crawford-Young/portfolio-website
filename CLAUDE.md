@@ -57,6 +57,8 @@ The same file also carries one consumer-side patch for a gap in the library, an 
 
 The hobbies page uses native `<details name>` rather than the library's Accordion (`src/components/hobbies/hobby-detail-list.tsx`): sixteen Radix items were a large part of the page's hydration cost on a phone. `disclosure-keys.tsx` adds the Accordion's arrow, Home and End keys. Judge a change to hydration with Lighthouse's `--throttling-method=devtools`; the default simulated throttling has pointed the wrong way here.
 
+The `@media print` block there gives `.dark` the library's light colours, because browsers print without backgrounds: a dark token newly used for text needs its light value added to it (`tests/e2e/print.spec.ts` checks `/experience`).
+
 ---
 
 ## Adjusted Definition of Done
@@ -115,6 +117,7 @@ All other workspace DoD items remain required.
 - Required CI workflow name for E2E: **"E2E Accessibility"** — this name is enforced as a branch protection rule; renaming it breaks the required check
 - Playwright `webServer` uses `pnpm dev` (not `pnpm build && pnpm start`)
 - **Axe sweep:** `tests/e2e/a11y.spec.ts` runs `@axe-core/playwright` (WCAG 2.1 A + AA tags) on every `siteRoutes()` entry in both themes (seeded via `localStorage.theme`, `html.dark` asserted) at 1280×900 and 390×844, under `reducedMotion: 'reduce'` so contrast is never sampled mid-fade — four tests per route, zero violations required, part of `just e2e` and so of the "E2E Accessibility" job. New pages join it by joining `siteRoutes()`. Run it alone with `PORT=<own port> pnpm exec playwright test tests/e2e/a11y.spec.ts`. Fix a violation in `src/`; `disableRules`/`exclude` only for third-party markup the repo doesn't own.
+- **Large-text sweep:** `tests/e2e/text-zoom.spec.ts` doubles the root font size on every `siteRoutes()` entry and the 404 page at 390, 360 and 320 px and fails on any text that leaves the screen or its card (WCAG 1.4.4), and on any word split in a heading, list, link or button (addresses and package names may split). New pages use `px-page` for the side margin, not `px-6`: it stops growing on a phone. Text sizes stay in `rem`, never `px`; `--text-2xl` to `--text-4xl` and `--text-8xl` in `globals.css` cap at a share of the screen width so a heading's longest word, and the 404 page's digits, still fit.
 - `just build` (CI's Build job) runs `scripts/check-bundle.mjs` after `next build`: it fails when framer-motion ships to the browser. `@crawfordyoung/ui` still peers on `framer-motion >=12` and some of its components import it, so using one of those would add ~137 KB with nothing else failing.
 - After every push to a PR, run `gh pr checks <number> --watch` and wait for green before moving on
 

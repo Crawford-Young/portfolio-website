@@ -75,6 +75,26 @@ for (const theme of THEMES) {
   }
 }
 
+// The menu exists only once opened, so the route sweep above never sees it.
+test.describe('axe: phone menu open', () => {
+  test.use({ viewport: VIEWPORTS[1].size })
+
+  for (const theme of THEMES) {
+    test(`the open menu has no WCAG 2.1 AA violations in ${theme} theme`, async ({ page }) => {
+      await page.addInitScript((value) => window.localStorage.setItem('theme', value), theme)
+      await page.goto('/projects')
+      await expectTheme(page, theme)
+
+      await page.getByRole('button', { name: 'Open menu' }).click()
+      await expect(
+        page.getByRole('dialog').getByRole('link', { name: 'Home', exact: true })
+      ).toBeFocused()
+
+      expect(await violationSummary(page)).toEqual([])
+    })
+  }
+})
+
 // The one scan with motion on: the home hero's SplitText entrance is the only animation that
 // can sit under axe's contrast sampling. Settling is awaited (the last letter's opacity), never
 // slept.

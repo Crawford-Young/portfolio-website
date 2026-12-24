@@ -50,7 +50,9 @@ export function WorkTimelineItem({
                 key={i}
                 className="text-sm text-muted-foreground leading-relaxed flex gap-[min(0.5rem,2.5vw)]"
               >
-                <span className="text-accent mt-1.5 shrink-0 leading-none">–</span>
+                <span className="text-accent mt-1.5 shrink-0 text-[min(0.875rem,4.4vw)] leading-none">
+                  –
+                </span>
                 <span className="min-w-0">{b}</span>
               </li>
             ))}

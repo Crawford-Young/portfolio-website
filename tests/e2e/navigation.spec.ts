@@ -323,3 +323,44 @@ for (const [reducedMotion, behavior] of [
     await expect(page.locator('html')).toHaveCSS('scroll-behavior', behavior)
   })
 }
+
+// Links that stand on their own line, not inside a sentence: WCAG 2.2 asks 24px of height, and a
+// finger gets 44px.
+const STANDALONE_LINKS = [
+  ['/contact', 'hello@crawfordyoung.dev'],
+  ['/contact', 'GitHub'],
+  ['/contact', 'LinkedIn'],
+  ['/writing/you-cant-halfway-jump', 'Hear the CarsickYak cover of this one'],
+] as const
+
+for (const { width, touch, minHeight } of [
+  { width: 390, touch: true, minHeight: 44 },
+  { width: 390, touch: false, minHeight: 24 },
+  { width: 1280, touch: false, minHeight: 24 },
+]) {
+  test.describe(`@${width} ${touch ? 'touch' : 'mouse'}`, () => {
+    test.use({ viewport: { width, height: 844 }, hasTouch: touch, isMobile: touch })
+
+    for (const [path, name] of STANDALONE_LINKS) {
+      test(`${path}: "${name}" is at least ${minHeight}px tall to press`, async ({ page }) => {
+        await page.goto(path)
+        await page.evaluate(() => document.fonts.ready)
+        const link = page.locator('main').getByRole('link', { name, exact: true })
+        // Mid-screen, clear of the dev server's corner badge.
+        await link.evaluate((element) =>
+          element.scrollIntoView({ block: 'center', behavior: 'instant' })
+        )
+        const box = await link.boundingBox()
+        expect(box?.height).toBeGreaterThanOrEqual(minHeight)
+        // Nothing may sit over the top or bottom edge of that box and take the press.
+        const covered = await link.evaluate((element) => {
+          const { x, top, bottom } = element.getBoundingClientRect()
+          return [top + 1, bottom - 1].filter(
+            (y) => document.elementFromPoint(x + 2, y) !== element
+          )
+        })
+        expect(covered).toEqual([])
+      })
+    }
+  })
+}

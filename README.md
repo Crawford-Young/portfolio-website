@@ -48,6 +48,8 @@ pnpm install
 pnpm dev
 ```
 
+Take a new `@crawfordyoung/ui` version only once it is at least three days old (`npm view @crawfordyoung/ui time`). Dependabot waits that long too, and all its updates fail while the locked version is younger.
+
 Open [http://localhost:3000](http://localhost:3000) to see the result.
 
 Run `just check` for the full local gate (lint, types, tests, build, e2e). The e2e suite includes an axe sweep (`tests/e2e/a11y.spec.ts`) that requires zero WCAG 2.1 AA violations on every sitemap route, in both themes, at desktop and phone width.

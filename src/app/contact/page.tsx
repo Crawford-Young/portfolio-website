@@ -67,10 +67,11 @@ export default function ContactPage() {
           <li key={link.id} className="flex items-start gap-4">
             <link.icon className="h-4 w-4 mt-1 text-accent shrink-0" aria-hidden="true" />
             <div className="min-w-0">
+              {/* Padding on an inline link makes it taller to press without moving anything. */}
               <Link
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                className="font-medium text-foreground underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative py-0.5 pointer-coarse:py-3 font-medium text-foreground underline underline-offset-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {link.label}
               </Link>

@@ -184,3 +184,10 @@ test('every page that renders a sized image is covered above', async ({ page }) 
   expect(uncovered, 'routes with img[sizes] missing from SIZED_ROUTES').toEqual([])
   for (const route of SIZED_ROUTES) expect(siteRoutes()).toContain(route)
 })
+
+test('a browser that takes AVIF is sent AVIF', async ({ request }) => {
+  const response = await request.get('/_next/image?url=%2Foutdoors.jpeg&w=640&q=75', {
+    headers: { accept: 'image/avif,image/webp' },
+  })
+  expect(response.headers()['content-type']).toBe('image/avif')
+})

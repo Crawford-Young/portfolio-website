@@ -38,3 +38,7 @@ overrides:
   # GHSA-2883-xcg3-v3hh, GHSA-5p4m-2wfm-xmqj, GHSA-52cp-r559-cp3m (and older 4.x).
   # Parent: cosmiconfig (js-yaml ^4.1.0).
   js-yaml: 4.3.2
+# Our own package skips the release-age cooldown. Dependabot updates with one, and pnpm fails with
+# ERR_PNPM_NO_MATURE_MATCHING_VERSION while the ui version already in the lockfile is younger.
+minimumReleaseAgeExclude:
+  - '@crawfordyoung/ui'

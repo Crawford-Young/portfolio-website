@@ -10,8 +10,9 @@
 overrides:
   # critical GHSA-ghv9-86vm-4v8m, high GHSA-w3gc-668g-rf8f (<7.1.1). Parent: eslint (cross-spawn ^7.0.6).
   cross-spawn: 7.1.2
-  # high GHSA-37g9-w4hg-h9qr. Parent: happy-dom (ws ^8.21.0).
-  ws: 8.23.1
+  # high GHSA-rx28-c24h-x234, GHSA-w7p6-25gg-jppr (<8.23.2), GHSA-37g9-w4hg-h9qr. Parent: happy-dom
+  # (ws ^8.21.0).
+  ws: 8.23.4
   # GHSA-hrr3-gc8f-f4qj, GHSA-w74x-v6f9-j3xg, GHSA-wjr9-j795-jxcr, GHSA-xhq7-xmqj-769h,
   # GHSA-333x-w4r6-6crp. Parent: ajv@8 (fast-uri ^3.0.1), reached through @commitlint and through
   # @mdx-js/loader > webpack > schema-utils / terser-webpack-plugin > ajv-formats / ajv-keywords
@@ -35,6 +36,6 @@ overrides:
   # GHSA-4x5r-pxfx-6jf8. Parents: eslint-plugin-react-hooks (^7.24.4), styled-jsx (optional peer,
   # no range), @babel/helper-module-transforms (peer ^7.0.0; circular, @babel/core depends on it).
   '@babel/core': 7.29.7
-  # GHSA-2883-xcg3-v3hh, GHSA-5p4m-2wfm-xmqj, GHSA-52cp-r559-cp3m (and older 4.x).
-  # Parent: cosmiconfig (js-yaml ^4.1.0).
-  js-yaml: 4.3.2
+  # high GHSA-2xrw-5p2q-h55j (<4.3.3), GHSA-2883-xcg3-v3hh, GHSA-5p4m-2wfm-xmqj,
+  # GHSA-52cp-r559-cp3m (and older 4.x). Parent: cosmiconfig (js-yaml ^4.1.0).
+  js-yaml: 4.3.3
